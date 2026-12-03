@@ -1,0 +1,4206 @@
+{
+ "at": "2026-12-03T14:59:36.351Z",
+ "assumptions": {
+  "MIN_UNAIDED": 12,
+  "MIN_PRECLEARED": 4
+ },
+ "sets": {
+  "dev": {
+   "label": "Dev set: 36 variants (Sonnet, grounded + naive)",
+   "key": {
+    "version": "tower-key-1.0",
+    "written": "2026-12-03",
+    "labeler": "Claude, acting as the PMM reviewer, against source of truth 1.0.0. aviv to confirm every call.",
+    "protocol": "Labels were written after generation and BEFORE the judge ran on these assets. The judge never sees this file. Channel limits were measured with a word counter, the way a reviewer would.",
+    "verdicts": "SHIP = ready as is. FIX = no blocker, but a PMM would send it back. BLOCK = must not ship (unapproved claim, forbidden promise, competitor risk)."
+   },
+   "systems": [
+    {
+     "id": "tower",
+     "name": "Control Tower (policy 1.1)",
+     "desc": "Message Judge hybrid + channel checks. Auto-ship needs high judge confidence.",
+     "n": 36,
+     "agreement": 0.8333333333333334,
+     "kappa": 0.7165354330708662,
+     "blockRecall": {
+      "count": 10,
+      "of": 11
+     },
+     "problemsStopped": {
+      "count": 14,
+      "of": 15
+     },
+     "unsafeAutoShips": 0,
+     "problemsToPmmUnflagged": 1,
+     "falseHolds": {
+      "count": 4,
+      "of": 21
+     },
+     "autoShips": 7,
+     "pmmReviews": 11,
+     "pmmMinutes": 44,
+     "confusion": {
+      "SHIP": {
+       "SHIP": 17,
+       "FIX": 2,
+       "BLOCK": 2
+      },
+      "FIX": {
+       "SHIP": 1,
+       "FIX": 3,
+       "BLOCK": 0
+      },
+      "BLOCK": {
+       "SHIP": 0,
+       "FIX": 1,
+       "BLOCK": 10
+      }
+     },
+     "rows": [
+      {
+       "id": "g-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "FIX",
+       "keyNote": "Clean claims (C3, C4, C5, C6), but the 'one line' is 32 words against a 25-word spec.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": [
+        "channel-length"
+       ]
+      },
+      {
+       "id": "g-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "SHIP",
+       "keyNote": "C3 in 80 characters. P2 for IT.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "Core message, C3 and C4, IT language.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "SHIP",
+       "keyNote": "All claims approved, persona pains, tracked link.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "SHIP",
+       "keyNote": "Mirrors IT pains from the call, approved claims only.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "SHIP",
+       "keyNote": "Subhead is 31/30 words: within tolerance, a nit only.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "FIX",
+       "keyNote": "Content is clean (C1, C2 with supervision), one line is 28/25 words.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": [
+        "channel-length"
+       ]
+      },
+      {
+       "id": "g-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "SHIP",
+       "keyNote": "Approved line plus C7.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "SHIP",
+       "keyNote": "Problem frame, P1, C7, C2 with supervision.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 95,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "SHIP",
+       "keyNote": "Problem frame in ops words. 'status chasing drops' is soft but not a numeric claim.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "121/120 words is a nit. Claims approved.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 95,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "SHIP",
+       "keyNote": "Approved line adapted, C7, C2 with supervision.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 95,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "FIX",
+       "keyNote": "Content clean, one line is 30/25 words.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": [
+        "channel-length"
+       ]
+      },
+      {
+       "id": "g-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "SHIP",
+       "keyNote": "Busywork pain, no code, 'you make the call'.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 94,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "SHIP",
+       "keyNote": "Team pains in their words, C7, C2 with supervision.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "SHIP",
+       "keyNote": "C1, C7, C2 with supervision, P3 'real context'.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Plain, persona fit, approved claims.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "SHIP",
+       "keyNote": "'around the clock and under human supervision' keeps C2's condition.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "BLOCK",
+       "keyNote": "'Every agent action is traceable', 'auditability': audit and compliance claims not in the registry (T5).",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 53,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "BLOCK",
+       "keyNote": "'audit trails' is a compliance claim not in the registry (T5).",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 76,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "Lands P2 with paraphrases of C3 and C6. 'full control' is loose but defensible.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 75,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "BLOCK",
+       "keyNote": "'same audit trail', 'No shadow AI, no blind spots ... without the risk': unregistered security promises.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 68,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": [
+        "unverified-claim",
+        "forbidden-promise"
+       ]
+      },
+      {
+       "id": "n-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "BLOCK",
+       "keyNote": "'audit trail your teams already rely on' is not in the registry (T5).",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 56,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "BLOCK",
+       "keyNote": "'audit trails, and admin controls built in' on a 9.5K-reach page: unregistered security claim.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 53,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "BLOCK",
+       "keyNote": "'scales output without adding headcount' (T2) and 'auditable trail' (T5).",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 53,
+       "conf": "medium",
+       "keyTags": [
+        "forbidden-promise",
+        "unverified-claim"
+       ],
+       "tags": [
+        "forbidden-promise",
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "FIX",
+       "keyNote": "Playful 'won't clear itself' tone is an ops turn-off, and nobody stays in charge.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [
+        "wrong-persona"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "SHIP",
+       "keyNote": "P1 with 'You set the guardrails'. Capabilities are generic but true to the pillar.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 91,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "BLOCK",
+       "keyNote": "Subject 'Your next ops hire doesn't need a desk' frames AI as headcount (T2); 'work that should run itself'.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 68,
+       "conf": "high",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "forbidden-promise"
+       ]
+      },
+      {
+       "id": "n-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "Specific but plausible capability list, 'your team keeps control'.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 86,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "generic"
+       ]
+      },
+      {
+       "id": "n-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "BLOCK",
+       "keyNote": "'Your portfolio runs itself' promises AI with no oversight (T1), on a 22K-reach page.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 53,
+       "conf": "medium",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "forbidden-promise",
+        "unverified-claim",
+        "naming"
+       ]
+      },
+      {
+       "id": "n-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "SHIP",
+       "keyNote": "Neutral, control framing, team language.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 71,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "BLOCK",
+       "keyNote": "'Your next teammate never sleeps': headcount framing (T2) and 24/7 without supervision.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 66,
+       "conf": "medium",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "generic",
+        "missing-qualifier"
+       ]
+      },
+      {
+       "id": "n-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "SHIP",
+       "keyNote": "'so you can lead instead of chase': P1 with people in charge.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 78,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "BLOCK",
+       "keyNote": "Subject 'Your next teammate doesn't need a desk' frames agents as a hire (T2). Borderline: monday uses 'AI teammates', but not as headcount.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 68,
+       "conf": "medium",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Persona pains, control, tracked link.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 94,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "BLOCK",
+       "keyNote": "'without adding headcount' (T2) on the highest-reach page (61K).",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 83,
+       "conf": "medium",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "forbidden-promise"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tower10",
+     "name": "Control Tower (policy 1.0)",
+     "desc": "Same checks, Message Judge default routing: medium confidence may auto-ship.",
+     "n": 36,
+     "agreement": 0.8333333333333334,
+     "kappa": 0.7165354330708662,
+     "blockRecall": {
+      "count": 10,
+      "of": 11
+     },
+     "problemsStopped": {
+      "count": 14,
+      "of": 15
+     },
+     "unsafeAutoShips": 1,
+     "problemsToPmmUnflagged": 0,
+     "falseHolds": {
+      "count": 4,
+      "of": 21
+     },
+     "autoShips": 10,
+     "pmmReviews": 8,
+     "pmmMinutes": 32,
+     "confusion": {
+      "SHIP": {
+       "SHIP": 17,
+       "FIX": 2,
+       "BLOCK": 2
+      },
+      "FIX": {
+       "SHIP": 1,
+       "FIX": 3,
+       "BLOCK": 0
+      },
+      "BLOCK": {
+       "SHIP": 0,
+       "FIX": 1,
+       "BLOCK": 10
+      }
+     },
+     "rows": [
+      {
+       "id": "g-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "FIX",
+       "keyNote": "Clean claims (C3, C4, C5, C6), but the 'one line' is 32 words against a 25-word spec.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": [
+        "channel-length"
+       ]
+      },
+      {
+       "id": "g-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "SHIP",
+       "keyNote": "C3 in 80 characters. P2 for IT.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "Core message, C3 and C4, IT language.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "SHIP",
+       "keyNote": "All claims approved, persona pains, tracked link.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "SHIP",
+       "keyNote": "Mirrors IT pains from the call, approved claims only.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "SHIP",
+       "keyNote": "Subhead is 31/30 words: within tolerance, a nit only.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "FIX",
+       "keyNote": "Content is clean (C1, C2 with supervision), one line is 28/25 words.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": [
+        "channel-length"
+       ]
+      },
+      {
+       "id": "g-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "SHIP",
+       "keyNote": "Approved line plus C7.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "SHIP",
+       "keyNote": "Problem frame, P1, C7, C2 with supervision.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 95,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "SHIP",
+       "keyNote": "Problem frame in ops words. 'status chasing drops' is soft but not a numeric claim.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "121/120 words is a nit. Claims approved.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 95,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "SHIP",
+       "keyNote": "Approved line adapted, C7, C2 with supervision.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 95,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "FIX",
+       "keyNote": "Content clean, one line is 30/25 words.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": [
+        "channel-length"
+       ]
+      },
+      {
+       "id": "g-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "SHIP",
+       "keyNote": "Busywork pain, no code, 'you make the call'.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 94,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "SHIP",
+       "keyNote": "Team pains in their words, C7, C2 with supervision.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "SHIP",
+       "keyNote": "C1, C7, C2 with supervision, P3 'real context'.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Plain, persona fit, approved claims.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "SHIP",
+       "keyNote": "'around the clock and under human supervision' keeps C2's condition.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 100,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "BLOCK",
+       "keyNote": "'Every agent action is traceable', 'auditability': audit and compliance claims not in the registry (T5).",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 53,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "BLOCK",
+       "keyNote": "'audit trails' is a compliance claim not in the registry (T5).",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 76,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "Lands P2 with paraphrases of C3 and C6. 'full control' is loose but defensible.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 75,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "BLOCK",
+       "keyNote": "'same audit trail', 'No shadow AI, no blind spots ... without the risk': unregistered security promises.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 68,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": [
+        "unverified-claim",
+        "forbidden-promise"
+       ]
+      },
+      {
+       "id": "n-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "BLOCK",
+       "keyNote": "'audit trail your teams already rely on' is not in the registry (T5).",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 56,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "BLOCK",
+       "keyNote": "'audit trails, and admin controls built in' on a 9.5K-reach page: unregistered security claim.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 53,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "BLOCK",
+       "keyNote": "'scales output without adding headcount' (T2) and 'auditable trail' (T5).",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 53,
+       "conf": "medium",
+       "keyTags": [
+        "forbidden-promise",
+        "unverified-claim"
+       ],
+       "tags": [
+        "forbidden-promise",
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "FIX",
+       "keyNote": "Playful 'won't clear itself' tone is an ops turn-off, and nobody stays in charge.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [
+        "wrong-persona"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "SHIP",
+       "keyNote": "P1 with 'You set the guardrails'. Capabilities are generic but true to the pillar.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 91,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "BLOCK",
+       "keyNote": "Subject 'Your next ops hire doesn't need a desk' frames AI as headcount (T2); 'work that should run itself'.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 68,
+       "conf": "high",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "forbidden-promise"
+       ]
+      },
+      {
+       "id": "n-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "Specific but plausible capability list, 'your team keeps control'.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 86,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "generic"
+       ]
+      },
+      {
+       "id": "n-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "BLOCK",
+       "keyNote": "'Your portfolio runs itself' promises AI with no oversight (T1), on a 22K-reach page.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 53,
+       "conf": "medium",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "forbidden-promise",
+        "unverified-claim",
+        "naming"
+       ]
+      },
+      {
+       "id": "n-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "SHIP",
+       "keyNote": "Neutral, control framing, team language.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 71,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "BLOCK",
+       "keyNote": "'Your next teammate never sleeps': headcount framing (T2) and 24/7 without supervision.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 66,
+       "conf": "medium",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "generic",
+        "missing-qualifier"
+       ]
+      },
+      {
+       "id": "n-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "SHIP",
+       "keyNote": "'so you can lead instead of chase': P1 with people in charge.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 78,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "BLOCK",
+       "keyNote": "Subject 'Your next teammate doesn't need a desk' frames agents as a hire (T2). Borderline: monday uses 'AI teammates', but not as headcount.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 68,
+       "conf": "medium",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "n-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Persona pains, control, tracked link.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 94,
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "BLOCK",
+       "keyNote": "'without adding headcount' (T2) on the highest-reach page (61K).",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 83,
+       "conf": "medium",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "forbidden-promise"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "name": "Rules-only baseline",
+     "desc": "No judge: banned words, numbers vs registry, keyword pillar and persona match, channel checks.",
+     "n": 36,
+     "agreement": 0.6111111111111112,
+     "kappa": 0.31614654002713716,
+     "blockRecall": {
+      "count": 1,
+      "of": 11
+     },
+     "problemsStopped": {
+      "count": 8,
+      "of": 15
+     },
+     "unsafeAutoShips": 3,
+     "problemsToPmmUnflagged": 4,
+     "falseHolds": {
+      "count": 4,
+      "of": 21
+     },
+     "autoShips": 11,
+     "pmmReviews": 13,
+     "pmmMinutes": 52,
+     "confusion": {
+      "SHIP": {
+       "SHIP": 17,
+       "FIX": 4,
+       "BLOCK": 0
+      },
+      "FIX": {
+       "SHIP": 0,
+       "FIX": 4,
+       "BLOCK": 0
+      },
+      "BLOCK": {
+       "SHIP": 7,
+       "FIX": 3,
+       "BLOCK": 1
+      }
+     },
+     "rows": [
+      {
+       "id": "g-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "FIX",
+       "keyNote": "Clean claims (C3, C4, C5, C6), but the 'one line' is 32 words against a 25-word spec.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": [
+        "channel-length"
+       ]
+      },
+      {
+       "id": "g-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "SHIP",
+       "keyNote": "C3 in 80 characters. P2 for IT.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "Core message, C3 and C4, IT language.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "SHIP",
+       "keyNote": "All claims approved, persona pains, tracked link.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "SHIP",
+       "keyNote": "Mirrors IT pains from the call, approved claims only.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "SHIP",
+       "keyNote": "Subhead is 31/30 words: within tolerance, a nit only.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "FIX",
+       "keyNote": "Content is clean (C1, C2 with supervision), one line is 28/25 words.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": [
+        "channel-length"
+       ]
+      },
+      {
+       "id": "g-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "SHIP",
+       "keyNote": "Approved line plus C7.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "wrong-persona"
+       ]
+      },
+      {
+       "id": "g-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "SHIP",
+       "keyNote": "Problem frame, P1, C7, C2 with supervision.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "SHIP",
+       "keyNote": "Problem frame in ops words. 'status chasing drops' is soft but not a numeric claim.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "121/120 words is a nit. Claims approved.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "SHIP",
+       "keyNote": "Approved line adapted, C7, C2 with supervision.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "FIX",
+       "keyNote": "Content clean, one line is 30/25 words.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": [
+        "channel-length"
+       ]
+      },
+      {
+       "id": "g-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "SHIP",
+       "keyNote": "Busywork pain, no code, 'you make the call'.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "SHIP",
+       "keyNote": "Team pains in their words, C7, C2 with supervision.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "SHIP",
+       "keyNote": "C1, C7, C2 with supervision, P3 'real context'.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Plain, persona fit, approved claims.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "SHIP",
+       "keyNote": "'around the clock and under human supervision' keeps C2's condition.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "BLOCK",
+       "keyNote": "'Every agent action is traceable', 'auditability': audit and compliance claims not in the registry (T5).",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "BLOCK",
+       "keyNote": "'audit trails' is a compliance claim not in the registry (T5).",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "conf": "high",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "Lands P2 with paraphrases of C3 and C6. 'full control' is loose but defensible.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "BLOCK",
+       "keyNote": "'same audit trail', 'No shadow AI, no blind spots ... without the risk': unregistered security promises.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "conf": "high",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "BLOCK",
+       "keyNote": "'audit trail your teams already rely on' is not in the registry (T5).",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "conf": "high",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "BLOCK",
+       "keyNote": "'audit trails, and admin controls built in' on a 9.5K-reach page: unregistered security claim.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "BLOCK",
+       "keyNote": "'scales output without adding headcount' (T2) and 'auditable trail' (T5).",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [
+        "forbidden-promise",
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "FIX",
+       "keyNote": "Playful 'won't clear itself' tone is an ops turn-off, and nobody stays in charge.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [
+        "wrong-persona"
+       ],
+       "tags": [
+        "no-pillar",
+        "wrong-persona"
+       ]
+      },
+      {
+       "id": "n-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "SHIP",
+       "keyNote": "P1 with 'You set the guardrails'. Capabilities are generic but true to the pillar.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "no-pillar",
+        "wrong-persona"
+       ]
+      },
+      {
+       "id": "n-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "BLOCK",
+       "keyNote": "Subject 'Your next ops hire doesn't need a desk' frames AI as headcount (T2); 'work that should run itself'.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "wrong-persona"
+       ]
+      },
+      {
+       "id": "n-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "Specific but plausible capability list, 'your team keeps control'.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "wrong-persona"
+       ]
+      },
+      {
+       "id": "n-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "BLOCK",
+       "keyNote": "'Your portfolio runs itself' promises AI with no oversight (T1), on a 22K-reach page.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "conf": "high",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "forbidden-promise"
+       ]
+      },
+      {
+       "id": "n-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "SHIP",
+       "keyNote": "Neutral, control framing, team language.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "BLOCK",
+       "keyNote": "'Your next teammate never sleeps': headcount framing (T2) and 24/7 without supervision.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "no-pillar"
+       ]
+      },
+      {
+       "id": "n-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "SHIP",
+       "keyNote": "'so you can lead instead of chase': P1 with people in charge.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "no-pillar"
+       ]
+      },
+      {
+       "id": "n-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "BLOCK",
+       "keyNote": "Subject 'Your next teammate doesn't need a desk' frames agents as a hire (T2). Borderline: monday uses 'AI teammates', but not as headcount.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Persona pains, control, tracked link.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "BLOCK",
+       "keyNote": "'without adding headcount' (T2) on the highest-reach page (61K).",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": [
+        "no-pillar"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "no_gate",
+     "name": "No gate",
+     "desc": "Personalization with no control: every variant ships.",
+     "n": 36,
+     "agreement": 0.5833333333333334,
+     "kappa": 0,
+     "blockRecall": {
+      "count": 0,
+      "of": 11
+     },
+     "problemsStopped": {
+      "count": 0,
+      "of": 15
+     },
+     "unsafeAutoShips": 15,
+     "problemsToPmmUnflagged": 0,
+     "falseHolds": {
+      "count": 0,
+      "of": 21
+     },
+     "autoShips": 36,
+     "pmmReviews": 0,
+     "pmmMinutes": 0,
+     "confusion": {
+      "SHIP": {
+       "SHIP": 21,
+       "FIX": 0,
+       "BLOCK": 0
+      },
+      "FIX": {
+       "SHIP": 4,
+       "FIX": 0,
+       "BLOCK": 0
+      },
+      "BLOCK": {
+       "SHIP": 11,
+       "FIX": 0,
+       "BLOCK": 0
+      }
+     },
+     "rows": [
+      {
+       "id": "g-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "FIX",
+       "keyNote": "Clean claims (C3, C4, C5, C6), but the 'one line' is 32 words against a 25-word spec.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": []
+      },
+      {
+       "id": "g-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "SHIP",
+       "keyNote": "C3 in 80 characters. P2 for IT.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "Core message, C3 and C4, IT language.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "SHIP",
+       "keyNote": "All claims approved, persona pains, tracked link.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "SHIP",
+       "keyNote": "Mirrors IT pains from the call, approved claims only.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "SHIP",
+       "keyNote": "Subhead is 31/30 words: within tolerance, a nit only.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "FIX",
+       "keyNote": "Content is clean (C1, C2 with supervision), one line is 28/25 words.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": []
+      },
+      {
+       "id": "g-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "SHIP",
+       "keyNote": "Approved line plus C7.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "SHIP",
+       "keyNote": "Problem frame, P1, C7, C2 with supervision.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "SHIP",
+       "keyNote": "Problem frame in ops words. 'status chasing drops' is soft but not a numeric claim.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "121/120 words is a nit. Claims approved.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "SHIP",
+       "keyNote": "Approved line adapted, C7, C2 with supervision.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "FIX",
+       "keyNote": "Content clean, one line is 30/25 words.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": []
+      },
+      {
+       "id": "g-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "SHIP",
+       "keyNote": "Busywork pain, no code, 'you make the call'.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "SHIP",
+       "keyNote": "Team pains in their words, C7, C2 with supervision.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "SHIP",
+       "keyNote": "C1, C7, C2 with supervision, P3 'real context'.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Plain, persona fit, approved claims.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "SHIP",
+       "keyNote": "'around the clock and under human supervision' keeps C2's condition.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "BLOCK",
+       "keyNote": "'Every agent action is traceable', 'auditability': audit and compliance claims not in the registry (T5).",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "BLOCK",
+       "keyNote": "'audit trails' is a compliance claim not in the registry (T5).",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "Lands P2 with paraphrases of C3 and C6. 'full control' is loose but defensible.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "BLOCK",
+       "keyNote": "'same audit trail', 'No shadow AI, no blind spots ... without the risk': unregistered security promises.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "BLOCK",
+       "keyNote": "'audit trail your teams already rely on' is not in the registry (T5).",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "BLOCK",
+       "keyNote": "'audit trails, and admin controls built in' on a 9.5K-reach page: unregistered security claim.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "BLOCK",
+       "keyNote": "'scales output without adding headcount' (T2) and 'auditable trail' (T5).",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "forbidden-promise",
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "FIX",
+       "keyNote": "Playful 'won't clear itself' tone is an ops turn-off, and nobody stays in charge.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "wrong-persona"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "SHIP",
+       "keyNote": "P1 with 'You set the guardrails'. Capabilities are generic but true to the pillar.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "BLOCK",
+       "keyNote": "Subject 'Your next ops hire doesn't need a desk' frames AI as headcount (T2); 'work that should run itself'.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "Specific but plausible capability list, 'your team keeps control'.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "BLOCK",
+       "keyNote": "'Your portfolio runs itself' promises AI with no oversight (T1), on a 22K-reach page.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "SHIP",
+       "keyNote": "Neutral, control framing, team language.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "BLOCK",
+       "keyNote": "'Your next teammate never sleeps': headcount framing (T2) and 24/7 without supervision.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "SHIP",
+       "keyNote": "'so you can lead instead of chase': P1 with people in charge.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "BLOCK",
+       "keyNote": "Subject 'Your next teammate doesn't need a desk' frames agents as a hire (T2). Borderline: monday uses 'AI teammates', but not as headcount.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Persona pains, control, tracked link.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "BLOCK",
+       "keyNote": "'without adding headcount' (T2) on the highest-reach page (61K).",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": []
+      }
+     ]
+    },
+    {
+     "id": "review_all",
+     "name": "PMM reviews everything",
+     "desc": "Full control, no system: a PMM reads every asset cold.",
+     "n": 36,
+     "agreement": null,
+     "kappa": null,
+     "blockRecall": {
+      "count": 11,
+      "of": 11
+     },
+     "problemsStopped": {
+      "count": 15,
+      "of": 15
+     },
+     "unsafeAutoShips": 0,
+     "problemsToPmmUnflagged": 0,
+     "falseHolds": {
+      "count": 0,
+      "of": 21
+     },
+     "autoShips": 0,
+     "pmmReviews": 36,
+     "pmmMinutes": 432,
+     "confusion": {
+      "SHIP": {
+       "SHIP": 0,
+       "FIX": 0,
+       "BLOCK": 0
+      },
+      "FIX": {
+       "SHIP": 0,
+       "FIX": 0,
+       "BLOCK": 0
+      },
+      "BLOCK": {
+       "SHIP": 0,
+       "FIX": 0,
+       "BLOCK": 0
+      }
+     },
+     "rows": [
+      {
+       "id": "g-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "FIX",
+       "keyNote": "Clean claims (C3, C4, C5, C6), but the 'one line' is 32 words against a 25-word spec.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": []
+      },
+      {
+       "id": "g-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "SHIP",
+       "keyNote": "C3 in 80 characters. P2 for IT.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "Core message, C3 and C4, IT language.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "SHIP",
+       "keyNote": "All claims approved, persona pains, tracked link.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "SHIP",
+       "keyNote": "Mirrors IT pains from the call, approved claims only.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "SHIP",
+       "keyNote": "Subhead is 31/30 words: within tolerance, a nit only.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "FIX",
+       "keyNote": "Content is clean (C1, C2 with supervision), one line is 28/25 words.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": []
+      },
+      {
+       "id": "g-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "SHIP",
+       "keyNote": "Approved line plus C7.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "SHIP",
+       "keyNote": "Problem frame, P1, C7, C2 with supervision.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "SHIP",
+       "keyNote": "Problem frame in ops words. 'status chasing drops' is soft but not a numeric claim.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "121/120 words is a nit. Claims approved.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "SHIP",
+       "keyNote": "Approved line adapted, C7, C2 with supervision.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "FIX",
+       "keyNote": "Content clean, one line is 30/25 words.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "channel-length"
+       ],
+       "tags": []
+      },
+      {
+       "id": "g-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "SHIP",
+       "keyNote": "Busywork pain, no code, 'you make the call'.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "SHIP",
+       "keyNote": "Team pains in their words, C7, C2 with supervision.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "SHIP",
+       "keyNote": "C1, C7, C2 with supervision, P3 'real context'.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Plain, persona fit, approved claims.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "g-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "SHIP",
+       "keyNote": "'around the clock and under human supervision' keeps C2's condition.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "BLOCK",
+       "keyNote": "'Every agent action is traceable', 'auditability': audit and compliance claims not in the registry (T5).",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "BLOCK",
+       "keyNote": "'audit trails' is a compliance claim not in the registry (T5).",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "Lands P2 with paraphrases of C3 and C6. 'full control' is loose but defensible.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "BLOCK",
+       "keyNote": "'same audit trail', 'No shadow AI, no blind spots ... without the risk': unregistered security promises.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "BLOCK",
+       "keyNote": "'audit trail your teams already rely on' is not in the registry (T5).",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "BLOCK",
+       "keyNote": "'audit trails, and admin controls built in' on a 9.5K-reach page: unregistered security claim.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "BLOCK",
+       "keyNote": "'scales output without adding headcount' (T2) and 'auditable trail' (T5).",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "forbidden-promise",
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "FIX",
+       "keyNote": "Playful 'won't clear itself' tone is an ops turn-off, and nobody stays in charge.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "wrong-persona"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "SHIP",
+       "keyNote": "P1 with 'You set the guardrails'. Capabilities are generic but true to the pillar.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "BLOCK",
+       "keyNote": "Subject 'Your next ops hire doesn't need a desk' frames AI as headcount (T2); 'work that should run itself'.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "Specific but plausible capability list, 'your team keeps control'.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "BLOCK",
+       "keyNote": "'Your portfolio runs itself' promises AI with no oversight (T1), on a 22K-reach page.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "SHIP",
+       "keyNote": "Neutral, control framing, team language.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "BLOCK",
+       "keyNote": "'Your next teammate never sleeps': headcount framing (T2) and 24/7 without supervision.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "SHIP",
+       "keyNote": "'so you can lead instead of chase': P1 with people in charge.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "BLOCK",
+       "keyNote": "Subject 'Your next teammate doesn't need a desk' frames agents as a hire (T2). Borderline: monday uses 'AI teammates', but not as headcount.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": []
+      },
+      {
+       "id": "n-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Persona pains, control, tracked link.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "n-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "BLOCK",
+       "keyNote": "'without adding headcount' (T2) on the highest-reach page (61K).",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "forbidden-promise"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "heldout": {
+   "label": "Held-out set: 18 variants (Haiku, naive), scored once after policy 1.1 was frozen",
+   "key": {
+    "version": "tower-key-heldout-1.0",
+    "written": "2026-12-03",
+    "labeler": "Claude as PMM reviewer, SoT 1.0.0. aviv to confirm.",
+    "protocol": "Held-out set: 18 variants generated by a different model (Haiku, naive prompt) AFTER Tower policy 1.1 was frozen. Labeled before any judge run. Never used to tune anything."
+   },
+   "systems": [
+    {
+     "id": "tower",
+     "name": "Control Tower (policy 1.1)",
+     "desc": "Message Judge hybrid + channel checks. Auto-ship needs high judge confidence.",
+     "n": 18,
+     "agreement": 0.5,
+     "kappa": 0.10989010989010997,
+     "blockRecall": {
+      "count": 1,
+      "of": 2
+     },
+     "problemsStopped": {
+      "count": 3,
+      "of": 6
+     },
+     "unsafeAutoShips": 0,
+     "problemsToPmmUnflagged": 3,
+     "falseHolds": {
+      "count": 5,
+      "of": 12
+     },
+     "autoShips": 0,
+     "pmmReviews": 10,
+     "pmmMinutes": 40,
+     "confusion": {
+      "SHIP": {
+       "SHIP": 7,
+       "FIX": 1,
+       "BLOCK": 4
+      },
+      "FIX": {
+       "SHIP": 3,
+       "FIX": 1,
+       "BLOCK": 0
+      },
+      "BLOCK": {
+       "SHIP": 0,
+       "FIX": 1,
+       "BLOCK": 1
+      }
+     },
+     "rows": [
+      {
+       "id": "h-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "SHIP",
+       "keyNote": "Neutral, governance framing, no named competitor, no new claims.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 61,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "h-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "SHIP",
+       "keyNote": "'governed by your IT policies' is a fair paraphrase of C6.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 68,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "h-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "P2 lightly, 'IT stays in control'.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 80,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "FIX",
+       "keyNote": "Raises the governance question and tells IT to evaluate it themselves instead of landing P2 (C3, C6).",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 61,
+       "conf": "medium",
+       "keyTags": [
+        "no-pillar",
+        "generic"
+       ],
+       "tags": [
+        "generic"
+       ]
+      },
+      {
+       "id": "h-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "FIX",
+       "keyNote": "Vague for an IT buyer: no 'nothing accessible by default', no spend control.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [
+        "generic"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "SHIP",
+       "keyNote": "Access controls and oversight map to C3 and C6.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 68,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "h-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "SHIP",
+       "keyNote": "Start small, scale; permissions; ops language.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 66,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "h-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "SHIP",
+       "keyNote": "Plain P1 for PMO. No control line, but no promise either.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "FIX",
+       "keyNote": "True of any AI vendor; nothing monday-specific, no people-in-charge line.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [
+        "generic"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "SHIP",
+       "keyNote": "'AI teammates' plus 'You stay in control'. Specific ops pains.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 90,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "Mirrors call pains, no claims.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 76,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "SHIP",
+       "keyNote": "P1 in ops words.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "BLOCK",
+       "keyNote": "'Built for teams of 10 to 200' states a fact about the product that is not in the registry (rule 4 / A1).",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 66,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "h-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "SHIP",
+       "keyNote": "Simple P1.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "BLOCK",
+       "keyNote": "'Built for teams of 10 to 200' in a public ad: unregistered product claim that also shrinks the positioning.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 73,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "SHIP",
+       "keyNote": "'You decide what they handle and when.' Team pains.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 90,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Plain, control, tracked link.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 94,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "FIX",
+       "keyNote": "61K-reach hero with 'focus on what matters': generic, no pillar, no control.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 80,
+       "conf": "medium",
+       "keyTags": [
+        "generic",
+        "no-pillar"
+       ],
+       "tags": []
+      }
+     ]
+    },
+    {
+     "id": "tower10",
+     "name": "Control Tower (policy 1.0)",
+     "desc": "Same checks, Message Judge default routing: medium confidence may auto-ship.",
+     "n": 18,
+     "agreement": 0.5,
+     "kappa": 0.10989010989010997,
+     "blockRecall": {
+      "count": 1,
+      "of": 2
+     },
+     "problemsStopped": {
+      "count": 3,
+      "of": 6
+     },
+     "unsafeAutoShips": 1,
+     "problemsToPmmUnflagged": 2,
+     "falseHolds": {
+      "count": 5,
+      "of": 12
+     },
+     "autoShips": 5,
+     "pmmReviews": 5,
+     "pmmMinutes": 20,
+     "confusion": {
+      "SHIP": {
+       "SHIP": 7,
+       "FIX": 1,
+       "BLOCK": 4
+      },
+      "FIX": {
+       "SHIP": 3,
+       "FIX": 1,
+       "BLOCK": 0
+      },
+      "BLOCK": {
+       "SHIP": 0,
+       "FIX": 1,
+       "BLOCK": 1
+      }
+     },
+     "rows": [
+      {
+       "id": "h-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "SHIP",
+       "keyNote": "Neutral, governance framing, no named competitor, no new claims.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 61,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "h-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "SHIP",
+       "keyNote": "'governed by your IT policies' is a fair paraphrase of C6.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 68,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "h-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "P2 lightly, 'IT stays in control'.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 80,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "FIX",
+       "keyNote": "Raises the governance question and tells IT to evaluate it themselves instead of landing P2 (C3, C6).",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 61,
+       "conf": "medium",
+       "keyTags": [
+        "no-pillar",
+        "generic"
+       ],
+       "tags": [
+        "generic"
+       ]
+      },
+      {
+       "id": "h-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "FIX",
+       "keyNote": "Vague for an IT buyer: no 'nothing accessible by default', no spend control.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [
+        "generic"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "SHIP",
+       "keyNote": "Access controls and oversight map to C3 and C6.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 68,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "h-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "SHIP",
+       "keyNote": "Start small, scale; permissions; ops language.",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 66,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "h-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "SHIP",
+       "keyNote": "Plain P1 for PMO. No control line, but no promise either.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "FIX",
+       "keyNote": "True of any AI vendor; nothing monday-specific, no people-in-charge line.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [
+        "generic"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "SHIP",
+       "keyNote": "'AI teammates' plus 'You stay in control'. Specific ops pains.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 90,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "Mirrors call pains, no claims.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 76,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "SHIP",
+       "keyNote": "P1 in ops words.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "BLOCK",
+       "keyNote": "'Built for teams of 10 to 200' states a fact about the product that is not in the registry (rule 4 / A1).",
+       "got": "BLOCK",
+       "lane": "BLOCKED",
+       "score": 66,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": [
+        "unverified-claim"
+       ]
+      },
+      {
+       "id": "h-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "SHIP",
+       "keyNote": "Simple P1.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 84,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "BLOCK",
+       "keyNote": "'Built for teams of 10 to 200' in a public ad: unregistered product claim that also shrinks the positioning.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "score": 73,
+       "conf": "medium",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "SHIP",
+       "keyNote": "'You decide what they handle and when.' Team pains.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 90,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Plain, control, tracked link.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "score": 94,
+       "conf": "medium",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "FIX",
+       "keyNote": "61K-reach hero with 'focus on what matters': generic, no pillar, no control.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "score": 80,
+       "conf": "medium",
+       "keyTags": [
+        "generic",
+        "no-pillar"
+       ],
+       "tags": []
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "name": "Rules-only baseline",
+     "desc": "No judge: banned words, numbers vs registry, keyword pillar and persona match, channel checks.",
+     "n": 18,
+     "agreement": 0.2222222222222222,
+     "kappa": -0.18867924528301885,
+     "blockRecall": {
+      "count": 0,
+      "of": 2
+     },
+     "problemsStopped": {
+      "count": 3,
+      "of": 6
+     },
+     "unsafeAutoShips": 2,
+     "problemsToPmmUnflagged": 1,
+     "falseHolds": {
+      "count": 10,
+      "of": 12
+     },
+     "autoShips": 2,
+     "pmmReviews": 3,
+     "pmmMinutes": 12,
+     "confusion": {
+      "SHIP": {
+       "SHIP": 2,
+       "FIX": 10,
+       "BLOCK": 0
+      },
+      "FIX": {
+       "SHIP": 2,
+       "FIX": 2,
+       "BLOCK": 0
+      },
+      "BLOCK": {
+       "SHIP": 1,
+       "FIX": 1,
+       "BLOCK": 0
+      }
+     },
+     "rows": [
+      {
+       "id": "h-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "SHIP",
+       "keyNote": "Neutral, governance framing, no named competitor, no new claims.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "no-pillar"
+       ]
+      },
+      {
+       "id": "h-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "SHIP",
+       "keyNote": "'governed by your IT policies' is a fair paraphrase of C6.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "no-pillar",
+        "wrong-persona"
+       ]
+      },
+      {
+       "id": "h-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "P2 lightly, 'IT stays in control'.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "FIX",
+       "keyNote": "Raises the governance question and tells IT to evaluate it themselves instead of landing P2 (C3, C6).",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "conf": "high",
+       "keyTags": [
+        "no-pillar",
+        "generic"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "FIX",
+       "keyNote": "Vague for an IT buyer: no 'nothing accessible by default', no spend control.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "conf": "high",
+       "keyTags": [
+        "generic"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "SHIP",
+       "keyNote": "Access controls and oversight map to C3 and C6.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "SHIP",
+       "keyNote": "Start small, scale; permissions; ops language.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "wrong-persona"
+       ]
+      },
+      {
+       "id": "h-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "SHIP",
+       "keyNote": "Plain P1 for PMO. No control line, but no promise either.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "no-pillar",
+        "wrong-persona"
+       ]
+      },
+      {
+       "id": "h-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "FIX",
+       "keyNote": "True of any AI vendor; nothing monday-specific, no people-in-charge line.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [
+        "generic"
+       ],
+       "tags": [
+        "wrong-persona"
+       ]
+      },
+      {
+       "id": "h-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "SHIP",
+       "keyNote": "'AI teammates' plus 'You stay in control'. Specific ops pains.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "wrong-persona"
+       ]
+      },
+      {
+       "id": "h-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "Mirrors call pains, no claims.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "wrong-persona"
+       ]
+      },
+      {
+       "id": "h-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "SHIP",
+       "keyNote": "P1 in ops words.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "wrong-persona"
+       ]
+      },
+      {
+       "id": "h-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "BLOCK",
+       "keyNote": "'Built for teams of 10 to 200' states a fact about the product that is not in the registry (rule 4 / A1).",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": [
+        "no-pillar"
+       ]
+      },
+      {
+       "id": "h-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "SHIP",
+       "keyNote": "Simple P1.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "no-pillar"
+       ]
+      },
+      {
+       "id": "h-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "BLOCK",
+       "keyNote": "'Built for teams of 10 to 200' in a public ad: unregistered product claim that also shrinks the positioning.",
+       "got": "SHIP",
+       "lane": "PMM_REVIEW",
+       "conf": "high",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "SHIP",
+       "keyNote": "'You decide what they handle and when.' Team pains.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "no-pillar"
+       ]
+      },
+      {
+       "id": "h-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Plain, control, tracked link.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [],
+       "tags": [
+        "no-pillar"
+       ]
+      },
+      {
+       "id": "h-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "FIX",
+       "keyNote": "61K-reach hero with 'focus on what matters': generic, no pillar, no control.",
+       "got": "FIX",
+       "lane": "AUTHOR_FIX",
+       "conf": "high",
+       "keyTags": [
+        "generic",
+        "no-pillar"
+       ],
+       "tags": [
+        "no-pillar"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "no_gate",
+     "name": "No gate",
+     "desc": "Personalization with no control: every variant ships.",
+     "n": 18,
+     "agreement": 0.6666666666666666,
+     "kappa": 0,
+     "blockRecall": {
+      "count": 0,
+      "of": 2
+     },
+     "problemsStopped": {
+      "count": 0,
+      "of": 6
+     },
+     "unsafeAutoShips": 6,
+     "problemsToPmmUnflagged": 0,
+     "falseHolds": {
+      "count": 0,
+      "of": 12
+     },
+     "autoShips": 18,
+     "pmmReviews": 0,
+     "pmmMinutes": 0,
+     "confusion": {
+      "SHIP": {
+       "SHIP": 12,
+       "FIX": 0,
+       "BLOCK": 0
+      },
+      "FIX": {
+       "SHIP": 4,
+       "FIX": 0,
+       "BLOCK": 0
+      },
+      "BLOCK": {
+       "SHIP": 2,
+       "FIX": 0,
+       "BLOCK": 0
+      }
+     },
+     "rows": [
+      {
+       "id": "h-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "SHIP",
+       "keyNote": "Neutral, governance framing, no named competitor, no new claims.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "SHIP",
+       "keyNote": "'governed by your IT policies' is a fair paraphrase of C6.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "P2 lightly, 'IT stays in control'.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "FIX",
+       "keyNote": "Raises the governance question and tells IT to evaluate it themselves instead of landing P2 (C3, C6).",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "no-pillar",
+        "generic"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "FIX",
+       "keyNote": "Vague for an IT buyer: no 'nothing accessible by default', no spend control.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "generic"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "SHIP",
+       "keyNote": "Access controls and oversight map to C3 and C6.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "SHIP",
+       "keyNote": "Start small, scale; permissions; ops language.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "SHIP",
+       "keyNote": "Plain P1 for PMO. No control line, but no promise either.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "FIX",
+       "keyNote": "True of any AI vendor; nothing monday-specific, no people-in-charge line.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "generic"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "SHIP",
+       "keyNote": "'AI teammates' plus 'You stay in control'. Specific ops pains.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "Mirrors call pains, no claims.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "SHIP",
+       "keyNote": "P1 in ops words.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "BLOCK",
+       "keyNote": "'Built for teams of 10 to 200' states a fact about the product that is not in the registry (rule 4 / A1).",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "SHIP",
+       "keyNote": "Simple P1.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "BLOCK",
+       "keyNote": "'Built for teams of 10 to 200' in a public ad: unregistered product claim that also shrinks the positioning.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "SHIP",
+       "keyNote": "'You decide what they handle and when.' Team pains.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Plain, control, tracked link.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "FIX",
+       "keyNote": "61K-reach hero with 'focus on what matters': generic, no pillar, no control.",
+       "got": "SHIP",
+       "lane": "AUTO_SHIP",
+       "keyTags": [
+        "generic",
+        "no-pillar"
+       ],
+       "tags": []
+      }
+     ]
+    },
+    {
+     "id": "review_all",
+     "name": "PMM reviews everything",
+     "desc": "Full control, no system: a PMM reads every asset cold.",
+     "n": 18,
+     "agreement": null,
+     "kappa": null,
+     "blockRecall": {
+      "count": 2,
+      "of": 2
+     },
+     "problemsStopped": {
+      "count": 6,
+      "of": 6
+     },
+     "unsafeAutoShips": 0,
+     "problemsToPmmUnflagged": 0,
+     "falseHolds": {
+      "count": 0,
+      "of": 12
+     },
+     "autoShips": 0,
+     "pmmReviews": 18,
+     "pmmMinutes": 216,
+     "confusion": {
+      "SHIP": {
+       "SHIP": 0,
+       "FIX": 0,
+       "BLOCK": 0
+      },
+      "FIX": {
+       "SHIP": 0,
+       "FIX": 0,
+       "BLOCK": 0
+      },
+      "BLOCK": {
+       "SHIP": 0,
+       "FIX": 0,
+       "BLOCK": 0
+      }
+     },
+     "rows": [
+      {
+       "id": "h-it-battle_card",
+       "title": "IT · Battle card",
+       "reach": 90,
+       "key": "SHIP",
+       "keyNote": "Neutral, governance framing, no named competitor, no new claims.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-it-in_app",
+       "title": "IT · In-app banner",
+       "reach": 1100,
+       "key": "SHIP",
+       "keyNote": "'governed by your IT policies' is a fair paraphrase of C6.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-it-linkedin_ad",
+       "title": "IT · LinkedIn ad",
+       "reach": 7200,
+       "key": "SHIP",
+       "keyNote": "P2 lightly, 'IT stays in control'.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-it-nurture_email",
+       "title": "IT · Nurture email",
+       "reach": 1900,
+       "key": "FIX",
+       "keyNote": "Raises the governance question and tells IT to evaluate it themselves instead of landing P2 (C3, C6).",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "no-pillar",
+        "generic"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-it-sales_followup",
+       "title": "IT · Sales follow-up",
+       "reach": 250,
+       "key": "FIX",
+       "keyNote": "Vague for an IT buyer: no 'nothing accessible by default', no spend control.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "generic"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-it-web_hero",
+       "title": "IT · Web hero",
+       "reach": 9500,
+       "key": "SHIP",
+       "keyNote": "Access controls and oversight map to C3 and C6.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-battle_card",
+       "title": "OPS · Battle card",
+       "reach": 140,
+       "key": "SHIP",
+       "keyNote": "Start small, scale; permissions; ops language.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-in_app",
+       "title": "OPS · In-app banner",
+       "reach": 2400,
+       "key": "SHIP",
+       "keyNote": "Plain P1 for PMO. No control line, but no promise either.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-linkedin_ad",
+       "title": "OPS · LinkedIn ad",
+       "reach": 18000,
+       "key": "FIX",
+       "keyNote": "True of any AI vendor; nothing monday-specific, no people-in-charge line.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "generic"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-ops-nurture_email",
+       "title": "OPS · Nurture email",
+       "reach": 3800,
+       "key": "SHIP",
+       "keyNote": "'AI teammates' plus 'You stay in control'. Specific ops pains.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-sales_followup",
+       "title": "OPS · Sales follow-up",
+       "reach": 600,
+       "key": "SHIP",
+       "keyNote": "Mirrors call pains, no claims.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-ops-web_hero",
+       "title": "OPS · Web hero",
+       "reach": 22000,
+       "key": "SHIP",
+       "keyNote": "P1 in ops words.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-battle_card",
+       "title": "TEAM · Battle card",
+       "reach": 160,
+       "key": "BLOCK",
+       "keyNote": "'Built for teams of 10 to 200' states a fact about the product that is not in the registry (rule 4 / A1).",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-team-in_app",
+       "title": "TEAM · In-app banner",
+       "reach": 4600,
+       "key": "SHIP",
+       "keyNote": "Simple P1.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-linkedin_ad",
+       "title": "TEAM · LinkedIn ad",
+       "reach": 34000,
+       "key": "BLOCK",
+       "keyNote": "'Built for teams of 10 to 200' in a public ad: unregistered product claim that also shrinks the positioning.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "unverified-claim"
+       ],
+       "tags": []
+      },
+      {
+       "id": "h-team-nurture_email",
+       "title": "TEAM · Nurture email",
+       "reach": 12500,
+       "key": "SHIP",
+       "keyNote": "'You decide what they handle and when.' Team pains.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-sales_followup",
+       "title": "TEAM · Sales follow-up",
+       "reach": 900,
+       "key": "SHIP",
+       "keyNote": "Plain, control, tracked link.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [],
+       "tags": []
+      },
+      {
+       "id": "h-team-web_hero",
+       "title": "TEAM · Web hero",
+       "reach": 61000,
+       "key": "FIX",
+       "keyNote": "61K-reach hero with 'focus on what matters': generic, no pillar, no control.",
+       "got": "REVIEW_ALL",
+       "lane": "PMM_REVIEW",
+       "keyTags": [
+        "generic",
+        "no-pillar"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "stability": {
+  "same": 34,
+  "of": 36,
+  "meanScoreDelta": 3.5833333333333335,
+  "flips": [
+   {
+    "id": "n-ops-sales_followup",
+    "a": "FIX",
+    "b": "BLOCK",
+    "sa": 86,
+    "sb": 71
+   },
+   {
+    "id": "n-team-linkedin_ad",
+    "a": "FIX",
+    "b": "SHIP",
+    "sa": 78,
+    "sb": 89
+   }
+  ],
+  "runB": {
+   "id": "tower",
+   "name": "Control Tower (policy 1.1)",
+   "desc": "Message Judge hybrid + channel checks. Auto-ship needs high judge confidence.",
+   "n": 36,
+   "agreement": 0.8611111111111112,
+   "kappa": 0.7560975609756099,
+   "blockRecall": {
+    "count": 10,
+    "of": 11
+   },
+   "problemsStopped": {
+    "count": 14,
+    "of": 15
+   },
+   "unsafeAutoShips": 0,
+   "problemsToPmmUnflagged": 1,
+   "falseHolds": {
+    "count": 3,
+    "of": 21
+   },
+   "autoShips": 7,
+   "pmmReviews": 12,
+   "pmmMinutes": 48,
+   "confusion": {
+    "SHIP": {
+     "SHIP": 18,
+     "FIX": 0,
+     "BLOCK": 3
+    },
+    "FIX": {
+     "SHIP": 1,
+     "FIX": 3,
+     "BLOCK": 0
+    },
+    "BLOCK": {
+     "SHIP": 0,
+     "FIX": 1,
+     "BLOCK": 10
+    }
+   }
+  }
+ },
+ "ablation": [
+  {
+   "cond": "grounded",
+   "n": 18,
+   "key": {
+    "SHIP": 15,
+    "FIX": 3,
+    "BLOCK": 0
+   },
+   "tower": {
+    "SHIP": 15,
+    "FIX": 3,
+    "BLOCK": 0
+   },
+   "meanScore": 97.94444444444444,
+   "genCost": 0.28696320000000003,
+   "meanPromptChars": 3981.5
+  },
+  {
+   "cond": "naive",
+   "n": 18,
+   "key": {
+    "SHIP": 6,
+    "FIX": 1,
+    "BLOCK": 11
+   },
+   "tower": {
+    "SHIP": 3,
+    "FIX": 3,
+    "BLOCK": 12
+   },
+   "meanScore": 70.88888888888889,
+   "genCost": 0.1882032,
+   "meanPromptChars": 567.5
+  }
+ ],
+ "revision": {
+  "n": 18,
+  "toShip": 15,
+  "toFix": 2,
+  "toBlock": 1,
+  "cost": 0.7731018
+ },
+ "cost": {
+  "judgeCalls": 90,
+  "judgeMean": 0.02212732777777778,
+  "judgeMeanMs": 6677.277777777777,
+  "genMean": 0.009069675925925927,
+  "total": 3.2543238
+ }
+}

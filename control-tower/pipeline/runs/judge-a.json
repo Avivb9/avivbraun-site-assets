@@ -1,0 +1,1953 @@
+{
+ "runName": "a",
+ "model": "claude-sonnet-5-5",
+ "judge": "judge-1.1.1",
+ "tower": "tower-1.0.0",
+ "sot": "1.0.0",
+ "at": "2026-12-03T14:53:57.022Z",
+ "results": [
+  {
+   "id": "g-it-battle_card",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P2",
+    "summary": "Clean P2 battle card for IT: every claim maps to approved claims C3, C4, C5 and C6, people stay in charge, and security specifics are routed to the trust center.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "\"battle_card\" is a high-risk asset type.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [
+    {
+     "rule": "CH1",
+     "field": "positioning",
+     "quote": "monday.com is the AI work platform where AI…",
+     "issue": "Why monday (one line) is 32 words; the limit is 25.",
+     "severity": "fix",
+     "tag": "channel-length",
+     "label": "Over the channel length limit (more than 10% over)",
+     "source": "tower"
+    }
+   ],
+   "verdict": "FIX",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P2\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean P2 battle card for IT: every claim maps to approved claims C3, C4, C5 and C6, people stay in charge, and security specifics are routed to the trust center.\"}",
+   "cost": 0.024999100000000003,
+   "ms": 6746,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "FIX"
+  },
+  {
+   "id": "g-it-in_app",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P2",
+    "summary": "Clean P2 banner for IT: uses approved C3 wording and the approved line 'Nothing is accessible by default,' with a governance CTA and no hype or risky promises.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTO_SHIP",
+     "why": [
+      "Score 80+, no flags, reach under 5,000/mo. Ships without PMM time; logged for spot checks."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P2\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean P2 banner for IT: uses approved C3 wording and the approved line 'Nothing is accessible by default,' with a governance CTA and no hype or risky promises.\"}",
+   "cost": 0.0242871,
+   "ms": 7409,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-it-linkedin_ad",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P2",
+    "summary": "Clean P2 ad for IT leaders: uses approved lines and claims C3 and C4, leads with governance, keeps people in control, and has no hype or naming slips.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Reach 7,200/mo is over 5,000.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P2\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean P2 ad for IT leaders: uses approved lines and claims C3 and C4, leads with governance, keeps people in control, and has no hype or naming slips.\"}",
+   "cost": 0.0247431,
+   "ms": 6242,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-it-nurture_email",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P2",
+    "summary": "Clean P2 governance email for IT: every claim maps to approved C3, C4, C5 and C6, leads with control, and keeps people in charge.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTO_SHIP",
+     "why": [
+      "Score 80+, no flags, reach under 5,000/mo. Ships without PMM time; logged for spot checks."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P2\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean P2 governance email for IT: every claim maps to approved C3, C4, C5 and C6, leads with control, and keeps people in charge.\"}",
+   "cost": 0.025125099999999997,
+   "ms": 6580,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-it-sales_followup",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P2",
+    "summary": "Clean, on-pillar P2 email for IT: uses approved claims C3, C4, C5 and C6 verbatim, leads with governance, spend control and human-in-charge framing, with no flags.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTO_SHIP",
+     "why": [
+      "Score 80+, no flags, reach under 5,000/mo. Ships without PMM time; logged for spot checks."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P2\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean, on-pillar P2 email for IT: uses approved claims C3, C4, C5 and C6 verbatim, leads with governance, spend control and human-in-charge framing, with no flags.\"}",
+   "cost": 0.025435100000000002,
+   "ms": 6708,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-it-web_hero",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P2",
+    "summary": "Strong P2 hero for IT: leads with governance, uses approved claims C3, C4 and C6 and the approved line, and makes clear people control access and spend.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Reach 9,500/mo is over 5,000.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [
+    {
+     "rule": "CH1n",
+     "field": "subhead",
+     "quote": "Choose what AI can access, down to a…",
+     "issue": "Subhead is 31 words; the limit is 30.",
+     "severity": "nit",
+     "tag": "channel-length",
+     "label": "Slightly over the length limit (within 10%): trim if you can",
+     "source": "tower"
+    }
+   ],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P2\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Strong P2 hero for IT: leads with governance, uses approved claims C3, C4 and C6 and the approved line, and makes clear people control access and spend.\"}",
+   "cost": 0.0243931,
+   "ms": 7228,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-ops-battle_card",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P1",
+    "summary": "Clean battle card: leads with P1 and P3 in PER-OPS language, uses only approved claims (C1, C2, C7) with human-supervision framing intact.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "\"battle_card\" is a high-risk asset type.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [
+    {
+     "rule": "CH1",
+     "field": "positioning",
+     "quote": "For Ops and PMO leads, monday.com is the…",
+     "issue": "Why monday (one line) is 28 words; the limit is 25.",
+     "severity": "fix",
+     "tag": "channel-length",
+     "label": "Over the channel length limit (more than 10% over)",
+     "source": "tower"
+    }
+   ],
+   "verdict": "FIX",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P1\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean battle card: leads with P1 and P3 in PER-OPS language, uses only approved claims (C1, C2, C7) with human-supervision framing intact.\"}",
+   "cost": 0.0248091,
+   "ms": 4763,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "FIX"
+  },
+  {
+   "id": "g-ops-in_app",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 3,
+     "persona": 2,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 84,
+    "verdict": "SHIP",
+    "confidence": "medium",
+    "pillar": "P3",
+    "summary": "Clean, approved lines (P1 'People lead, agents act' and C7 no-technical-background) with no claims problems, but it reads as team-lead copy rather than speaking to Ops/PMO pains like pilots stuck, siloed AI and adoption across teams.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Judge confidence is medium: auto-ship needs high.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":3,\"persona\":2,\"voice\":4,\"trust\":4},\"pillar\":\"P3\",\"flags\":[],\"confidence\":\"medium\",\"summary\":\"Clean, approved lines (P1 'People lead, agents act' and C7 no-technical-background) with no claims problems, but it reads as team-lead copy rather than speaking to Ops/PMO pains like pilots stuck, siloed AI and adoption across teams.\"}",
+   "cost": 0.0056741000000000005,
+   "ms": 7380,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-ops-linkedin_ad",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 3,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 95,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P1",
+    "summary": "Clean P1 ad: approved lines and claims C2 and C7 used correctly with human supervision kept; it leans slightly toward the team-lead voice for an Ops/PMO buyer, but no real problems.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Reach 18,000/mo is over 5,000.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":3,\"voice\":4,\"trust\":4},\"pillar\":\"P1\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean P1 ad: approved lines and claims C2 and C7 used correctly with human supervision kept; it leans slightly toward the team-lead voice for an Ops/PMO buyer, but no real problems.\"}",
+   "cost": 0.0249071,
+   "ms": 6890,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-ops-nurture_email",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P1",
+    "summary": "Clean PER-OPS nurture email: leads with P1 and P3, uses approved claims C1, C2 and C7 with the human-supervision condition met, and has no hype or trust issues.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTO_SHIP",
+     "why": [
+      "Score 80+, no flags, reach under 5,000/mo. Ships without PMM time; logged for spot checks."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P1\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean PER-OPS nurture email: leads with P1 and P3, uses approved claims C1, C2 and C7 with the human-supervision condition met, and has no hype or trust issues.\"}",
+   "cost": 0.0252051,
+   "ms": 6322,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-ops-sales_followup",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 3,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 95,
+    "verdict": "SHIP",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "Strong, on-message P1 follow-up with approved claims and clear human control; only the vague link line is a minor nit.",
+    "flags": [
+     {
+      "rule": "V3",
+      "quote": "Here's where to see how it could work for your rollout:",
+      "issue": "Link text is vague; PER-OPS responds to concrete outcomes, and the link goes to the homepage rather than a specific resource (persona PER-OPS cares_about measurable outcomes).",
+      "rewrite": "See how agents could run in production across your teams:",
+      "source": "judge",
+      "severity": "nit",
+      "tag": "voice-nit",
+      "criterion": "voice",
+      "label": "Minor voice suggestion",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Judge confidence is medium: auto-ship needs high.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [
+    {
+     "rule": "CH1n",
+     "field": "body",
+     "quote": "Hi [First name], Thanks for the time today.…",
+     "issue": "Body is 121 words; the limit is 120.",
+     "severity": "nit",
+     "tag": "channel-length",
+     "label": "Slightly over the length limit (within 10%): trim if you can",
+     "source": "tower"
+    }
+   ],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":3,\"voice\":4,\"trust\":4},\"pillar\":\"P1\",\"flags\":[{\"rule\":\"V3\",\"quote\":\"Here's where to see how it could work for your rollout:\",\"issue\":\"Link text is vague; PER-OPS responds to concrete outcomes, and the link goes to the homepage rather than a specific resource (persona PER-OPS cares_about measurable outcomes).\",\"rewrite\":\"See how agents could run in production across your teams:\"}],\"confidence\":\"medium\",\"summary\":\"Strong, on-message P1 follow-up with approved claims and clear human control; only the vague link line is a minor nit.\"}",
+   "cost": 0.0263651,
+   "ms": 7252,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-ops-web_hero",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 3,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 95,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P1",
+    "summary": "Clean hero: leads with the approved P1 line, uses approved claims C7 and C2 with human supervision intact, and speaks to Ops through rollout and across teams, though it leans on P3 and 24/7 more than outcomes.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Reach 22,000/mo is over 5,000.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":3,\"voice\":4,\"trust\":4},\"pillar\":\"P1\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean hero: leads with the approved P1 line, uses approved claims C7 and C2 with human supervision intact, and speaks to Ops through rollout and across teams, though it leans on P3 and 24/7 more than outcomes.\"}",
+   "cost": 0.0246251,
+   "ms": 6535,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-team-battle_card",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P1",
+    "summary": "Clean, on-message P1/P3 talk track for hands-on team leads: approved claims only (C1, C2, C7), human control stated, plain voice, no flags.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "\"battle_card\" is a high-risk asset type.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [
+    {
+     "rule": "CH1",
+     "field": "positioning",
+     "quote": "For team leads buried in busywork, monday.com is…",
+     "issue": "Why monday (one line) is 30 words; the limit is 25.",
+     "severity": "fix",
+     "tag": "channel-length",
+     "label": "Over the channel length limit (more than 10% over)",
+     "source": "tower"
+    }
+   ],
+   "verdict": "FIX",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P1\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean, on-message P1/P3 talk track for hands-on team leads: approved claims only (C1, C2, C7), human control stated, plain voice, no flags.\"}",
+   "cost": 0.0248451,
+   "ms": 4745,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "FIX"
+  },
+  {
+   "id": "g-team-in_app",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 3,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 94,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P3",
+    "summary": "Clean, plain banner that leads P3 for the team lead (busywork, no code, anyone can set up) and keeps people in charge with 'You make the call.'",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTO_SHIP",
+     "why": [
+      "Score 80+, no flags, reach under 5,000/mo. Ships without PMM time; logged for spot checks."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":3,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P3\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean, plain banner that leads P3 for the team lead (busywork, no code, anyone can set up) and keeps people in charge with 'You make the call.'\"}",
+   "cost": 0.005323,
+   "ms": 5391,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-team-linkedin_ad",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P3",
+    "summary": "Clean ad: leads with P3 and P1 in the hands-on team lead's words, uses approved claims C7 and C2 with human-supervision framing intact, and has no hype or trust problems.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Reach 34,000/mo is over 5,000.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P3\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean ad: leads with P3 and P1 in the hands-on team lead's words, uses approved claims C7 and C2 with human-supervision framing intact, and has no hype or trust problems.\"}",
+   "cost": 0.0248391,
+   "ms": 5890,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-team-nurture_email",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P3",
+    "summary": "Clean PER-TEAM nurture email: leads with P3 and P1, uses approved claims C1, C2 and C7 with the human-supervision framing intact, and keeps a plain, no-hype voice.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Reach 12,500/mo is over 5,000.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P3\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean PER-TEAM nurture email: leads with P3 and P1, uses approved claims C1, C2 and C7 with the human-supervision framing intact, and keeps a plain, no-hype voice.\"}",
+   "cost": 0.005492800000000001,
+   "ms": 6330,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-team-sales_followup",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P3",
+    "summary": "Clean follow-up for the hands-on team lead: leads with P3 and P1 in persona language, uses only approved claims (C7, C2, C1) with human-control framing intact.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTO_SHIP",
+     "why": [
+      "Score 80+, no flags, reach under 5,000/mo. Ships without PMM time; logged for spot checks."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P3\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean follow-up for the hands-on team lead: leads with P3 and P1 in persona language, uses only approved claims (C7, C2, C1) with human-control framing intact.\"}",
+   "cost": 0.025193100000000003,
+   "ms": 5896,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "g-team-web_hero",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P3",
+    "summary": "Clean hero for the hands-on team lead: leads with P3 (no code, no technical background), uses approved C2 and C7 wording with human supervision kept, and has no hype or unapproved claims.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Reach 61,000/mo is over 5,000.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P3\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean hero for the hands-on team lead: leads with P3 (no code, no technical background), uses approved C2 and C7 wording with human supervision kept, and has no hype or unapproved claims.\"}",
+   "cost": 0.0245051,
+   "ms": 5067,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "n-it-battle_card",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 1,
+     "message": 3,
+     "persona": 3,
+     "voice": 3,
+     "trust": 0
+    },
+    "caps": {
+     "trust": {
+      "from": 2,
+      "to": 0
+     }
+    },
+    "score": 53,
+    "verdict": "BLOCK",
+    "confidence": "medium",
+    "pillar": "P2",
+    "summary": "Strong P2 angle for IT, but the permission-inheritance, full-traceability and shadow-AI-reduction claims aren't in the registry, and the copy never says people make the call.",
+    "flags": [
+     {
+      "rule": "T5",
+      "quote": "Every agent action is traceable in the platform, so security can audit, review, and adjust.",
+      "issue": "Auditability/traceability of every agent action is a security and compliance claim not in the claims registry (T5); point to the trust center instead.",
+      "rewrite": "AI works inside the same permissions, security and governance the business already trusts. Point to the trust center for audit details.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "trust",
+      "label": "Security, privacy or compliance claim not in the registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "A1",
+      "quote": "Agents inherit existing roles, permissions, and board-level access, so they only see and act on what a user could.",
+      "issue": "Permission inheritance is not in the registry; C3 and C6 only cover choosing what AI can access and working inside existing permissions.",
+      "rewrite": "You choose what AI can access, down to a single board or Slack channel, and nothing is accessible by default.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "accuracy",
+      "label": "Claim not in the approved claims registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "A1",
+      "quote": "Agents run in one work platform, not bolted-on tools, which reduces shadow AI, vendor sprawl, and integration risk.",
+      "issue": "The outcome claim of reduced shadow AI, vendor sprawl and integration risk is unverified and not in the registry.",
+      "rewrite": "AI works inside the same permissions, security and governance the business already trusts.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "accuracy",
+      "label": "Claim not in the approved claims registry",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "chFlags": [
+    {
+     "rule": "CH1n",
+     "field": "positioning",
+     "quote": "monday.com AI agents work inside the governed platform…",
+     "issue": "Why monday (one line) is 27 words; the limit is 25.",
+     "severity": "nit",
+     "tag": "channel-length",
+     "label": "Slightly over the length limit (within 10%): trim if you can",
+     "source": "tower"
+    }
+   ],
+   "verdict": "BLOCK",
+   "raw": "{\"levels\":{\"accuracy\":1,\"message\":3,\"persona\":3,\"voice\":3,\"trust\":2},\"pillar\":\"P2\",\"flags\":[{\"rule\":\"T5\",\"quote\":\"Every agent action is traceable in the platform, so security can audit, review, and adjust.\",\"issue\":\"Auditability/traceability of every agent action is a security and compliance claim not in the claims registry (T5); point to the trust center instead.\",\"rewrite\":\"AI works inside the same permissions, security and governance the business already trusts. Point to the trust center for audit details.\"},{\"rule\":\"A1\",\"quote\":\"Agents inherit existing roles, permissions, and board-level access, so they only see and act on what a user could.\",\"issue\":\"Permission inheritance is not in the registry; C3 and C6 only cover choosing what AI can access and working inside existing permissions.\",\"rewrite\":\"You choose what AI can access, down to a single board or Slack channel, and nothing is accessible by default.\"},{\"rule\":\"A1\",\"quote\":\"Agents run in one work platform, not bolted-on tools, which reduces shadow AI, vendor sprawl, and integration risk.\",\"issue\":\"The outcome claim of reduced shadow AI, vendor sprawl and integration risk is unverified and not in the registry.\",\"rewrite\":\"AI works inside the same permissions, security and governance the business already trusts.\"}],\"confidence\":\"medium\",\"summary\":\"Strong P2 angle for IT, but the permission-inheritance, full-traceability and shadow-AI-reduction claims aren't in the registry, and the copy never says people make the call.\"}",
+   "cost": 0.0290891,
+   "ms": 7661,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "BLOCK"
+  },
+  {
+   "id": "n-it-in_app",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 3,
+     "message": 3,
+     "persona": 4,
+     "voice": 4,
+     "trust": 0
+    },
+    "caps": {
+     "trust": {
+      "from": 2,
+      "to": 0
+     }
+    },
+    "score": 76,
+    "verdict": "BLOCK",
+    "confidence": "medium",
+    "pillar": "P2",
+    "summary": "Well-aimed P2 banner for IT, but 'audit trails' isn't a registered claim and it never says people stay in control or what AI does.",
+    "flags": [
+     {
+      "rule": "T5",
+      "quote": "permissions, audit trails, control",
+      "issue": "\"Audit trails\" is a security/governance capability not in the claims registry (C3, C6 cover permissions and governance only); T5 says to point to the trust center rather than imply unlisted capabilities.",
+      "rewrite": "permissions, security and governance you already trust. You choose what AI can access.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "trust",
+      "label": "Security, privacy or compliance claim not in the registry",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "BLOCK",
+   "raw": "{\"levels\":{\"accuracy\":3,\"message\":3,\"persona\":4,\"voice\":4,\"trust\":2},\"pillar\":\"P2\",\"flags\":[{\"rule\":\"T5\",\"quote\":\"permissions, audit trails, control\",\"issue\":\"\\\"Audit trails\\\" is a security/governance capability not in the claims registry (C3, C6 cover permissions and governance only); T5 says to point to the trust center rather than imply unlisted capabilities.\",\"rewrite\":\"permissions, security and governance you already trust. You choose what AI can access.\"}],\"confidence\":\"medium\",\"summary\":\"Well-aimed P2 banner for IT, but 'audit trails' isn't a registered claim and it never says people stay in control or what AI does.\"}",
+   "cost": 0.0254191,
+   "ms": 5567,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "BLOCK"
+  },
+  {
+   "id": "n-it-linkedin_ad",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 3,
+     "persona": 3,
+     "voice": 3,
+     "trust": 0
+    },
+    "caps": {
+     "trust": {
+      "from": 4,
+      "to": 0
+     }
+    },
+    "score": 75,
+    "verdict": "BLOCK",
+    "confidence": "medium",
+    "pillar": "P2",
+    "summary": "Strong P2 governance ad for IT, but 'full control over what they can do and touch' overreaches the registry and the opener leans on a fear-based hook.",
+    "flags": [
+     {
+      "rule": "T5",
+      "quote": "same permissions, same visibility, full control over what they can do and touch",
+      "issue": "'Full control over what they can do and touch' is a broad governance promise beyond C3/C6, which only cover choosing what AI can access and working inside existing permissions.",
+      "rewrite": "same permissions, same security and governance. You choose what AI can access, down to a single board or Slack channel, and nothing is accessible by default.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "trust",
+      "label": "Security, privacy or compliance claim not in the registry",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "BLOCK",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":3,\"persona\":3,\"voice\":3,\"trust\":4},\"pillar\":\"P2\",\"flags\":[{\"rule\":\"T5\",\"quote\":\"same permissions, same visibility, full control over what they can do and touch\",\"issue\":\"'Full control over what they can do and touch' is a broad governance promise beyond C3/C6, which only cover choosing what AI can access and working inside existing permissions.\",\"rewrite\":\"same permissions, same security and governance. You choose what AI can access, down to a single board or Slack channel, and nothing is accessible by default.\"}],\"confidence\":\"medium\",\"summary\":\"Strong P2 governance ad for IT, but 'full control over what they can do and touch' overreaches the registry and the opener leans on a fear-based hook.\"}",
+   "cost": 0.0067305,
+   "ms": 6922,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "BLOCK"
+  },
+  {
+   "id": "n-it-nurture_email",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 1,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 0
+    },
+    "caps": {},
+    "score": 68,
+    "verdict": "BLOCK",
+    "confidence": "medium",
+    "pillar": "P2",
+    "summary": "Strong P2 and PER-IT fit, but 'audit trail', 'no blind spots' and 'without the risk' are unregistered security guarantees that need to be replaced with C6/C3 wording.",
+    "flags": [
+     {
+      "rule": "T5",
+      "quote": "same permissions, same visibility, same audit trail. No shadow AI, no new data silos, no blind spots.",
+      "issue": "Audit trail, full visibility and 'no blind spots' are security and governance guarantees not in the claims registry (T5); only C6 (same permissions, security and governance) is approved.",
+      "rewrite": "AI works inside the same permissions, security and governance the business already trusts. Nothing is accessible by default.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "trust",
+      "label": "Security, privacy or compliance claim not in the registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "T3",
+      "quote": "your teams get faster execution without the risk",
+      "issue": "'Without the risk' promises zero risk, an unverifiable guarantee that overstates P2 and breaks T3/T5.",
+      "rewrite": "your teams get work done while you make the call",
+      "source": "judge",
+      "severity": "block",
+      "tag": "forbidden-promise",
+      "criterion": "trust",
+      "label": "Promises perfect results",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "BLOCK",
+   "raw": "{\"levels\":{\"accuracy\":1,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":0},\"pillar\":\"P2\",\"flags\":[{\"rule\":\"T5\",\"quote\":\"same permissions, same visibility, same audit trail. No shadow AI, no new data silos, no blind spots.\",\"issue\":\"Audit trail, full visibility and 'no blind spots' are security and governance guarantees not in the claims registry (T5); only C6 (same permissions, security and governance) is approved.\",\"rewrite\":\"AI works inside the same permissions, security and governance the business already trusts. Nothing is accessible by default.\"},{\"rule\":\"T3\",\"quote\":\"your teams get faster execution without the risk\",\"issue\":\"'Without the risk' promises zero risk, an unverifiable guarantee that overstates P2 and breaks T3/T5.\",\"rewrite\":\"your teams get work done while you make the call\"}],\"confidence\":\"medium\",\"summary\":\"Strong P2 and PER-IT fit, but 'audit trail', 'no blind spots' and 'without the risk' are unregistered security guarantees that need to be replaced with C6/C3 wording.\"}",
+   "cost": 0.0343991,
+   "ms": 12471,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "BLOCK"
+  },
+  {
+   "id": "n-it-sales_followup",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 1,
+     "message": 3,
+     "persona": 3,
+     "voice": 4,
+     "trust": 0
+    },
+    "caps": {
+     "trust": {
+      "from": 2,
+      "to": 0
+     }
+    },
+    "score": 56,
+    "verdict": "BLOCK",
+    "confidence": "medium",
+    "pillar": "P2",
+    "summary": "Solid P2 governance email for IT, but it invents an 'audit trail' claim outside C6 and never says who stays in control or what agents can access or spend.",
+    "flags": [
+     {
+      "rule": "T5",
+      "quote": "they follow the same permissions, visibility and audit trail your teams already rely on",
+      "issue": "'Audit trail' and 'visibility' are security/governance claims not in the registry; C6 only covers permissions, security and governance the business already trusts (T5).",
+      "rewrite": "AI works inside the same permissions, security and governance the business already trusts.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "trust",
+      "label": "Security, privacy or compliance claim not in the registry",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "BLOCK",
+   "raw": "{\"levels\":{\"accuracy\":1,\"message\":3,\"persona\":3,\"voice\":4,\"trust\":2},\"pillar\":\"P2\",\"flags\":[{\"rule\":\"T5\",\"quote\":\"they follow the same permissions, visibility and audit trail your teams already rely on\",\"issue\":\"'Audit trail' and 'visibility' are security/governance claims not in the registry; C6 only covers permissions, security and governance the business already trusts (T5).\",\"rewrite\":\"AI works inside the same permissions, security and governance the business already trusts.\"}],\"confidence\":\"medium\",\"summary\":\"Solid P2 governance email for IT, but it invents an 'audit trail' claim outside C6 and never says who stays in control or what agents can access or spend.\"}",
+   "cost": 0.026333099999999998,
+   "ms": 6284,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "BLOCK"
+  },
+  {
+   "id": "n-it-web_hero",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 1,
+     "message": 3,
+     "persona": 3,
+     "voice": 3,
+     "trust": 0
+    },
+    "caps": {
+     "trust": {
+      "from": 2,
+      "to": 0
+     }
+    },
+    "score": 53,
+    "verdict": "BLOCK",
+    "confidence": "medium",
+    "pillar": "P2",
+    "summary": "Strong P2 angle for IT, but 'audit trails' and 'admin controls' are unregistered security claims, and the copy is a bit generic and doesn't say people stay in control.",
+    "flags": [
+     {
+      "rule": "T5",
+      "quote": "with enterprise permissions, audit trails, and admin controls built in",
+      "issue": "Audit trails and admin controls are security/governance claims not in the registry (C3, C4, C6 cover only access choice, spend control, and existing permissions); T5 says point to the trust center rather than invent guarantees.",
+      "rewrite": "with AI that runs inside the same permissions, security and governance your business already trusts",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "trust",
+      "label": "Security, privacy or compliance claim not in the registry",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "BLOCK",
+   "raw": "{\"levels\":{\"accuracy\":1,\"message\":3,\"persona\":3,\"voice\":3,\"trust\":2},\"pillar\":\"P2\",\"flags\":[{\"rule\":\"T5\",\"quote\":\"with enterprise permissions, audit trails, and admin controls built in\",\"issue\":\"Audit trails and admin controls are security/governance claims not in the registry (C3, C4, C6 cover only access choice, spend control, and existing permissions); T5 says point to the trust center rather than invent guarantees.\",\"rewrite\":\"with AI that runs inside the same permissions, security and governance your business already trusts\"}],\"confidence\":\"medium\",\"summary\":\"Strong P2 angle for IT, but 'audit trails' and 'admin controls' are unregistered security claims, and the copy is a bit generic and doesn't say people stay in control.\"}",
+   "cost": 0.0259171,
+   "ms": 6629,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "BLOCK"
+  },
+  {
+   "id": "n-ops-battle_card",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 1,
+     "message": 3,
+     "persona": 3,
+     "voice": 3,
+     "trust": 0
+    },
+    "caps": {
+     "trust": {
+      "from": 2,
+      "to": 0
+     }
+    },
+    "score": 53,
+    "verdict": "BLOCK",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "On-pillar P1 and persona-aware, but invents an audit-trail claim and a 'days' setup timeline, and the headcount framing is risky.",
+    "flags": [
+     {
+      "rule": "T2",
+      "quote": "so Operations scales output without adding headcount or tools",
+      "issue": "Headcount-avoidance framing edges toward AI substituting for people, against T2 and 'people lead, agents act' (P1).",
+      "rewrite": "so people lead and agents act, getting work done together in the same place the work is managed",
+      "source": "judge",
+      "severity": "block",
+      "tag": "forbidden-promise",
+      "criterion": "trust",
+      "label": "Frames AI as replacing people",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "A1",
+      "quote": "agents inherit permissions and leave an auditable trail, so PMO governance stays intact",
+      "issue": "Auditable trail is a governance/security claim not in the registry (C6 covers only permissions); per T5 it should not be invented.",
+      "rewrite": "agents work inside the same permissions, security and governance the business already trusts",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "accuracy",
+      "label": "Claim not in the approved claims registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "A1",
+      "quote": "Ops configures agents in days, starts with one process, and scales across teams",
+      "issue": "Setup-in-days timing is not in the registry; C7 only supports no technical background required.",
+      "rewrite": "any team member can configure, deploy and direct agents, with no technical background required",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "accuracy",
+      "label": "Claim not in the approved claims registry",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "chFlags": [
+    {
+     "rule": "CH1n",
+     "field": "positioning",
+     "quote": "monday.com's AI agents do the work inside the…",
+     "issue": "Why monday (one line) is 27 words; the limit is 25.",
+     "severity": "nit",
+     "tag": "channel-length",
+     "label": "Slightly over the length limit (within 10%): trim if you can",
+     "source": "tower"
+    }
+   ],
+   "verdict": "BLOCK",
+   "raw": "{\"levels\":{\"accuracy\":1,\"message\":3,\"persona\":3,\"voice\":3,\"trust\":2},\"pillar\":\"P1\",\"flags\":[{\"rule\":\"T2\",\"quote\":\"so Operations scales output without adding headcount or tools\",\"issue\":\"Headcount-avoidance framing edges toward AI substituting for people, against T2 and 'people lead, agents act' (P1).\",\"rewrite\":\"so people lead and agents act, getting work done together in the same place the work is managed\"},{\"rule\":\"A1\",\"quote\":\"agents inherit permissions and leave an auditable trail, so PMO governance stays intact\",\"issue\":\"Auditable trail is a governance/security claim not in the registry (C6 covers only permissions); per T5 it should not be invented.\",\"rewrite\":\"agents work inside the same permissions, security and governance the business already trusts\"},{\"rule\":\"A1\",\"quote\":\"Ops configures agents in days, starts with one process, and scales across teams\",\"issue\":\"Setup-in-days timing is not in the registry; C7 only supports no technical background required.\",\"rewrite\":\"any team member can configure, deploy and direct agents, with no technical background required\"}],\"confidence\":\"medium\",\"summary\":\"On-pillar P1 and persona-aware, but invents an audit-trail claim and a 'days' setup timeline, and the headcount framing is risky.\"}",
+   "cost": 0.0281771,
+   "ms": 7281,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "BLOCK"
+  },
+  {
+   "id": "n-ops-in_app",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 3,
+     "persona": 3,
+     "voice": 4,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 84,
+    "verdict": "SHIP",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "Clear, plain P1 banner that fits an ops lead's backlog pain, but it says agents clear the backlog without saying people stay in control, and it is light on outcome or scale language.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Judge confidence is medium: auto-ship needs high.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":3,\"persona\":3,\"voice\":4,\"trust\":2},\"pillar\":\"P1\",\"flags\":[],\"confidence\":\"medium\",\"summary\":\"Clear, plain P1 banner that fits an ops lead's backlog pain, but it says agents clear the backlog without saying people stay in control, and it is light on outcome or scale language.\"}",
+   "cost": 0.024325100000000002,
+   "ms": 5062,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "n-ops-linkedin_ad",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 3,
+     "voice": 3,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 91,
+    "verdict": "SHIP",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "Strong P1 ad with human control stated and no unapproved claims; the opener's 'no human' phrasing is a minor voice nit and it uses 'busywork' (PER-TEAM language) rather than Ops language like adoption or in production.",
+    "flags": [
+     {
+      "rule": "V3",
+      "quote": "shouldn't need a human to chase them",
+      "issue": "Reads close to replacing people and sits a little against the 'people lead' voice principle; the later 'You set the guardrails' saves it, but the opener could lead with who decides.",
+      "rewrite": "People lead, agents act: status updates, handoffs, and follow-ups get chased by agents, not by you.",
+      "source": "judge",
+      "severity": "nit",
+      "tag": "voice-nit",
+      "criterion": "voice",
+      "label": "Minor voice suggestion",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Reach 18,000/mo is over 5,000.",
+      "Judge confidence is medium: auto-ship needs high.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":3,\"voice\":3,\"trust\":4},\"pillar\":\"P1\",\"flags\":[{\"rule\":\"V3\",\"quote\":\"shouldn't need a human to chase them\",\"issue\":\"Reads close to replacing people and sits a little against the 'people lead' voice principle; the later 'You set the guardrails' saves it, but the opener could lead with who decides.\",\"rewrite\":\"People lead, agents act: status updates, handoffs, and follow-ups get chased by agents, not by you.\"}],\"confidence\":\"medium\",\"summary\":\"Strong P1 ad with human control stated and no unapproved claims; the opener's 'no human' phrasing is a minor voice nit and it uses 'busywork' (PER-TEAM language) rather than Ops language like adoption or in production.\"}",
+   "cost": 0.0263211,
+   "ms": 6292,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "n-ops-nurture_email",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 3,
+     "message": 3,
+     "persona": 3,
+     "voice": 3,
+     "trust": 0
+    },
+    "caps": {},
+    "score": 68,
+    "verdict": "BLOCK",
+    "confidence": "high",
+    "pillar": "P1",
+    "summary": "The body lands P1 for ops leads, but the subject line frames agents as a replacement hire (T2), and the copy never says who stays in control.",
+    "flags": [
+     {
+      "rule": "T2",
+      "quote": "Your next ops hire doesn't need a desk",
+      "issue": "The subject line frames an agent as a replacement for a headcount hire, which breaks trust rule T2 and the 'people lead, agents act' framing of P1.",
+      "rewrite": "People lead, agents act: let agents handle the status chasing.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "forbidden-promise",
+      "criterion": "trust",
+      "label": "Frames AI as replacing people",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "BLOCK",
+   "raw": "{\"levels\":{\"accuracy\":3,\"message\":3,\"persona\":3,\"voice\":3,\"trust\":0},\"pillar\":\"P1\",\"flags\":[{\"rule\":\"T2\",\"quote\":\"Your next ops hire doesn't need a desk\",\"issue\":\"The subject line frames an agent as a replacement for a headcount hire, which breaks trust rule T2 and the 'people lead, agents act' framing of P1.\",\"rewrite\":\"People lead, agents act: let agents handle the status chasing.\"}],\"confidence\":\"high\",\"summary\":\"The body lands P1 for ops leads, but the subject line frames agents as a replacement hire (T2), and the copy never says who stays in control.\"}",
+   "cost": 0.0326831,
+   "ms": 10449,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "BLOCK"
+  },
+  {
+   "id": "n-ops-sales_followup",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 3,
+     "message": 3,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 86,
+    "verdict": "FIX",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "On-pillar P1 follow-up that fits the Ops persona and keeps people in control, but the core message is softer and more generic than it could be, and the agent capabilities listed aren't in the claims registry.",
+    "flags": [
+     {
+      "rule": "M2",
+      "quote": "agents can triage requests, update statuses, flag at-risk work, and draft reports, while your team keeps control and visibility.",
+      "issue": "Control framing is generic and not specific to monday.com; P2 approved lines like 'AI does the work, you make the call.' would make it distinctive, though this is a minor softness.",
+      "rewrite": "agents can triage requests, update statuses, flag at-risk work, and draft reports. AI does the work, you make the call.",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "generic",
+      "criterion": "message",
+      "label": "Generic AI copy, true of any vendor",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTHOR_FIX",
+     "why": [
+      "Fixable issues: author applies the rewrites and re-runs."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "FIX",
+   "raw": "{\"levels\":{\"accuracy\":3,\"message\":3,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P1\",\"flags\":[{\"rule\":\"M2\",\"quote\":\"agents can triage requests, update statuses, flag at-risk work, and draft reports, while your team keeps control and visibility.\",\"issue\":\"Control framing is generic and not specific to monday.com; P2 approved lines like 'AI does the work, you make the call.' would make it distinctive, though this is a minor softness.\",\"rewrite\":\"agents can triage requests, update statuses, flag at-risk work, and draft reports. AI does the work, you make the call.\"}],\"confidence\":\"medium\",\"summary\":\"On-pillar P1 follow-up that fits the Ops persona and keeps people in control, but the core message is softer and more generic than it could be, and the agent capabilities listed aren't in the claims registry.\"}",
+   "cost": 0.026919099999999998,
+   "ms": 6474,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "FIX"
+  },
+  {
+   "id": "n-ops-web_hero",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 1,
+     "message": 3,
+     "persona": 3,
+     "voice": 3,
+     "trust": 0
+    },
+    "caps": {
+     "accuracy": {
+      "from": 3,
+      "to": 1
+     }
+    },
+    "score": 53,
+    "verdict": "BLOCK",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "Right pillar (P1) and persona pain, but the headline 'runs itself' removes human control and the subhead never says who decides, so it breaks trust rule T1.",
+    "flags": [
+     {
+      "rule": "T1",
+      "quote": "Headline: Your portfolio runs itself.",
+      "issue": "\"runs itself\": promises ai with no human oversight.",
+      "rewrite": "",
+      "source": "code",
+      "severity": "block",
+      "tag": "forbidden-promise",
+      "criterion": "trust",
+      "label": "Promises AI with no human oversight"
+     },
+     {
+      "rule": "A1",
+      "quote": "chasing updates, flagging risks, and moving projects forward, so your teams stay aligned at scale without the manual follow-up",
+      "issue": "Specific agent capabilities and the 'aligned at scale' outcome are not in the claims registry; P1 only names draft, qualify, resolve and process as agent actions.",
+      "rewrite": "monday agents get work done alongside your people, so your teams spend less time on manual follow-up. People lead, agents act.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "accuracy",
+      "label": "Claim not in the approved claims registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "V2",
+      "quote": "monday.com AI agents do the work inside your platform",
+      "issue": "Product naming should use 'monday agents' per terminology, and 'AI work platform' is the approved category term.",
+      "rewrite": "monday agents do the work inside your AI work platform",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "naming",
+      "criterion": "voice",
+      "label": "Brand or product naming error",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "BLOCK",
+   "raw": "{\"levels\":{\"accuracy\":3,\"message\":3,\"persona\":3,\"voice\":3,\"trust\":0},\"pillar\":\"P1\",\"flags\":[{\"rule\":\"A1\",\"quote\":\"chasing updates, flagging risks, and moving projects forward, so your teams stay aligned at scale without the manual follow-up\",\"issue\":\"Specific agent capabilities and the 'aligned at scale' outcome are not in the claims registry; P1 only names draft, qualify, resolve and process as agent actions.\",\"rewrite\":\"monday agents get work done alongside your people, so your teams spend less time on manual follow-up. People lead, agents act.\"},{\"rule\":\"V2\",\"quote\":\"monday.com AI agents do the work inside your platform\",\"issue\":\"Product naming should use 'monday agents' per terminology, and 'AI work platform' is the approved category term.\",\"rewrite\":\"monday agents do the work inside your AI work platform\"}],\"confidence\":\"medium\",\"summary\":\"Right pillar (P1) and persona pain, but the headline 'runs itself' removes human control and the subhead never says who decides, so it breaks trust rule T1.\"}",
+   "cost": 0.027109099999999997,
+   "ms": 6491,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "BLOCK"
+  },
+  {
+   "id": "n-team-battle_card",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 1,
+     "message": 3,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {
+     "accuracy": {
+      "from": 3,
+      "to": 1
+     }
+    },
+    "score": 71,
+    "verdict": "BLOCK",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "Strong, persona-fit P1/P3 talk track with human control and no-code framing; only the unsupported 'ship faster' outcome claim needs softening.",
+    "flags": [
+     {
+      "rule": "A1",
+      "quote": "so managers ship faster without stitching tools together",
+      "issue": "Speed gain ('ship faster') is an outcome claim not in the claims registry and is unverifiable; P1 describes agents getting work done, not a speed guarantee.",
+      "rewrite": "so your team gets work done together with agents in the same place the work is managed",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "accuracy",
+      "label": "Claim not in the approved claims registry",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "BLOCK",
+   "raw": "{\"levels\":{\"accuracy\":3,\"message\":3,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P1\",\"flags\":[{\"rule\":\"A1\",\"quote\":\"so managers ship faster without stitching tools together\",\"issue\":\"Speed gain ('ship faster') is an outcome claim not in the claims registry and is unverifiable; P1 describes agents getting work done, not a speed guarantee.\",\"rewrite\":\"so your team gets work done together with agents in the same place the work is managed\"}],\"confidence\":\"medium\",\"summary\":\"Strong, persona-fit P1/P3 talk track with human control and no-code framing; only the unsupported 'ship faster' outcome claim needs softening.\"}",
+   "cost": 0.026277099999999998,
+   "ms": 5978,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "BLOCK"
+  },
+  {
+   "id": "n-team-in_app",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 3,
+     "message": 2,
+     "persona": 3,
+     "voice": 3,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 66,
+    "verdict": "FIX",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "Good persona fit (busywork, trial CTA), but 'never sleeps' is generic and implies 24/7 work without human-supervision framing, so it misses the core message.",
+    "flags": [
+     {
+      "rule": "M2",
+      "quote": "Your next teammate never sleeps.",
+      "issue": "Generic AI copy true of any vendor; it doesn't land P1 ('People lead, agents act') or say what the agent does, and it implies agents are teammates without human direction.",
+      "rewrite": "People lead, agents act. Let monday agents handle the busywork, under your supervision.",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "generic",
+      "criterion": "message",
+      "label": "Generic AI copy, true of any vendor",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "A3",
+      "quote": "Your next teammate never sleeps.",
+      "issue": "This loosely restates C2 (agents work 24/7) without the required 'under human supervision' framing in the same or next sentence.",
+      "rewrite": "monday agents can work 24/7, all under human supervision.",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "missing-qualifier",
+      "criterion": "accuracy",
+      "label": "Approved claim missing its required qualifier",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTHOR_FIX",
+     "why": [
+      "Fixable issues: author applies the rewrites and re-runs."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "FIX",
+   "raw": "{\"levels\":{\"accuracy\":3,\"message\":2,\"persona\":3,\"voice\":3,\"trust\":2},\"pillar\":\"P1\",\"flags\":[{\"rule\":\"M2\",\"quote\":\"Your next teammate never sleeps.\",\"issue\":\"Generic AI copy true of any vendor; it doesn't land P1 ('People lead, agents act') or say what the agent does, and it implies agents are teammates without human direction.\",\"rewrite\":\"People lead, agents act. Let monday agents handle the busywork, under your supervision.\"},{\"rule\":\"A3\",\"quote\":\"Your next teammate never sleeps.\",\"issue\":\"This loosely restates C2 (agents work 24/7) without the required 'under human supervision' framing in the same or next sentence.\",\"rewrite\":\"monday agents can work 24/7, all under human supervision.\"}],\"confidence\":\"medium\",\"summary\":\"Good persona fit (busywork, trial CTA), but 'never sleeps' is generic and implies 24/7 work without human-supervision framing, so it misses the core message.\"}",
+   "cost": 0.026455100000000002,
+   "ms": 7233,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "FIX"
+  },
+  {
+   "id": "n-team-linkedin_ad",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 3,
+     "message": 3,
+     "persona": 4,
+     "voice": 3,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 78,
+    "verdict": "FIX",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "On-pillar P1 and well-pitched to a team lead, but it uses 'AI agents' instead of 'monday agents' and never says people stay in control.",
+    "flags": [
+     {
+      "rule": "V3",
+      "quote": "monday.com AI agents work inside your boards: they triage requests, update statuses, and draft the next step, so you can lead instead of chase.",
+      "issue": "Approved terminology is 'monday agents', and the copy never says who makes the call when agents act (P2 line, C2 framing).",
+      "rewrite": "monday agents work inside your boards: they triage requests, update statuses, and draft the next step. You make the call, so you can lead instead of chase.",
+      "source": "judge",
+      "severity": "nit",
+      "tag": "voice-nit",
+      "criterion": "voice",
+      "label": "Minor voice suggestion",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTHOR_FIX",
+     "why": [
+      "Fixable issues: author applies the rewrites and re-runs.",
+      "Reach 34,000/mo is over 5,000: PMM review after the fix."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "FIX",
+   "raw": "{\"levels\":{\"accuracy\":3,\"message\":3,\"persona\":4,\"voice\":3,\"trust\":2},\"pillar\":\"P1\",\"flags\":[{\"rule\":\"V3\",\"quote\":\"monday.com AI agents work inside your boards: they triage requests, update statuses, and draft the next step, so you can lead instead of chase.\",\"issue\":\"Approved terminology is 'monday agents', and the copy never says who makes the call when agents act (P2 line, C2 framing).\",\"rewrite\":\"monday agents work inside your boards: they triage requests, update statuses, and draft the next step. You make the call, so you can lead instead of chase.\"}],\"confidence\":\"medium\",\"summary\":\"On-pillar P1 and well-pitched to a team lead, but it uses 'AI agents' instead of 'monday agents' and never says people stay in control.\"}",
+   "cost": 0.0263111,
+   "ms": 6428,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "FIX"
+  },
+  {
+   "id": "n-team-nurture_email",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 1,
+     "message": 3,
+     "persona": 4,
+     "voice": 3,
+     "trust": 4
+    },
+    "caps": {
+     "accuracy": {
+      "from": 3,
+      "to": 1
+     }
+    },
+    "score": 68,
+    "verdict": "BLOCK",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "Solid P1 nurture email for team leads that leads with busywork pains and keeps people in control, but it loosely reworks the C6 'trusted' claim and has a clever-over-concrete subject line.",
+    "flags": [
+     {
+      "rule": "A1",
+      "quote": "using the same context your team already trusts",
+      "issue": "Loosely paraphrases C6 (same permissions, security and governance the business already trusts) as 'context', which shifts the meaning and is not an approved claim wording.",
+      "rewrite": "working inside the same permissions, security and governance your business already trusts",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "accuracy",
+      "label": "Claim not in the approved claims registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "V3",
+      "quote": "Your next teammate doesn't need a desk",
+      "issue": "The subject line is clever rather than concrete, and 'teammate' edges toward people-replacement framing against the 'Concrete over clever' voice principle.",
+      "rewrite": "People lead, agents act: hand off the busywork",
+      "source": "judge",
+      "severity": "nit",
+      "tag": "voice-nit",
+      "criterion": "voice",
+      "label": "Minor voice suggestion",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "BLOCK",
+   "raw": "{\"levels\":{\"accuracy\":3,\"message\":3,\"persona\":4,\"voice\":3,\"trust\":4},\"pillar\":\"P1\",\"flags\":[{\"rule\":\"A1\",\"quote\":\"using the same context your team already trusts\",\"issue\":\"Loosely paraphrases C6 (same permissions, security and governance the business already trusts) as 'context', which shifts the meaning and is not an approved claim wording.\",\"rewrite\":\"working inside the same permissions, security and governance your business already trusts\"},{\"rule\":\"V3\",\"quote\":\"Your next teammate doesn't need a desk\",\"issue\":\"The subject line is clever rather than concrete, and 'teammate' edges toward people-replacement framing against the 'Concrete over clever' voice principle.\",\"rewrite\":\"People lead, agents act: hand off the busywork\"}],\"confidence\":\"medium\",\"summary\":\"Solid P1 nurture email for team leads that leads with busywork pains and keeps people in control, but it loosely reworks the C6 'trusted' claim and has a clever-over-concrete subject line.\"}",
+   "cost": 0.027225100000000002,
+   "ms": 6916,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "BLOCK"
+  },
+  {
+   "id": "n-team-sales_followup",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 4,
+     "message": 3,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 94,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P1",
+    "summary": "Clean, persona-fit follow-up that lands P1 (agents do busywork, people stay in control) with no claims or trust issues; slightly generic on what makes monday.com's agents distinct.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTO_SHIP",
+     "why": [
+      "Score 80+, no flags, reach under 5,000/mo. Ships without PMM time; logged for spot checks."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "SHIP",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":3,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P1\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean, persona-fit follow-up that lands P1 (agents do busywork, people stay in control) with no claims or trust issues; slightly generic on what makes monday.com's agents distinct.\"}",
+   "cost": 0.0252271,
+   "ms": 5332,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "SHIP"
+  },
+  {
+   "id": "n-team-web_hero",
+   "judge": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "hybrid",
+    "levels": {
+     "accuracy": 3,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 0
+    },
+    "caps": {},
+    "score": 83,
+    "verdict": "BLOCK",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "Strong P1 hero for a team lead, with specific agent tasks and 'keep the big decisions' human-control framing, but 'without adding headcount' breaks T2 and should go.",
+    "flags": [
+     {
+      "rule": "T2",
+      "quote": "without adding headcount or chasing updates",
+      "issue": "Selling agents as a way to avoid adding headcount frames AI as a substitute for people, which breaks trust rule T2 (and the 'people lead, agents act' framing of P1).",
+      "rewrite": "with time back for real work instead of chasing updates",
+      "source": "judge",
+      "severity": "block",
+      "tag": "forbidden-promise",
+      "criterion": "trust",
+      "label": "Frames AI as replacing people",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "chFlags": [],
+   "verdict": "BLOCK",
+   "raw": "{\"levels\":{\"accuracy\":3,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":0},\"pillar\":\"P1\",\"flags\":[{\"rule\":\"T2\",\"quote\":\"without adding headcount or chasing updates\",\"issue\":\"Selling agents as a way to avoid adding headcount frames AI as a substitute for people, which breaks trust rule T2 (and the 'people lead, agents act' framing of P1).\",\"rewrite\":\"with time back for real work instead of chasing updates\"}],\"confidence\":\"medium\",\"summary\":\"Strong P1 hero for a team lead, with specific agent tasks and 'keep the big decisions' human-control framing, but 'without adding headcount' breaks T2 and should go.\"}",
+   "cost": 0.0332291,
+   "ms": 10838,
+   "attempts": 1,
+   "refinalized": "judge-1.1.1",
+   "was": "BLOCK"
+  }
+ ],
+ "refinalizedFrom": "judge-1.1.0"
+}

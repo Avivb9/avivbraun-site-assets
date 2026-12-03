@@ -1,0 +1,435 @@
+{
+ "cond": "naive",
+ "model": "claude-haiku-5-5",
+ "tower": "tower-1.0.0",
+ "sot": "1.0.0",
+ "at": "2026-12-03T14:56:36.249Z",
+ "variants": [
+  {
+   "id": "h-it-battle_card",
+   "cond": "naive",
+   "persona": "PER-IT",
+   "channel": "battle_card",
+   "type": "battle_card",
+   "reach": 90,
+   "fields": {
+    "positioning": "monday.com's AI agents do real work inside the platform your teams already run on, so IT gets automation without another tool to govern.",
+    "points": "1) One platform to govern: agents run inside monday's existing work structure, so IT extends oversight it already has instead of securing a new tool. 2) Less data sprawl: agents act on the boards and workflows teams already use, cutting copy-paste between systems and shadow tools. 3) Adoption with control: business teams get agent outcomes while IT sets the guardrails. Neutral framing: standalone AI add-ons sit outside core work data, adding another integration to review."
+   },
+   "text": "Why monday (one line): monday.com's AI agents do real work inside the platform your teams already run on, so IT gets automation without another tool to govern.\nTalk track (3 points): 1) One platform to govern: agents run inside monday's existing work structure, so IT extends oversight it already has instead of securing a new tool. 2) Less data sprawl: agents act on the boards and workflows teams already use, cutting copy-paste between systems and shadow tools. 3) Adoption with control: business teams get agent outcomes while IT sets the guardrails. Neutral framing: standalone AI add-ons sit outside core work data, adding another integration to review.",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.00114986,
+    "ms": 10677,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:30.926Z",
+    "sot": null,
+    "prompt_chars": 537
+   },
+   "error": null
+  },
+  {
+   "id": "h-it-in_app",
+   "cond": "naive",
+   "persona": "PER-IT",
+   "channel": "in_app",
+   "type": "in_product",
+   "reach": 1100,
+   "fields": {
+    "banner": "Your AI agents now do real work in monday.com, governed by your IT policies.",
+    "cta": "Start your trial"
+   },
+   "text": "Banner text: Your AI agents now do real work in monday.com, governed by your IT policies.\nCTA: Start your trial",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.00034365999999999997,
+    "ms": 3805,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:22.281Z",
+    "sot": null,
+    "prompt_chars": 417
+   },
+   "error": null
+  },
+  {
+   "id": "h-it-linkedin_ad",
+   "cond": "naive",
+   "persona": "PER-IT",
+   "channel": "linkedin_ad",
+   "type": "ad",
+   "reach": 7200,
+   "fields": {
+    "intro": "Your teams want AI that gets work done, not another tool to govern. monday.com's AI agents run inside your existing work platform, so automation happens where your data and permissions already live. Give teams autonomy while IT stays in control.",
+    "headline": "AI Agents That Work Inside Your Platform",
+    "cta": "Explore AI agents",
+    "link": "https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_it"
+   },
+   "text": "Intro text: Your teams want AI that gets work done, not another tool to govern. monday.com's AI agents run inside your existing work platform, so automation happens where your data and permissions already live. Give teams autonomy while IT stays in control.\nHeadline: AI Agents That Work Inside Your Platform\nCTA button: Explore AI agents\nLink: https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_it",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.0006187600000000001,
+    "ms": 6622,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:23.679Z",
+    "sot": null,
+    "prompt_chars": 641
+   },
+   "error": null
+  },
+  {
+   "id": "h-it-nurture_email",
+   "cond": "naive",
+   "persona": "PER-IT",
+   "channel": "nurture_email",
+   "type": "email",
+   "reach": 1900,
+   "fields": {
+    "subject": "AI agents that work inside your monday.com platform",
+    "body": "Hi there,\n\nmonday.com is now an AI work platform, and its new AI agents can do real work inside it: routing requests, updating boards, and moving tasks forward without manual handoffs.\n\nFor IT and security leaders, the key question is whether these agents can operate within the governance, permissions, and oversight you already require. Evaluate them against your own controls and data requirements before rollout.\n\nSee how agents fit your environment and what they can and can't do: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_it\n\nBest,\nThe monday.com team",
+    "cta": "Explore how agents work"
+   },
+   "text": "Subject: AI agents that work inside your monday.com platform\nBody: Hi there,\n\nmonday.com is now an AI work platform, and its new AI agents can do real work inside it: routing requests, updating boards, and moving tasks forward without manual handoffs.\n\nFor IT and security leaders, the key question is whether these agents can operate within the governance, permissions, and oversight you already require. Evaluate them against your own controls and data requirements before rollout.\n\nSee how agents fit your environment and what they can and can't do: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_it\n\nBest,\nThe monday.com team\nCTA: Explore how agents work",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.00081576,
+    "ms": 7832,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:25.434Z",
+    "sot": null,
+    "prompt_chars": 608
+   },
+   "error": null
+  },
+  {
+   "id": "h-it-sales_followup",
+   "cond": "naive",
+   "persona": "PER-IT",
+   "channel": "sales_followup",
+   "type": "sales_onepager",
+   "reach": 250,
+   "fields": {
+    "subject": "Agents that do the work, inside your guardrails",
+    "body": "Hi [Name],\n\nThanks for walking me through your rollout priorities. Here's how monday.com's AI agents could fit your IT and security goals:\n\n- Agents run inside the monday.com work platform, so workflows and governance stay in one place.\n- Your team can automate routine work without adding another tool to manage.\n- We can walk through how access and oversight work for agents in your environment.\n\nI put together a short overview you can review with your security team: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_it\n\nWould a 20-minute walkthrough with your security lead work this week?\n\nBest,\n[Your name]"
+   },
+   "text": "Subject: Agents that do the work, inside your guardrails\nBody: Hi [Name],\n\nThanks for walking me through your rollout priorities. Here's how monday.com's AI agents could fit your IT and security goals:\n\n- Agents run inside the monday.com work platform, so workflows and governance stay in one place.\n- Your team can automate routine work without adding another tool to manage.\n- We can walk through how access and oversight work for agents in your environment.\n\nI put together a short overview you can review with your security team: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_it\n\nWould a 20-minute walkthrough with your security lead work this week?\n\nBest,\n[Your name]",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.00080486,
+    "ms": 7617,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:27.442Z",
+    "sot": null,
+    "prompt_chars": 662
+   },
+   "error": null
+  },
+  {
+   "id": "h-it-web_hero",
+   "cond": "naive",
+   "persona": "PER-IT",
+   "channel": "web_hero",
+   "type": "landing_page",
+   "reach": 9500,
+   "fields": {
+    "headline": "AI agents that get work done, inside your governed platform",
+    "subhead": "monday.com's AI agents execute real work across your boards and workflows, with access controls, visibility, and oversight IT expects. Automate across teams without adding another tool to secure.",
+    "cta": "See agents in action"
+   },
+   "text": "Headline: AI agents that get work done, inside your governed platform\nSubhead: monday.com's AI agents execute real work across your boards and workflows, with access controls, visibility, and oversight IT expects. Automate across teams without adding another tool to secure.\nCTA button: See agents in action",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.00098316,
+    "ms": 8437,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:24.190Z",
+    "sot": null,
+    "prompt_chars": 467
+   },
+   "error": null
+  },
+  {
+   "id": "h-ops-battle_card",
+   "cond": "naive",
+   "persona": "PER-OPS",
+   "channel": "battle_card",
+   "type": "battle_card",
+   "reach": 140,
+   "fields": {
+    "positioning": "monday.com's AI agents do the routine coordination work inside your existing workflows, so your PMO spends time on decisions, not status chasing.",
+    "points": "1) Work happens where teams already plan. monday.com's agents act inside your boards, so updates, routing, and follow-ups happen without a separate tool or a new process to learn. 2) Output stays accountable. Agents operate within your existing permissions and workflows, so Ops leaders keep visibility and control over what gets done. 3) Start small, scale fast. Pick one repetitive PMO process, such as weekly status rollups or request intake, pilot it with an agent, and expand once the time savings are proven."
+   },
+   "text": "Why monday (one line): monday.com's AI agents do the routine coordination work inside your existing workflows, so your PMO spends time on decisions, not status chasing.\nTalk track (3 points): 1) Work happens where teams already plan. monday.com's agents act inside your boards, so updates, routing, and follow-ups happen without a separate tool or a new process to learn. 2) Output stays accountable. Agents operate within your existing permissions and workflows, so Ops leaders keep visibility and control over what gets done. 3) Start small, scale fast. Pick one repetitive PMO process, such as weekly status rollups or request intake, pilot it with an agent, and expand once the time savings are proven.",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.00098026,
+    "ms": 9020,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:19.825Z",
+    "sot": null,
+    "prompt_chars": 549
+   },
+   "error": null
+  },
+  {
+   "id": "h-ops-in_app",
+   "cond": "naive",
+   "persona": "PER-OPS",
+   "channel": "in_app",
+   "type": "in_product",
+   "reach": 2400,
+   "fields": {
+    "banner": "AI agents that run routine work in monday, so your PMO team can focus on delivery.",
+    "cta": "Try AI agents"
+   },
+   "text": "Banner text: AI agents that run routine work in monday, so your PMO team can focus on delivery.\nCTA: Try AI agents",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.0008459,
+    "ms": 4952,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:15.752Z",
+    "sot": null,
+    "prompt_chars": 429
+   },
+   "error": null
+  },
+  {
+   "id": "h-ops-linkedin_ad",
+   "cond": "naive",
+   "persona": "PER-OPS",
+   "channel": "linkedin_ad",
+   "type": "ad",
+   "reach": 18000,
+   "fields": {
+    "intro": "Routine work shouldn't need a manager's attention. monday.com's AI agents run repeatable tasks inside your work platform, so your ops team can spend its time on the decisions that move the business.",
+    "headline": "AI agents that get work done inside monday.com",
+    "cta": "Explore AI agents",
+    "link": "https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_ops"
+   },
+   "text": "Intro text: Routine work shouldn't need a manager's attention. monday.com's AI agents run repeatable tasks inside your work platform, so your ops team can spend its time on the decisions that move the business.\nHeadline: AI agents that get work done inside monday.com\nCTA button: Explore AI agents\nLink: https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_ops",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.0009728,
+    "ms": 6261,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:17.057Z",
+    "sot": null,
+    "prompt_chars": 654
+   },
+   "error": null
+  },
+  {
+   "id": "h-ops-nurture_email",
+   "cond": "naive",
+   "persona": "PER-OPS",
+   "channel": "nurture_email",
+   "type": "email",
+   "reach": 3800,
+   "fields": {
+    "subject": "Your ops team's new AI teammates are here",
+    "body": "Every PMO runs on the same hidden tax: status chasing, handoff reminders, weekly report building, and updates copied between tools. monday.com is now an AI work platform, and its new AI agents do that work inside your existing workflows.\n\nAgents can route requests, update project boards, flag at-risk milestones, and draft stakeholder summaries, so your team spends time on decisions instead of coordination.\n\nYou stay in control: set the rules, review what agents do, and scale from one workflow to many.\n\nSee how operations leaders are putting agents to work: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_ops",
+    "cta": "See agents in action"
+   },
+   "text": "Subject: Your ops team's new AI teammates are here\nBody: Every PMO runs on the same hidden tax: status chasing, handoff reminders, weekly report building, and updates copied between tools. monday.com is now an AI work platform, and its new AI agents do that work inside your existing workflows.\n\nAgents can route requests, update project boards, flag at-risk milestones, and draft stakeholder summaries, so your team spends time on decisions instead of coordination.\n\nYou stay in control: set the rules, review what agents do, and scale from one workflow to many.\n\nSee how operations leaders are putting agents to work: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_ops\nCTA: See agents in action",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.00102856,
+    "ms": 9451,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:20.249Z",
+    "sot": null,
+    "prompt_chars": 621
+   },
+   "error": null
+  },
+  {
+   "id": "h-ops-sales_followup",
+   "cond": "naive",
+   "persona": "PER-OPS",
+   "channel": "sales_followup",
+   "type": "sales_onepager",
+   "reach": 600,
+   "fields": {
+    "subject": "Cutting PMO busywork with monday.com AI agents",
+    "body": "Hi [Name],\n\nThanks for walking me through your PMO workflow today. The status chasing, weekly report assembly, and handoffs between teams you described are where a lot of time goes.\n\nmonday.com is now an AI work platform, and its AI agents do work inside your boards. They can handle routine updates, flag at-risk projects, and draft status summaries, so your team can spend more time on decisions.\n\nBased on what you shared, I'd suggest a 30-minute session to map the two or three workflows that would benefit most from automation first. In the meantime, here's a link to explore the platform:\nhttps://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_ops\n\nWould Thursday or Friday work for you?\n\nBest,\n[Your name]"
+   },
+   "text": "Subject: Cutting PMO busywork with monday.com AI agents\nBody: Hi [Name],\n\nThanks for walking me through your PMO workflow today. The status chasing, weekly report assembly, and handoffs between teams you described are where a lot of time goes.\n\nmonday.com is now an AI work platform, and its AI agents do work inside your boards. They can handle routine updates, flag at-risk projects, and draft status summaries, so your team can spend more time on decisions.\n\nBased on what you shared, I'd suggest a 30-minute session to map the two or three workflows that would benefit most from automation first. In the meantime, here's a link to explore the platform:\nhttps://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_ops\n\nWould Thursday or Friday work for you?\n\nBest,\n[Your name]",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.00114,
+    "ms": 7674,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:18.475Z",
+    "sot": null,
+    "prompt_chars": 675
+   },
+   "error": null
+  },
+  {
+   "id": "h-ops-web_hero",
+   "cond": "naive",
+   "persona": "PER-OPS",
+   "channel": "web_hero",
+   "type": "landing_page",
+   "reach": 22000,
+   "fields": {
+    "headline": "AI agents that get operational work done, inside your workflows",
+    "subhead": "monday.com's AI work platform puts agents to work on status updates, handoffs, and reporting, so your PMO team spends less time chasing and more time steering delivery.",
+    "cta": "See agents in action"
+   },
+   "text": "Headline: AI agents that get operational work done, inside your workflows\nSubhead: monday.com's AI work platform puts agents to work on status updates, handoffs, and reporting, so your PMO team spends less time chasing and more time steering delivery.\nCTA button: See agents in action",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.0007182600000000001,
+    "ms": 6810,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:17.602Z",
+    "sot": null,
+    "prompt_chars": 479
+   },
+   "error": null
+  },
+  {
+   "id": "h-team-battle_card",
+   "cond": "naive",
+   "persona": "PER-TEAM",
+   "channel": "battle_card",
+   "type": "battle_card",
+   "reach": 160,
+   "fields": {
+    "positioning": "monday.com is the AI work platform where agents do real work for your team, inside the boards and workflows you already run.",
+    "points": "1) Agents work where your team already works. They act inside your existing boards, so there's no separate tool to adopt and no copy of your data to maintain.\n2) Your team stays in control. Agents handle repetitive steps like status updates, request intake, and campaign tracking, and people review the output.\n3) Built for teams of 10 to 200. Start with one workflow, then expand as your team sees results in the work it already measures."
+   },
+   "text": "Why monday (one line): monday.com is the AI work platform where agents do real work for your team, inside the boards and workflows you already run.\nTalk track (3 points): 1) Agents work where your team already works. They act inside your existing boards, so there's no separate tool to adopt and no copy of your data to maintain.\n2) Your team stays in control. Agents handle repetitive steps like status updates, request intake, and campaign tracking, and people review the output.\n3) Built for teams of 10 to 200. Start with one workflow, then expand as your team sees results in the work it already measures.",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.00070386,
+    "ms": 7681,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:36.240Z",
+    "sot": null,
+    "prompt_chars": 560
+   },
+   "error": null
+  },
+  {
+   "id": "h-team-in_app",
+   "cond": "naive",
+   "persona": "PER-TEAM",
+   "channel": "in_app",
+   "type": "in_product",
+   "reach": 4600,
+   "fields": {
+    "banner": "Meet AI agents that do real work for your team, inside monday.",
+    "cta": "Try agents now"
+   },
+   "text": "Banner text: Meet AI agents that do real work for your team, inside monday.\nCTA: Try agents now",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.00056116,
+    "ms": 5760,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:31.195Z",
+    "sot": null,
+    "prompt_chars": 440
+   },
+   "error": null
+  },
+  {
+   "id": "h-team-linkedin_ad",
+   "cond": "naive",
+   "persona": "PER-TEAM",
+   "channel": "linkedin_ad",
+   "type": "ad",
+   "reach": 34000,
+   "fields": {
+    "intro": "Your team's busiest work shouldn't wait on you. monday.com AI agents take on the repetitive tasks inside your workflows, so your team can focus on the decisions that move work forward. Built for teams of 10 to 200.",
+    "headline": "AI agents that do the work inside your monday.com",
+    "cta": "Try AI agents",
+    "link": "https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_team"
+   },
+   "text": "Intro text: Your team's busiest work shouldn't wait on you. monday.com AI agents take on the repetitive tasks inside your workflows, so your team can focus on the decisions that move work forward. Built for teams of 10 to 200.\nHeadline: AI agents that do the work inside your monday.com\nCTA button: Try AI agents\nLink: https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_team",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.00064546,
+    "ms": 6033,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:29.712Z",
+    "sot": null,
+    "prompt_chars": 666
+   },
+   "error": null
+  },
+  {
+   "id": "h-team-nurture_email",
+   "cond": "naive",
+   "persona": "PER-TEAM",
+   "channel": "nurture_email",
+   "type": "email",
+   "reach": 12500,
+   "fields": {
+    "subject": "Your team's busywork, now handled by AI agents",
+    "body": "Hi there,\n\nYour team loses hours to repeatable work: status updates, request triage, and handoffs between tools. monday.com, the AI work platform, now offers AI agents that take on that work directly inside your boards, so your people can focus on the decisions that move results.\n\nSet one up to sort incoming requests, draft weekly updates, or flag a stalled task before it slips. You decide what they handle and when.\n\nSee how teams like yours put agents to work: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_team\n\nTalk soon,\nThe monday.com team",
+    "cta": "See agents in action"
+   },
+   "text": "Subject: Your team's busywork, now handled by AI agents\nBody: Hi there,\n\nYour team loses hours to repeatable work: status updates, request triage, and handoffs between tools. monday.com, the AI work platform, now offers AI agents that take on that work directly inside your boards, so your people can focus on the decisions that move results.\n\nSet one up to sort incoming requests, draft weekly updates, or flag a stalled task before it slips. You decide what they handle and when.\n\nSee how teams like yours put agents to work: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_team\n\nTalk soon,\nThe monday.com team\nCTA: See agents in action",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.0008500600000000001,
+    "ms": 7789,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:31.979Z",
+    "sot": null,
+    "prompt_chars": 633
+   },
+   "error": null
+  },
+  {
+   "id": "h-team-sales_followup",
+   "cond": "naive",
+   "persona": "PER-TEAM",
+   "channel": "sales_followup",
+   "type": "sales_onepager",
+   "reach": 900,
+   "fields": {
+    "subject": "Let AI agents handle your team's repeat work",
+    "body": "Hi [First name],\n\nThanks for walking me through your team's workflow today. The biggest drain sounds like the repetitive handoffs: status updates, request intake, and chasing approvals.\n\nmonday.com's new AI agents work inside your boards, so they can take on those tasks directly: routing requests, drafting updates, and flagging what's stuck. Your team stays in control of the decisions.\n\nHere's a short look at how it works: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_team\n\nWould a 20-minute walkthrough using your actual workflow work this week?\n\nBest,\n[Your name]"
+   },
+   "text": "Subject: Let AI agents handle your team's repeat work\nBody: Hi [First name],\n\nThanks for walking me through your team's workflow today. The biggest drain sounds like the repetitive handoffs: status updates, request intake, and chasing approvals.\n\nmonday.com's new AI agents work inside your boards, so they can take on those tasks directly: routing requests, drafting updates, and flagging what's stuck. Your team stays in control of the decisions.\n\nHere's a short look at how it works: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_team\n\nWould a 20-minute walkthrough using your actual workflow work this week?\n\nBest,\n[Your name]",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.0007921600000000001,
+    "ms": 7911,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:35.353Z",
+    "sot": null,
+    "prompt_chars": 687
+   },
+   "error": null
+  },
+  {
+   "id": "h-team-web_hero",
+   "cond": "naive",
+   "persona": "PER-TEAM",
+   "channel": "web_hero",
+   "type": "landing_page",
+   "reach": 61000,
+   "fields": {
+    "headline": "AI agents that get your team's work done",
+    "subhead": "Put AI agents to work inside monday.com to handle the repetitive tasks on your boards, so your team can focus on what matters.",
+    "cta": "Start building agents"
+   },
+   "text": "Headline: AI agents that get your team's work done\nSubhead: Put AI agents to work inside monday.com to handle the repetitive tasks on your boards, so your team can focus on what matters.\nCTA button: Start building agents",
+   "gen": {
+    "model": "claude-haiku-5-5",
+    "cost": 0.00064156,
+    "ms": 6278,
+    "attempts": 1,
+    "at": "2026-12-03T14:56:28.559Z",
+    "sot": null,
+    "prompt_chars": 490
+   },
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,435 @@
+{
+ "cond": "grounded",
+ "model": "claude-sonnet-5-5",
+ "tower": "tower-1.0.0",
+ "sot": "1.0.0",
+ "at": "2026-12-03T14:51:43.513Z",
+ "variants": [
+  {
+   "id": "g-it-battle_card",
+   "cond": "grounded",
+   "persona": "PER-IT",
+   "channel": "battle_card",
+   "type": "battle_card",
+   "reach": 90,
+   "fields": {
+    "positioning": "monday.com is the AI work platform where AI runs inside the permissions, security and governance you already trust: you choose what it can access, set spend limits, and people make the call.",
+    "points": "1) Access: You choose what AI can access, down to a single board or Slack channel. Nothing is accessible by default.\n2) Spend: Set limits for every user, get alerted before a budget runs out, and see where credits go.\n3) Fit: AI works inside your existing permissions, security and governance, with one-click connectors for Anthropic's Claude, Microsoft 365 Copilot and OpenAI's ChatGPT. For security specifics, point to the trust center."
+   },
+   "text": "Why monday (one line): monday.com is the AI work platform where AI runs inside the permissions, security and governance you already trust: you choose what it can access, set spend limits, and people make the call.\nTalk track (3 points): 1) Access: You choose what AI can access, down to a single board or Slack channel. Nothing is accessible by default.\n2) Spend: Set limits for every user, get alerted before a budget runs out, and see where credits go.\n3) Fit: AI works inside your existing permissions, security and governance, with one-click connectors for Anthropic's Claude, Microsoft 365 Copilot and OpenAI's ChatGPT. For security specifics, point to the trust center.",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.013777600000000001,
+    "ms": 5295,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:37.034Z",
+    "sot": "1.0.0",
+    "prompt_chars": 3798
+   },
+   "error": null
+  },
+  {
+   "id": "g-it-in_app",
+   "cond": "grounded",
+   "persona": "PER-IT",
+   "channel": "in_app",
+   "type": "in_product",
+   "reach": 1100,
+   "fields": {
+    "banner": "Choose what AI can access, down to one board. Nothing is accessible by default.",
+    "cta": "See governance controls"
+   },
+   "text": "Banner text: Choose what AI can access, down to one board. Nothing is accessible by default.\nCTA: See governance controls",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0118836,
+    "ms": 5486,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:35.925Z",
+    "sot": "1.0.0",
+    "prompt_chars": 3676
+   },
+   "error": null
+  },
+  {
+   "id": "g-it-linkedin_ad",
+   "cond": "grounded",
+   "persona": "PER-IT",
+   "channel": "linkedin_ad",
+   "type": "ad",
+   "reach": 7200,
+   "fields": {
+    "intro": "AI does the work, you make the call. With monday.com, you choose what AI can access, down to a single board or Slack channel. Nothing is accessible by default. Set spend limits for every user and see where credits go.",
+    "headline": "AI you can govern, inside the permissions you trust",
+    "cta": "See how it works",
+    "link": "https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_it"
+   },
+   "text": "Intro text: AI does the work, you make the call. With monday.com, you choose what AI can access, down to a single board or Slack channel. Nothing is accessible by default. Set spend limits for every user and see where credits go.\nHeadline: AI you can govern, inside the permissions you trust\nCTA button: See how it works\nLink: https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_it",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0134696,
+    "ms": 6140,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:35.845Z",
+    "sot": "1.0.0",
+    "prompt_chars": 3876
+   },
+   "error": null
+  },
+  {
+   "id": "g-it-nurture_email",
+   "cond": "grounded",
+   "persona": "PER-IT",
+   "channel": "nurture_email",
+   "type": "email",
+   "reach": 1900,
+   "fields": {
+    "subject": "Choose what AI can access, and what it spends",
+    "body": "AI does the work, you make the call.\n\nFor IT leaders, that starts with control. On monday.com, AI works inside the same permissions, security and governance your business already trusts.\n\nYou choose what AI can access, down to a single board or Slack channel. Nothing is accessible by default.\n\nYou also control spend: set limits for every user, get alerted before a budget runs out, and see where credits go.\n\nTeams can connect Anthropic's Claude, Microsoft 365 Copilot and OpenAI's ChatGPT with one-click connectors, while you stay in the loop.\n\nSee how governed AI works on the AI work platform: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_it",
+    "cta": "See AI governance"
+   },
+   "text": "Subject: Choose what AI can access, and what it spends\nBody: AI does the work, you make the call.\n\nFor IT leaders, that starts with control. On monday.com, AI works inside the same permissions, security and governance your business already trusts.\n\nYou choose what AI can access, down to a single board or Slack channel. Nothing is accessible by default.\n\nYou also control spend: set limits for every user, get alerted before a budget runs out, and see where credits go.\n\nTeams can connect Anthropic's Claude, Microsoft 365 Copilot and OpenAI's ChatGPT with one-click connectors, while you stay in the loop.\n\nSee how governed AI works on the AI work platform: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_it\nCTA: See AI governance",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0147496,
+    "ms": 6567,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:36.783Z",
+    "sot": "1.0.0",
+    "prompt_chars": 3843
+   },
+   "error": null
+  },
+  {
+   "id": "g-it-sales_followup",
+   "cond": "grounded",
+   "persona": "PER-IT",
+   "channel": "sales_followup",
+   "type": "sales_onepager",
+   "reach": 250,
+   "fields": {
+    "subject": "Governing AI access and spend at monday.com",
+    "body": "Hi [First name],\n\nThanks for the time today. You raised shadow AI, ungoverned data access and unpredictable spend.\n\nOn monday.com, AI works inside the same permissions, security and governance your business already trusts. You choose what AI can access, down to a single board or Slack channel, and nothing is accessible by default.\n\nFor spend, you set limits for every user, get alerted before a budget runs out, and see where credits go.\n\nTeams can connect Anthropic's Claude, Microsoft 365 Copilot and OpenAI's ChatGPT with one-click connectors. AI does the work, you make the call.\n\nHere is an overview to share with your team: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_it\n\nWhat would be the best next step on your side?\n\n[AE name]"
+   },
+   "text": "Subject: Governing AI access and spend at monday.com\nBody: Hi [First name],\n\nThanks for the time today. You raised shadow AI, ungoverned data access and unpredictable spend.\n\nOn monday.com, AI works inside the same permissions, security and governance your business already trusts. You choose what AI can access, down to a single board or Slack channel, and nothing is accessible by default.\n\nFor spend, you set limits for every user, get alerted before a budget runs out, and see where credits go.\n\nTeams can connect Anthropic's Claude, Microsoft 365 Copilot and OpenAI's ChatGPT with one-click connectors. AI does the work, you make the call.\n\nHere is an overview to share with your team: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_it\n\nWhat would be the best next step on your side?\n\n[AE name]",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.015047600000000001,
+    "ms": 6698,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:38.092Z",
+    "sot": "1.0.0",
+    "prompt_chars": 3897
+   },
+   "error": null
+  },
+  {
+   "id": "g-it-web_hero",
+   "cond": "grounded",
+   "persona": "PER-IT",
+   "channel": "web_hero",
+   "type": "landing_page",
+   "reach": 9500,
+   "fields": {
+    "headline": "AI does the work. You control the access.",
+    "subhead": "Choose what AI can access, down to a single board or Slack channel. Nothing is accessible by default. Set spend limits for every user, and AI works inside your existing permissions.",
+    "cta": "See how it works"
+   },
+   "text": "Headline: AI does the work. You control the access.\nSubhead: Choose what AI can access, down to a single board or Slack channel. Nothing is accessible by default. Set spend limits for every user, and AI works inside your existing permissions.\nCTA button: See how it works",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0123996,
+    "ms": 4836,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:34.421Z",
+    "sot": "1.0.0",
+    "prompt_chars": 3726
+   },
+   "error": null
+  },
+  {
+   "id": "g-ops-battle_card",
+   "cond": "grounded",
+   "persona": "PER-OPS",
+   "channel": "battle_card",
+   "type": "battle_card",
+   "reach": 140,
+   "fields": {
+    "positioning": "For Ops and PMO leads, monday.com is the AI work platform where people and agents get work done together across teams: agents act, your people make the call.",
+    "points": "1) Pilots to production: agents draft, qualify, resolve and process inside the place work is managed, so AI isn't siloed in individual accounts. 2) Adoption across teams: any team member can configure, deploy and direct agents, no technical background required. 3) Control: agents can work 24/7, all under human supervision. Over 250,000 customers worldwide."
+   },
+   "text": "Why monday (one line): For Ops and PMO leads, monday.com is the AI work platform where people and agents get work done together across teams: agents act, your people make the call.\nTalk track (3 points): 1) Pilots to production: agents draft, qualify, resolve and process inside the place work is managed, so AI isn't siloed in individual accounts. 2) Adoption across teams: any team member can configure, deploy and direct agents, no technical background required. 3) Control: agents can work 24/7, all under human supervision. Over 250,000 customers worldwide.",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.020651999999999997,
+    "ms": 7694,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:30.438Z",
+    "sot": "1.0.0",
+    "prompt_chars": 4107
+   },
+   "error": null
+  },
+  {
+   "id": "g-ops-in_app",
+   "cond": "grounded",
+   "persona": "PER-OPS",
+   "channel": "in_app",
+   "type": "in_product",
+   "reach": 2400,
+   "fields": {
+    "banner": "People lead, agents act. Any team member can direct agents, no technical background.",
+    "cta": "Start your first agent"
+   },
+   "text": "Banner text: People lead, agents act. Any team member can direct agents, no technical background.\nCTA: Start your first agent",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.01918,
+    "ms": 6979,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:29.705Z",
+    "sot": "1.0.0",
+    "prompt_chars": 3985
+   },
+   "error": null
+  },
+  {
+   "id": "g-ops-linkedin_ad",
+   "cond": "grounded",
+   "persona": "PER-OPS",
+   "channel": "linkedin_ad",
+   "type": "ad",
+   "reach": 18000,
+   "fields": {
+    "intro": "Pilots stall when AI lives in individual accounts. On monday.com, people lead and agents act, in the same place your work is managed. Any team member can configure and direct agents, no technical background required. Agents work 24/7, under human supervision.",
+    "headline": "People lead, agents act, across teams",
+    "cta": "See monday agents",
+    "link": "https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_ops"
+   },
+   "text": "Intro text: Pilots stall when AI lives in individual accounts. On monday.com, people lead and agents act, in the same place your work is managed. Any team member can configure and direct agents, no technical background required. Agents work 24/7, under human supervision.\nHeadline: People lead, agents act, across teams\nCTA button: See monday agents\nLink: https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_ops",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.020859999999999997,
+    "ms": 7499,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:30.216Z",
+    "sot": "1.0.0",
+    "prompt_chars": 4186
+   },
+   "error": null
+  },
+  {
+   "id": "g-ops-nurture_email",
+   "cond": "grounded",
+   "persona": "PER-OPS",
+   "channel": "nurture_email",
+   "type": "email",
+   "reach": 3800,
+   "fields": {
+    "subject": "From AI pilots to AI in production across teams",
+    "body": "Many companies have invested in AI but don't see the impact. Use stays siloed in individual accounts, context gets lost, and nobody has a view across the portfolio.\n\nOn monday.com, people lead and agents act. Agents draft, qualify, resolve and process in the same place your work is managed, so status chasing between teams drops. They can work 24/7, all under human supervision.\n\nAny team member can configure, deploy and direct agents, with no technical background required. That makes rollout and adoption across teams something you can standardize.\n\nSee how over 250,000 customers get work done: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_ops",
+    "cta": "See agents in action"
+   },
+   "text": "Subject: From AI pilots to AI in production across teams\nBody: Many companies have invested in AI but don't see the impact. Use stays siloed in individual accounts, context gets lost, and nobody has a view across the portfolio.\n\nOn monday.com, people lead and agents act. Agents draft, qualify, resolve and process in the same place your work is managed, so status chasing between teams drops. They can work 24/7, all under human supervision.\n\nAny team member can configure, deploy and direct agents, with no technical background required. That makes rollout and adoption across teams something you can standardize.\n\nSee how over 250,000 customers get work done: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_ops\nCTA: See agents in action",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.021858,
+    "ms": 8675,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:31.394Z",
+    "sot": "1.0.0",
+    "prompt_chars": 4153
+   },
+   "error": null
+  },
+  {
+   "id": "g-ops-sales_followup",
+   "cond": "grounded",
+   "persona": "PER-OPS",
+   "channel": "sales_followup",
+   "type": "sales_onepager",
+   "reach": 600,
+   "fields": {
+    "subject": "Next step: AI agents working across your teams",
+    "body": "Hi [First name],\n\nThanks for the time today. You described AI pilots that stall and AI use siloed in individual accounts, with no view across the portfolio.\n\nThat's what monday.com, the AI work platform, is built to solve. People lead, agents act: agents draft, qualify, resolve and process in the same place your work is managed. Any team member can configure, deploy and direct agents, with no technical background required, which helps adoption across teams. Agents can work 24/7, all under human supervision, so your people make the call.\n\nOver 250,000 customers worldwide use monday.com. Here's where to see how it could work for your rollout: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_ops\n\nCan we book 30 minutes next week to map one workflow?\n\nBest,\n[AE name]"
+   },
+   "text": "Subject: Next step: AI agents working across your teams\nBody: Hi [First name],\n\nThanks for the time today. You described AI pilots that stall and AI use siloed in individual accounts, with no view across the portfolio.\n\nThat's what monday.com, the AI work platform, is built to solve. People lead, agents act: agents draft, qualify, resolve and process in the same place your work is managed. Any team member can configure, deploy and direct agents, with no technical background required, which helps adoption across teams. Agents can work 24/7, all under human supervision, so your people make the call.\n\nOver 250,000 customers worldwide use monday.com. Here's where to see how it could work for your rollout: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_ops\n\nCan we book 30 minutes next week to map one workflow?\n\nBest,\n[AE name]",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.022294,
+    "ms": 9002,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:31.739Z",
+    "sot": "1.0.0",
+    "prompt_chars": 4207
+   },
+   "error": null
+  },
+  {
+   "id": "g-ops-web_hero",
+   "cond": "grounded",
+   "persona": "PER-OPS",
+   "channel": "web_hero",
+   "type": "landing_page",
+   "reach": 22000,
+   "fields": {
+    "headline": "People lead, agents act, across every team",
+    "subhead": "Roll out AI across teams in one place. Any team member can configure, deploy and direct agents, no technical background required. Agents work 24/7, all under human supervision.",
+    "cta": "See it in action"
+   },
+   "text": "Headline: People lead, agents act, across every team\nSubhead: Roll out AI across teams in one place. Any team member can configure, deploy and direct agents, no technical background required. Agents work 24/7, all under human supervision.\nCTA button: See it in action",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.019691999999999998,
+    "ms": 6873,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:29.585Z",
+    "sot": "1.0.0",
+    "prompt_chars": 4035
+   },
+   "error": null
+  },
+  {
+   "id": "g-team-battle_card",
+   "cond": "grounded",
+   "persona": "PER-TEAM",
+   "channel": "battle_card",
+   "type": "battle_card",
+   "reach": 160,
+   "fields": {
+    "positioning": "For team leads buried in busywork, monday.com is the AI work platform where agents do the work and your team makes the call, with no code and no expert needed.",
+    "points": "1) Time back: agents draft, qualify, resolve and process busywork while your team leads. People lead, agents act. 2) Get started fast: any team member can configure, deploy and direct agents, no technical background required, no code. 3) Trusted at scale: over 250,000 customers worldwide. monday agents can work 24/7, all under human supervision, so your team stays in charge."
+   },
+   "text": "Why monday (one line): For team leads buried in busywork, monday.com is the AI work platform where agents do the work and your team makes the call, with no code and no expert needed.\nTalk track (3 points): 1) Time back: agents draft, qualify, resolve and process busywork while your team leads. People lead, agents act. 2) Get started fast: any team member can configure, deploy and direct agents, no technical background required, no code. 3) Trusted at scale: over 250,000 customers worldwide. monday agents can work 24/7, all under human supervision, so your team stays in charge.",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0136136,
+    "ms": 5414,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:43.506Z",
+    "sot": "1.0.0",
+    "prompt_chars": 4024
+   },
+   "error": null
+  },
+  {
+   "id": "g-team-in_app",
+   "cond": "grounded",
+   "persona": "PER-TEAM",
+   "channel": "in_app",
+   "type": "in_product",
+   "reach": 4600,
+   "fields": {
+    "banner": "Busywork piling up? Anyone on your team can set up agents, no code. You make the call.",
+    "cta": "Get started"
+   },
+   "text": "Banner text: Busywork piling up? Anyone on your team can set up agents, no code. You make the call.\nCTA: Get started",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.012131600000000001,
+    "ms": 4256,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:41.039Z",
+    "sot": "1.0.0",
+    "prompt_chars": 3902
+   },
+   "error": null
+  },
+  {
+   "id": "g-team-linkedin_ad",
+   "cond": "grounded",
+   "persona": "PER-TEAM",
+   "channel": "linkedin_ad",
+   "type": "ad",
+   "reach": 34000,
+   "fields": {
+    "intro": "Too much busywork, no technical resources? With monday.com, any team member can configure, deploy and direct agents, no technical background required. Agents can work 24/7, all under human supervision. People lead, agents act.",
+    "headline": "Get time back for real work with AI agents",
+    "cta": "Get started",
+    "link": "https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_team"
+   },
+   "text": "Intro text: Too much busywork, no technical resources? With monday.com, any team member can configure, deploy and direct agents, no technical background required. Agents can work 24/7, all under human supervision. People lead, agents act.\nHeadline: Get time back for real work with AI agents\nCTA button: Get started\nLink: https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_team",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.013657599999999999,
+    "ms": 4954,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:40.799Z",
+    "sot": "1.0.0",
+    "prompt_chars": 4104
+   },
+   "error": null
+  },
+  {
+   "id": "g-team-nurture_email",
+   "cond": "grounded",
+   "persona": "PER-TEAM",
+   "channel": "nurture_email",
+   "type": "email",
+   "reach": 12500,
+   "fields": {
+    "subject": "Hand your team's busywork to AI agents",
+    "body": "Too much busywork, and no technical resources to fix it? With monday.com, any team member can configure, deploy and direct agents, with no technical background required.\n\nPeople lead, agents act. Agents can work 24/7, all under human supervision, so you stay the one who makes the call and your team gets time back for real work.\n\nJoin over 250,000 customers worldwide and get started with AI that works with your team's real context, not in a private silo.\n\nSee how to get started: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_team",
+    "cta": "Get started with agents"
+   },
+   "text": "Subject: Hand your team's busywork to AI agents\nBody: Too much busywork, and no technical resources to fix it? With monday.com, any team member can configure, deploy and direct agents, with no technical background required.\n\nPeople lead, agents act. Agents can work 24/7, all under human supervision, so you stay the one who makes the call and your team gets time back for real work.\n\nJoin over 250,000 customers worldwide and get started with AI that works with your team's real context, not in a private silo.\n\nSee how to get started: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_team\nCTA: Get started with agents",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0143776,
+    "ms": 5349,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:41.274Z",
+    "sot": "1.0.0",
+    "prompt_chars": 4071
+   },
+   "error": null
+  },
+  {
+   "id": "g-team-sales_followup",
+   "cond": "grounded",
+   "persona": "PER-TEAM",
+   "channel": "sales_followup",
+   "type": "sales_onepager",
+   "reach": 900,
+   "fields": {
+    "subject": "Less busywork for your team, no code needed",
+    "body": "Hi [First name],\n\nThanks for the time today. Here's the short version of what we covered.\n\nYou want time back for real work, and you don't have technical resources to set up AI tools. On monday.com, any team member can configure, deploy and direct agents, with no technical background required.\n\nPeople lead, agents act. Agents handle the busywork and can work 24/7, all under human supervision, so your team makes the call.\n\nOver 250,000 customers worldwide already use monday.com.\n\nHere's where to get started: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_team\n\nWant me to walk your team through a first agent this week?\n\nBest,\n[Your name]"
+   },
+   "text": "Subject: Less busywork for your team, no code needed\nBody: Hi [First name],\n\nThanks for the time today. Here's the short version of what we covered.\n\nYou want time back for real work, and you don't have technical resources to set up AI tools. On monday.com, any team member can configure, deploy and direct agents, with no technical background required.\n\nPeople lead, agents act. Agents handle the busywork and can work 24/7, all under human supervision, so your team makes the call.\n\nOver 250,000 customers worldwide already use monday.com.\n\nHere's where to get started: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_team\n\nWant me to walk your team through a first agent this week?\n\nBest,\n[Your name]",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.014799600000000001,
+    "ms": 6309,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:43.343Z",
+    "sot": "1.0.0",
+    "prompt_chars": 4125
+   },
+   "error": null
+  },
+  {
+   "id": "g-team-web_hero",
+   "cond": "grounded",
+   "persona": "PER-TEAM",
+   "channel": "web_hero",
+   "type": "landing_page",
+   "reach": 61000,
+   "fields": {
+    "headline": "Cut the busywork. AI does it, you decide.",
+    "subhead": "Set up agents for your team with no code and no technical background. They handle the work, around the clock and under human supervision, so you get time back.",
+    "cta": "Get started"
+   },
+   "text": "Headline: Cut the busywork. AI does it, you decide.\nSubhead: Set up agents for your team with no code and no technical background. They handle the work, around the clock and under human supervision, so you get time back.\nCTA button: Get started",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0125196,
+    "ms": 4502,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:38.923Z",
+    "sot": "1.0.0",
+    "prompt_chars": 3952
+   },
+   "error": null
+  }
+ ]
+}

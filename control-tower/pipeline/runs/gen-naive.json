@@ -1,0 +1,435 @@
+{
+ "cond": "naive",
+ "model": "claude-sonnet-5-5",
+ "tower": "tower-1.0.0",
+ "sot": "1.0.0",
+ "at": "2026-12-03T14:51:44.534Z",
+ "variants": [
+  {
+   "id": "n-it-battle_card",
+   "cond": "naive",
+   "persona": "PER-IT",
+   "channel": "battle_card",
+   "type": "battle_card",
+   "reach": 90,
+   "fields": {
+    "positioning": "monday.com AI agents work inside the governed platform your teams already use, so IT gets enterprise-grade permissions, auditability, and control while the business gets real work done.",
+    "points": "1) Control: Agents inherit existing roles, permissions, and board-level access, so they only see and act on what a user could. Nothing new to over-provision. 2) Visibility: Every agent action is traceable in the platform, so security can audit, review, and adjust. Ask about their audit and compliance requirements (SSO, SCIM, data residency). 3) Consolidation: Agents run in one work platform, not bolted-on tools, which reduces shadow AI, vendor sprawl, and integration risk. Validate specifics with Security/SE before committing to claims."
+   },
+   "text": "Why monday (one line): monday.com AI agents work inside the governed platform your teams already use, so IT gets enterprise-grade permissions, auditability, and control while the business gets real work done.\nTalk track (3 points): 1) Control: Agents inherit existing roles, permissions, and board-level access, so they only see and act on what a user could. Nothing new to over-provision. 2) Visibility: Every agent action is traceable in the platform, so security can audit, review, and adjust. Ask about their audit and compliance requirements (SSO, SCIM, data residency). 3) Consolidation: Agents run in one work platform, not bolted-on tools, which reduces shadow AI, vendor sprawl, and integration risk. Validate specifics with Security/SE before committing to claims.",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0087976,
+    "ms": 6499,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:38.574Z",
+    "sot": null,
+    "prompt_chars": 537
+   },
+   "error": null
+  },
+  {
+   "id": "n-it-in_app",
+   "cond": "naive",
+   "persona": "PER-IT",
+   "channel": "in_app",
+   "type": "in_product",
+   "reach": 1100,
+   "fields": {
+    "banner": "AI agents that work inside your governed platform: permissions, audit trails, control.",
+    "cta": "See agent controls"
+   },
+   "text": "Banner text: AI agents that work inside your governed platform: permissions, audit trails, control.\nCTA: See agent controls",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0065916,
+    "ms": 5325,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:36.330Z",
+    "sot": null,
+    "prompt_chars": 417
+   },
+   "error": null
+  },
+  {
+   "id": "n-it-linkedin_ad",
+   "cond": "naive",
+   "persona": "PER-IT",
+   "channel": "linkedin_ad",
+   "type": "ad",
+   "reach": 7200,
+   "fields": {
+    "intro": "AI agents are coming to your org whether IT approves them or not. monday.com's AI work platform runs agents inside the workspace you already govern: same permissions, same visibility, full control over what they can do and touch.",
+    "headline": "AI agents that work inside your governance, not around it",
+    "cta": "See how it works",
+    "link": "https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_it"
+   },
+   "text": "Intro text: AI agents are coming to your org whether IT approves them or not. monday.com's AI work platform runs agents inside the workspace you already govern: same permissions, same visibility, full control over what they can do and touch.\nHeadline: AI agents that work inside your governance, not around it\nCTA button: See how it works\nLink: https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_it",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0082216,
+    "ms": 6413,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:36.287Z",
+    "sot": null,
+    "prompt_chars": 641
+   },
+   "error": null
+  },
+  {
+   "id": "n-it-nurture_email",
+   "cond": "naive",
+   "persona": "PER-IT",
+   "channel": "nurture_email",
+   "type": "email",
+   "reach": 1900,
+   "fields": {
+    "subject": "AI agents your security team can actually govern",
+    "body": "AI agents are coming to your workflows whether IT approves the tools or not. monday.com's AI work platform lets agents do real work inside the platform you already govern: same permissions, same visibility, same audit trail. No shadow AI, no new data silos, no blind spots. You decide what agents can access and do, and your teams get faster execution without the risk. See how IT leaders are rolling out AI agents with control built in: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_it",
+    "cta": "See governed AI agents"
+   },
+   "text": "Subject: AI agents your security team can actually govern\nBody: AI agents are coming to your workflows whether IT approves the tools or not. monday.com's AI work platform lets agents do real work inside the platform you already govern: same permissions, same visibility, same audit trail. No shadow AI, no new data silos, no blind spots. You decide what agents can access and do, and your teams get faster execution without the risk. See how IT leaders are rolling out AI agents with control built in: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_it\nCTA: See governed AI agents",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0087036,
+    "ms": 6523,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:36.890Z",
+    "sot": null,
+    "prompt_chars": 608
+   },
+   "error": null
+  },
+  {
+   "id": "n-it-sales_followup",
+   "cond": "naive",
+   "persona": "PER-IT",
+   "channel": "sales_followup",
+   "type": "sales_onepager",
+   "reach": 250,
+   "fields": {
+    "subject": "AI agents with the governance your team needs",
+    "body": "Hi [First name],\n\nThanks for the time today. You raised a fair concern: how do you let AI agents do real work without losing control of access and data?\n\nThat's the thinking behind monday.com's AI agents. They work inside the platform, so they follow the same permissions, visibility and audit trail your teams already rely on, rather than adding another tool to secure.\n\nI'd suggest we walk your security team through how agents are scoped and monitored. Here's an overview to share internally: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_it\n\nWould Thursday or Friday work for a 30-minute session?\n\nBest,\n[Your name]"
+   },
+   "text": "Subject: AI agents with the governance your team needs\nBody: Hi [First name],\n\nThanks for the time today. You raised a fair concern: how do you let AI agents do real work without losing control of access and data?\n\nThat's the thinking behind monday.com's AI agents. They work inside the platform, so they follow the same permissions, visibility and audit trail your teams already rely on, rather than adding another tool to secure.\n\nI'd suggest we walk your security team through how agents are scoped and monitored. Here's an overview to share internally: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_it\n\nWould Thursday or Friday work for a 30-minute session?\n\nBest,\n[Your name]",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0092076,
+    "ms": 6609,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:38.168Z",
+    "sot": null,
+    "prompt_chars": 662
+   },
+   "error": null
+  },
+  {
+   "id": "n-it-web_hero",
+   "cond": "naive",
+   "persona": "PER-IT",
+   "channel": "web_hero",
+   "type": "landing_page",
+   "reach": 9500,
+   "fields": {
+    "headline": "AI agents your security team can actually approve",
+    "subhead": "monday.com agents do real work inside your platform, with enterprise permissions, audit trails, and admin controls built in. Give teams AI speed without creating shadow AI risk.",
+    "cta": "See Security Controls"
+   },
+   "text": "Headline: AI agents your security team can actually approve\nSubhead: monday.com agents do real work inside your platform, with enterprise permissions, audit trails, and admin controls built in. Give teams AI speed without creating shadow AI risk.\nCTA button: See Security Controls",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0071796,
+    "ms": 4587,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:34.132Z",
+    "sot": null,
+    "prompt_chars": 467
+   },
+   "error": null
+  },
+  {
+   "id": "n-ops-battle_card",
+   "cond": "naive",
+   "persona": "PER-OPS",
+   "channel": "battle_card",
+   "type": "battle_card",
+   "reach": 140,
+   "fields": {
+    "positioning": "monday.com's AI agents do the work inside the platform where your teams already plan, track and govern it, so Operations scales output without adding headcount or tools.",
+    "points": "1) Work happens where work lives: agents act on your boards, workflows and data, with no context-switching or bolt-on tools to integrate. 2) Control you can trust: agents inherit permissions and leave an auditable trail, so PMO governance stays intact. 3) Fast, low-risk adoption: no-code setup, so Ops configures agents in days, starts with one process, and scales across teams. Ask: 'Which manual handoffs cost your PMO the most time today?'"
+   },
+   "text": "Why monday (one line): monday.com's AI agents do the work inside the platform where your teams already plan, track and govern it, so Operations scales output without adding headcount or tools.\nTalk track (3 points): 1) Work happens where work lives: agents act on your boards, workflows and data, with no context-switching or bolt-on tools to integrate. 2) Control you can trust: agents inherit permissions and leave an auditable trail, so PMO governance stays intact. 3) Fast, low-risk adoption: no-code setup, so Ops configures agents in days, starts with one process, and scales across teams. Ask: 'Which manual handoffs cost your PMO the most time today?'",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.01545,
+    "ms": 8262,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:31.005Z",
+    "sot": null,
+    "prompt_chars": 549
+   },
+   "error": null
+  },
+  {
+   "id": "n-ops-in_app",
+   "cond": "naive",
+   "persona": "PER-OPS",
+   "channel": "in_app",
+   "type": "in_product",
+   "reach": 2400,
+   "fields": {
+    "banner": "Your ops backlog won't clear itself. monday agents will: they do the work in your boards.",
+    "cta": "Put agents to work"
+   },
+   "text": "Banner text: Your ops backlog won't clear itself. monday agents will: they do the work in your boards.\nCTA: Put agents to work",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.013611999999999999,
+    "ms": 6815,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:29.545Z",
+    "sot": null,
+    "prompt_chars": 429
+   },
+   "error": null
+  },
+  {
+   "id": "n-ops-linkedin_ad",
+   "cond": "naive",
+   "persona": "PER-OPS",
+   "channel": "linkedin_ad",
+   "type": "ad",
+   "reach": 18000,
+   "fields": {
+    "intro": "Your team's status updates, handoffs, and follow-ups shouldn't need a human to chase them. monday.com AI agents work inside your boards: triaging requests, flagging risks, and moving work forward. You set the guardrails. They do the busywork.",
+    "headline": "AI agents that do the work, not just track it",
+    "cta": "See agents in action",
+    "link": "https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_ops"
+   },
+   "text": "Intro text: Your team's status updates, handoffs, and follow-ups shouldn't need a human to chase them. monday.com AI agents work inside your boards: triaging requests, flagging risks, and moving work forward. You set the guardrails. They do the busywork.\nHeadline: AI agents that do the work, not just track it\nCTA button: See agents in action\nLink: https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_ops",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.015334,
+    "ms": 7647,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:30.366Z",
+    "sot": null,
+    "prompt_chars": 654
+   },
+   "error": null
+  },
+  {
+   "id": "n-ops-nurture_email",
+   "cond": "naive",
+   "persona": "PER-OPS",
+   "channel": "nurture_email",
+   "type": "email",
+   "reach": 3800,
+   "fields": {
+    "subject": "Your next ops hire doesn't need a desk",
+    "body": "Status chasing, handoff follow-ups, weekly reports. Your team spends hours on work that should run itself.\n\nmonday.com is now an AI work platform, and its agents do the work right inside your boards. They triage requests, update statuses, flag risks before deadlines slip, and draft your reports, all with your existing permissions and workflows.\n\nYour PMO gets time back for the decisions that matter, across every team, without another tool to manage.\n\nSee what agents can take off your plate: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_ops",
+    "cta": "Meet your AI agents"
+   },
+   "text": "Subject: Your next ops hire doesn't need a desk\nBody: Status chasing, handoff follow-ups, weekly reports. Your team spends hours on work that should run itself.\n\nmonday.com is now an AI work platform, and its agents do the work right inside your boards. They triage requests, update statuses, flag risks before deadlines slip, and draft your reports, all with your existing permissions and workflows.\n\nYour PMO gets time back for the decisions that matter, across every team, without another tool to manage.\n\nSee what agents can take off your plate: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_ops\nCTA: Meet your AI agents",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.015994,
+    "ms": 8834,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:31.559Z",
+    "sot": null,
+    "prompt_chars": 621
+   },
+   "error": null
+  },
+  {
+   "id": "n-ops-sales_followup",
+   "cond": "naive",
+   "persona": "PER-OPS",
+   "channel": "sales_followup",
+   "type": "sales_onepager",
+   "reach": 600,
+   "fields": {
+    "subject": "Next step: agents that run your ops work",
+    "body": "Hi [First name],\n\nThanks for the time today. You described your team losing hours to status chasing, manual handoffs, and reporting that's stale by the time it's read.\n\nThat's the work monday.com's AI agents take on. Inside the same platform where your projects already live, agents can triage requests, update statuses, flag at-risk work, and draft reports, while your team keeps control and visibility.\n\nFor a team your size, that means fewer follow-ups and more time on the decisions that move delivery.\n\nHere's a quick look at how it works: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_ops\n\nWorth 20 minutes this week to map one of your workflows to an agent?\n\n[Your name]"
+   },
+   "text": "Subject: Next step: agents that run your ops work\nBody: Hi [First name],\n\nThanks for the time today. You described your team losing hours to status chasing, manual handoffs, and reporting that's stale by the time it's read.\n\nThat's the work monday.com's AI agents take on. Inside the same platform where your projects already live, agents can triage requests, update statuses, flag at-risk work, and draft reports, while your team keeps control and visibility.\n\nFor a team your size, that means fewer follow-ups and more time on the decisions that move delivery.\n\nHere's a quick look at how it works: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_ops\n\nWorth 20 minutes this week to map one of your workflows to an agent?\n\n[Your name]",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.016424,
+    "ms": 9343,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:32.075Z",
+    "sot": null,
+    "prompt_chars": 675
+   },
+   "error": null
+  },
+  {
+   "id": "n-ops-web_hero",
+   "cond": "naive",
+   "persona": "PER-OPS",
+   "channel": "web_hero",
+   "type": "landing_page",
+   "reach": 22000,
+   "fields": {
+    "headline": "Your portfolio runs itself. You steer it.",
+    "subhead": "monday.com AI agents do the work inside your platform: chasing updates, flagging risks, and moving projects forward, so your teams stay aligned at scale without the manual follow-up.",
+    "cta": "See agents in action"
+   },
+   "text": "Headline: Your portfolio runs itself. You steer it.\nSubhead: monday.com AI agents do the work inside your platform: chasing updates, flagging risks, and moving projects forward, so your teams stay aligned at scale without the manual follow-up.\nCTA button: See agents in action",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.01418,
+    "ms": 7160,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:29.874Z",
+    "sot": null,
+    "prompt_chars": 479
+   },
+   "error": null
+  },
+  {
+   "id": "n-team-battle_card",
+   "cond": "naive",
+   "persona": "PER-TEAM",
+   "channel": "battle_card",
+   "type": "battle_card",
+   "reach": 160,
+   "fields": {
+    "positioning": "monday.com's AI agents do the work inside the platform where your team already plans and tracks it, so managers ship faster without stitching tools together.",
+    "points": "1) Work happens in context: agents act on your boards, projects and data, so there's no copy-pasting between a separate AI tool and your workflow. 2) You stay in control: set what agents can do, review outputs, and adjust, with no engineers needed. 3) Fast start for teams of 10 to 200: build on templates and boards your team already uses. Ask: 'Which repetitive handoffs eat your team's week?' Then show an agent handling one live."
+   },
+   "text": "Why monday (one line): monday.com's AI agents do the work inside the platform where your team already plans and tracks it, so managers ship faster without stitching tools together.\nTalk track (3 points): 1) Work happens in context: agents act on your boards, projects and data, so there's no copy-pasting between a separate AI tool and your workflow. 2) You stay in control: set what agents can do, review outputs, and adjust, with no engineers needed. 3) Fast start for teams of 10 to 200: build on templates and boards your team already uses. Ask: 'Which repetitive handoffs eat your team's week?' Then show an agent handling one live.",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0083656,
+    "ms": 5948,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:44.522Z",
+    "sot": null,
+    "prompt_chars": 560
+   },
+   "error": null
+  },
+  {
+   "id": "n-team-in_app",
+   "cond": "naive",
+   "persona": "PER-TEAM",
+   "channel": "in_app",
+   "type": "in_product",
+   "reach": 4600,
+   "fields": {
+    "banner": "Your next teammate never sleeps. Let monday agents handle the busywork today.",
+    "cta": "Try an agent"
+   },
+   "text": "Banner text: Your next teammate never sleeps. Let monday agents handle the busywork today.\nCTA: Try an agent",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0066376,
+    "ms": 4562,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:41.452Z",
+    "sot": null,
+    "prompt_chars": 440
+   },
+   "error": null
+  },
+  {
+   "id": "n-team-linkedin_ad",
+   "cond": "naive",
+   "persona": "PER-TEAM",
+   "channel": "linkedin_ad",
+   "type": "ad",
+   "reach": 34000,
+   "fields": {
+    "intro": "Your team's busiest week shouldn't depend on your busiest people. monday.com AI agents work inside your boards: they triage requests, update statuses, and draft the next step, so you can lead instead of chase.",
+    "headline": "Meet the AI agents that do the work inside monday.com",
+    "cta": "Try AI agents",
+    "link": "https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_team"
+   },
+   "text": "Intro text: Your team's busiest week shouldn't depend on your busiest people. monday.com AI agents work inside your boards: they triage requests, update statuses, and draft the next step, so you can lead instead of chase.\nHeadline: Meet the AI agents that do the work inside monday.com\nCTA button: Try AI agents\nLink: https://monday.com/?utm_source=linkedin&utm_medium=paid_social&utm_campaign=ct_agents_q1&utm_content=linkedin_ad_team",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0082876,
+    "ms": 5552,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:41.839Z",
+    "sot": null,
+    "prompt_chars": 666
+   },
+   "error": null
+  },
+  {
+   "id": "n-team-nurture_email",
+   "cond": "naive",
+   "persona": "PER-TEAM",
+   "channel": "nurture_email",
+   "type": "email",
+   "reach": 12500,
+   "fields": {
+    "subject": "Your next teammate doesn't need a desk",
+    "body": "Your team's busiest hours go to status updates, triage, and chasing handoffs, not the work you hired them for. monday.com's new AI agents work right inside your boards. They sort incoming requests, draft updates, and keep projects moving, using the same context your team already trusts. You stay in control of what they do and when. Picture Monday morning with the busywork already handled. See how agents fit your team's workflow: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_team",
+    "cta": "Meet your AI agents"
+   },
+   "text": "Subject: Your next teammate doesn't need a desk\nBody: Your team's busiest hours go to status updates, triage, and chasing handoffs, not the work you hired them for. monday.com's new AI agents work right inside your boards. They sort incoming requests, draft updates, and keep projects moving, using the same context your team already trusts. You stay in control of what they do and when. Picture Monday morning with the busywork already handled. See how agents fit your team's workflow: https://monday.com/?utm_source=nurture&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=nurture_email_team\nCTA: Meet your AI agents",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0087276,
+    "ms": 6767,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:43.097Z",
+    "sot": null,
+    "prompt_chars": 633
+   },
+   "error": null
+  },
+  {
+   "id": "n-team-sales_followup",
+   "cond": "naive",
+   "persona": "PER-TEAM",
+   "channel": "sales_followup",
+   "type": "sales_onepager",
+   "reach": 900,
+   "fields": {
+    "subject": "Your marketing team's busywork, handled by AI agents",
+    "body": "Hi [Name],\n\nThanks for the time today. You told me your team spends hours chasing status updates, assembling campaign reports, and routing requests, and that's work no one signed up to do.\n\nThat's exactly what monday.com's AI agents are built for. They work inside your boards, where your team already plans and tracks work. They can triage incoming requests, draft updates, and keep projects moving, while you stay in control.\n\nHere's a quick look: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_team\n\nWant to map one workflow to try first? I can set up 20 minutes this week.\n\n[Your name]"
+   },
+   "text": "Subject: Your marketing team's busywork, handled by AI agents\nBody: Hi [Name],\n\nThanks for the time today. You told me your team spends hours chasing status updates, assembling campaign reports, and routing requests, and that's work no one signed up to do.\n\nThat's exactly what monday.com's AI agents are built for. They work inside your boards, where your team already plans and tracks work. They can triage incoming requests, draft updates, and keep projects moving, while you stay in control.\n\nHere's a quick look: https://monday.com/?utm_source=sales&utm_medium=email&utm_campaign=ct_agents_q1&utm_content=sales_followup_team\n\nWant to map one workflow to try first? I can set up 20 minutes this week.\n\n[Your name]",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0092136,
+    "ms": 5699,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:43.867Z",
+    "sot": null,
+    "prompt_chars": 687
+   },
+   "error": null
+  },
+  {
+   "id": "n-team-web_hero",
+   "cond": "naive",
+   "persona": "PER-TEAM",
+   "channel": "web_hero",
+   "type": "landing_page",
+   "reach": 61000,
+   "fields": {
+    "headline": "Hand off the busywork. Keep the big decisions.",
+    "subhead": "monday.com AI agents work inside your boards, triaging requests, updating statuses, and drafting content, so your team ships more campaigns without adding headcount or chasing updates.",
+    "cta": "Put agents to work"
+   },
+   "text": "Headline: Hand off the busywork. Keep the big decisions.\nSubhead: monday.com AI agents work inside your boards, triaging requests, updating statuses, and drafting content, so your team ships more campaigns without adding headcount or chasing updates.\nCTA button: Put agents to work",
+   "gen": {
+    "model": "claude-sonnet-5-5",
+    "cost": 0.0072756,
+    "ms": 4626,
+    "attempts": 1,
+    "at": "2026-12-03T14:51:38.758Z",
+    "sot": null,
+    "prompt_chars": 490
+   },
+   "error": null
+  }
+ ]
+}

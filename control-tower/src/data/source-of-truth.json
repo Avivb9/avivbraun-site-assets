@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "id": "monday-messaging-sot",
+    "version": "1.0.0",
+    "status": "active",
+    "updated": "2026-12-03",
+    "owner": "PMM (sample owner: Aviv Braun)",
+    "disclaimer": "SAMPLE source of truth built only from monday.com public pages (May 2026 AI Work Platform release, Elevate '26 blog). It is not monday.com's internal messaging. Personas are illustrative, built from monday.com's public use-case segments.",
+    "sources": [
+      {"id": "S1", "title": "monday.com Goes All In on AI: From Work Management Platform to AI Work Platform (press release, May 6, 2026)", "url": "https://ir.monday.com/news-and-events/news-releases/news-details/2026/monday-com-Goes-All-In-on-AI-From-Work-Management-Platform-to-AI-Work-Platform/default.aspx"},
+      {"id": "S2", "title": "Updates from Elevate '26 (monday.com blog, Nov 2026)", "url": "https://monday.com/blog/updates/elevate-26-ai-workspace-updates/"}
+    ],
+    "changelog": [
+      {"version": "1.0.0", "date": "2026-12-03", "change": "First version. Category moved from Work OS to AI Work Platform; 'Work OS' and the old customer count retired."}
+    ]
+  },
+  "positioning": {
+    "category": "AI work platform",
+    "core_message": "AI does the work, you make the call.",
+    "boilerplate": "monday.com is the AI work platform that not only helps manage and orchestrate work, but also does the work for you.",
+    "problem_frame": "Companies invested in AI but don't see the impact: AI use is siloed in individual accounts, context gets lost, and data access and cost aren't governed.",
+    "pillars": [
+      {
+        "id": "P1",
+        "name": "Work gets done, not just managed",
+        "message": "People and agents get work done together, in the same place the work is managed. Agents draft, qualify, resolve and process, while people lead.",
+        "approved_lines": ["People lead, agents act.", "AI that doesn't just assist, it executes.", "A place where people and agents get work done together."],
+        "proof_claims": ["C1", "C2"],
+        "signals": ["agents do the work", "people and agents", "executes", "does the work"]
+      },
+      {
+        "id": "P2",
+        "name": "AI you can govern",
+        "message": "AI runs inside the permissions, security and governance the business already trusts. You choose what AI can access, where you stay in the loop, and what it spends.",
+        "approved_lines": ["AI does the work, you make the call.", "Nothing is accessible by default."],
+        "proof_claims": ["C3", "C4", "C5", "C6"],
+        "signals": ["permissions", "governance", "in the loop", "you make the call", "spend", "access"]
+      },
+      {
+        "id": "P3",
+        "name": "AI for everyone, fueled by your work",
+        "message": "Any team member can set up and direct AI with no technical background, and AI works with the organization's real context, not in a private silo.",
+        "approved_lines": ["Getting started with AI shouldn't take expertise.", "AI at its best, fueled by your work."],
+        "proof_claims": ["C1", "C7"],
+        "signals": ["no technical background", "any team", "your work", "context", "whole organization"]
+      }
+    ]
+  },
+  "claims": [
+    {"id": "C1", "status": "approved", "claim": "Over 250,000 customers worldwide.", "match": ["250,000", "250K", "250k"], "source": "S1"},
+    {"id": "C2", "status": "approved", "claim": "monday agents can work 24/7, all under human supervision.", "match": ["24/7"], "condition": "Must keep 'under human supervision' (or equivalent human-control framing) in the same sentence or the next.", "source": "S1"},
+    {"id": "C3", "status": "approved", "claim": "You choose what AI can access, down to a single board or Slack channel, and nothing is accessible by default.", "match": [], "source": "S2"},
+    {"id": "C4", "status": "approved", "claim": "Spend control: set limits for every user, get alerted before a budget runs out, and see where credits go.", "match": [], "source": "S2"},
+    {"id": "C5", "status": "approved", "claim": "One-click connectors for Anthropic's Claude, Microsoft 365 Copilot and OpenAI's ChatGPT.", "match": [], "source": "S1"},
+    {"id": "C6", "status": "approved", "claim": "AI works inside the same permissions, security and governance the business already trusts.", "match": [], "source": "S1"},
+    {"id": "C7", "status": "approved", "claim": "Any team member can configure, deploy and direct agents, with no technical background required.", "match": [], "source": "S1"},
+    {"id": "C8", "status": "approved_with_attribution", "claim": "Only 13% of CIOs say their enterprise has realized significant or transformational value from AI (Gartner).", "match": ["13%"], "condition": "Must name Gartner as the source.", "attribution": "Gartner", "source": "S2"},
+    {"id": "C9", "status": "approved_with_attribution", "claim": "Only 25% of enterprises have moved 40% or more of their AI experiments into production (Deloitte).", "match": ["25%", "40%"], "condition": "Must name Deloitte as the source.", "attribution": "Deloitte", "source": "S1"},
+    {"id": "C10", "status": "approved_with_qualifier", "claim": "Scale roadmap (beta, general release planned H1 2027): datasets up to 10M items; up to 5K boards in dashboards; 5K projects per portfolio; 5K board connections; 1M items per bulk import.", "match": ["10M", "5K", "5k", "5,000 boards", "1M", "100x", "25x", "83x"], "condition": "Must say it is in beta or planned for H1 2027. Never present as generally available.", "qualifiers": ["beta", "2027", "coming", "on the way", "planned"], "source": "S2"},
+    {"id": "R1", "status": "retired", "claim": "Old customer counts (for example 225,000 or 245,000 customers).", "match": ["225,000", "225K", "245,000", "245K", "225k", "245k"], "replacement": "C1", "source": "S1"}
+  ],
+  "terminology": {
+    "brand_name": "monday.com (always lowercase m, also at the start of a sentence)",
+    "non_claim_numbers": ["Microsoft 365"],
+    "use": ["AI work platform", "monday agents", "Sidekick", "monday vibe", "monday CRM", "monday dev", "monday service"],
+    "retired_terms": [{"term": "Work OS", "replacement": "AI work platform", "why": "Category moved to AI Work Platform in May 2026."}]
+  },
+  "voice": {
+    "principles": ["Plain and specific: say what the agent does, for whom.", "Confident, not hype: show the outcome, skip the adjectives.", "People stay in charge: when AI acts, say who decides.", "Concrete over clever: one real example beats three abstract benefits."],
+    "banned_words": ["revolutionary", "revolutionize", "game-changer", "game-changing", "supercharge", "unleash", "seamless", "seamlessly", "cutting-edge", "synergy", "next-level", "magic bullet", "paradigm shift", "in today's fast-paced world", "stay ahead of the curve"]
+  },
+  "trust_rules": [
+    {"id": "T1", "rule": "Never promise AI with no human oversight (fully autonomous, no human needed, set it and forget it, runs itself)."},
+    {"id": "T2", "rule": "Never frame AI as replacing people or headcount."},
+    {"id": "T3", "rule": "Never promise perfect results (100% accurate, never makes mistakes, guaranteed)."},
+    {"id": "T4", "rule": "No disparaging or unverifiable claims about named competitors. Neutral competitor mentions are allowed only in internal sales assets."},
+    {"id": "T5", "rule": "Security, privacy and compliance claims must be in the claims registry. Point to the trust center rather than inventing a guarantee."}
+  ],
+  "personas": [
+    {
+      "id": "PER-OPS",
+      "name": "Head of Operations / PMO lead",
+      "segment": "Mid-market and enterprise, 500 to 5,000 employees",
+      "pains": ["AI pilots that never reach production", "AI use siloed in individual accounts", "No view across the portfolio", "Manual status chasing between teams"],
+      "cares_about": ["Measurable outcomes", "Adoption across teams", "Standardizing how work runs", "Scale"],
+      "lead_pillars": ["P1", "P3"],
+      "language": ["portfolio", "rollout", "adoption", "standardize", "in production", "across teams"],
+      "turn_offs": ["Hype", "Consumer or playful tone", "Feature lists without an outcome"]
+    },
+    {
+      "id": "PER-IT",
+      "name": "IT and security leader (CIO, IT director)",
+      "segment": "Mid-market and enterprise",
+      "pains": ["Shadow AI and ungoverned data access", "Unpredictable AI spend", "Tools that bypass existing permissions"],
+      "cares_about": ["Governance and permissions", "Spend control", "Auditability", "Vendor trust"],
+      "lead_pillars": ["P2"],
+      "language": ["governance", "permissions", "access", "control", "compliance", "budget"],
+      "turn_offs": ["'Autonomous' with no controls", "Vague security promises", "Playful consumer tone", "Emojis"]
+    },
+    {
+      "id": "PER-TEAM",
+      "name": "Hands-on team lead (for example a marketing manager)",
+      "segment": "SMB and departments, 10 to 200 people",
+      "pains": ["Too much busywork", "No technical resources", "Tools that need an expert to set up"],
+      "cares_about": ["Getting started fast", "No code", "Time back for real work"],
+      "lead_pillars": ["P3", "P1"],
+      "language": ["busywork", "get started", "your team", "no code", "time back"],
+      "turn_offs": ["Enterprise jargon (orchestrate, portfolio governance, cross-departmental)", "Long compliance copy"]
+    }
+  ],
+  "routing": {
+    "reach_threshold_monthly": 5000,
+    "ship_score": 80,
+    "always_pmm_asset_types": ["battle_card", "pricing", "security", "customer_story"],
+    "lanes": {
+      "AUTO_SHIP": "Under 5,000 monthly reach, score 80+, no open flags, not a high-risk type, judge confident. Ships with no PMM review. Logged and spot-checked.",
+      "AUTHOR_FIX": "Fixable issues and no blockers. Back to the author with quoted flags and rewrites; re-run the judge. No PMM time spent.",
+      "PMM_REVIEW": "5,000+ monthly reach, a high-risk asset type, or low judge confidence. PMM sees the judge's flags first and spends their eyes on voice and taste.",
+      "BLOCKED": "A blocking issue (unapproved claim, forbidden promise, competitor risk). Cannot ship until the line is removed or the claim is approved by PMM."
+    }
+  }
+}

@@ -1,0 +1,2 @@
+2026-12-03T14:53:09Z key.json 19e6299fa6c5135f0dbf6a2cd327f4271294c1bab8fa158e46ce03120d6d01b6 (frozen before any judge run on tower variants)
+2026-12-03T14:57:11Z key-heldout.json ed5f27967fbccfd314411ee4924926a087b014c8411a69bbe1fd78cc9391b775 (frozen before judge run; tower policy 1.1 frozen at 29cde63d67ea77bf)

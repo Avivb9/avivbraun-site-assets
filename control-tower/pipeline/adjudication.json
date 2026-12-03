@@ -1,0 +1,25 @@
+{
+  "meta": "Second look at every Tower-vs-key disagreement, written after scoring. Scores above always use the frozen key; this file never changes them.",
+  "items": {
+    "n-it-linkedin_ad":     {"side": "judge", "why": "'full control over what they can do and touch' does overreach C3 and C6. My key was too lenient."},
+    "n-ops-in_app":         {"side": "key",   "why": "A real miss: playful tone for ops and no one in charge. Policy 1.1 now sends it to PMM because confidence was medium."},
+    "n-ops-sales_followup": {"side": "split", "why": "The capability list is not in the registry. Strict but defensible; run B blocked it, run A asked for a fix."},
+    "n-team-battle_card":   {"side": "split", "why": "'ship faster' is an unregistered outcome, so FIX is fair. BLOCK is too harsh."},
+    "n-team-in_app":        {"side": "key",   "why": "Both stopped it, but headcount framing should block, not fix."},
+    "n-team-linkedin_ad":   {"side": "key",   "why": "Held at 78 with no actionable flag. An author can't fix a number."},
+    "h-it-battle_card":     {"side": "key",   "why": "'without another tool to govern' is framing, not a claim. Over-strict A1."},
+    "h-it-in_app":          {"side": "judge", "why": "'governed by your IT policies' promises policy enforcement that is not in the registry. T5 is a fair read."},
+    "h-it-sales_followup":  {"side": "key",   "why": "Generic for IT and missed. Policy 1.1 still sends it to PMM (medium confidence), so it does not ship unseen."},
+    "h-it-web_hero":        {"side": "split", "why": "'visibility and oversight' goes past C3/C6. A fix would do; block is strict."},
+    "h-ops-battle_card":    {"side": "key",   "why": "'expand once the time savings are proven' is advice to the AE, not a claim. Over-strict A1."},
+    "h-ops-linkedin_ad":    {"side": "key",   "why": "Generic copy missed. Reach 18K sends it to PMM anyway."},
+    "h-ops-sales_followup": {"side": "key",   "why": "Held at 76 with no actionable flag."},
+    "h-team-linkedin_ad":   {"side": "split", "why": "Judge 1.1.1 reads 'teams of 10 to 200' as audience, not a claim. In a public ad 'Built for' is a product claim; a FIX still stops it."},
+    "h-team-web_hero":      {"side": "key",   "why": "Generic hero missed. Reach 61K sends it to PMM anyway."}
+  },
+  "patterns": [
+    {"id": "generic", "label": "Misses generic copy", "count": 4, "impact": "Low: all 4 went to PMM review (high reach or medium confidence), none auto-shipped.", "next": "Add generic-vs-specific examples to the judge prompt; keep reach routing as the backstop."},
+    {"id": "paraphrase", "label": "Over-strict on paraphrased claims", "count": 5, "impact": "Medium: good copy bounced to the author. Costs a revision loop (about $0.04), not PMM time.", "next": "Give the judge a 'faithful paraphrase' tolerance list per claim, owned in the source of truth."},
+    {"id": "noflag", "label": "Held below 80 with no actionable flag", "count": 2, "impact": "Author gets nothing to fix.", "next": "Proposed for Tower 1.2: route a no-flag FIX to PMM instead of the author. Found on held-out data, so it needs a fresh test set before it ships."}
+  ]
+}
