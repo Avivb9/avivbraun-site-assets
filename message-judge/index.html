@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Message Judge | On-message checks for every asset</title>
-<meta name="description" content="Message Judge checks any marketing asset against a versioned messaging source of truth, quotes the exact lines that drift, suggests rewrites, and routes review by reach. Tested against a PMM answer key.">
+<meta name="description" content="Message Judge checks any marketing asset against a versioned messaging source of truth, quotes the exact lines that drift, suggests rewrites, and routes review by reach. Tested against an answer key that is pending PMM review.">
 <meta property="og:title" content="Message Judge | On-message checks for every asset">
 <meta property="og:description" content="Code checks the facts, a calibrated Claude judge checks message and persona fit, and PMM eyes go only where reach or risk needs them.">
 <meta name="theme-color" content="#ffffff">
@@ -274,7 +274,7 @@ pre.code{background:var(--s900);color:#e4e7ec;border-radius:10px;padding:14px;fo
       <div class="iproof" id="iproof"></div>
     </section>
     <div class="idemo rise" style="transition-delay:.76s">
-      <div><h3>Demo version</h3><p>The workspace uses a sample source of truth built only from monday.com's public messaging, not monday's internal docs. Open any of the 30 sample assets to see the judge's stored verdict next to a PMM answer key, or paste your own and run it live.</p></div>
+      <div><h3>Demo version</h3><p>The workspace uses a sample source of truth built only from monday.com's public messaging, not monday's internal docs. Open any of the 30 sample assets to see the judge's stored verdict next to an answer key (drafted with Claude, pending PMM review), or paste your own and run it live.</p></div>
     </div>
   </div>
   <div class="ifoot"><div class="in">
@@ -307,7 +307,7 @@ pre.code{background:var(--s900);color:#e4e7ec;border-radius:10px;padding:14px;fo
           <div class="seg" role="group" aria-label="Filter"><button type="button" data-f="test" aria-pressed="true">Held-out (20)</button><button type="button" data-f="dev" aria-pressed="false">Dev (10)</button></div>
         </div>
         <div class="qlist" id="qlist"></div>
-        <div class="small muted" style="padding:10px 14px;border-top:1px solid var(--s200)">Chip = the PMM answer key's verdict.</div>
+        <div class="small muted" style="padding:10px 14px;border-top:1px solid var(--s200)">Chip = the answer key's verdict. The key was drafted with Claude and is pending PMM review.</div>
       </aside>
       <div>
         <div class="card editor">
@@ -410,7 +410,7 @@ pre.code{background:var(--s900);color:#e4e7ec;border-radius:10px;padding:14px;fo
     </div>
     <h2 class="mt" style="margin-bottom:10px">Limits and failure modes</h2>
     <div class="lim">
-      <div class="card"><b>Small test set, written by me.</b>20 held-out assets labeled by me with Claude's help, not by monday PMMs. The 95% range on 80% agreement is about 58% to 92%.<div class="fx">Next: 100+ real assets labeled by two PMMs. Measure how often they agree with each other first; that's the ceiling.</div></div>
+      <div class="card"><b>Small test set, labels pending PMM review.</b>The 30 labels were drafted by Claude before the judge ran. No PMM has reviewed them yet, so treat every agreement number as provisional. The 95% range on 80% agreement is about 58% to 92%.<div class="fx">Next: 100+ real assets labeled by two PMMs. Measure how often they agree with each other first; that's the ceiling.</div></div>
       <div class="card"><b>Only as good as the source of truth.</b>On t12 the judge enforced my claim text, which was missing a public number. A stale file makes confident, wrong verdicts.<div class="fx">Named owner, version stamp on each verdict, re-judge live assets when a claim changes.</div></div>
       <div class="card"><b>Too strict costs PMM time.</b>Over-review kills adoption. The judge sent 1 of 7 good assets back.<div class="fx">Over-review rate is reported every run, next to false passes.</div></div>
       <div class="card"><b>Same model family wrote and judged.</b>Claude helped draft the samples and Claude judges them, which may favor its own style.<div class="fx">Add a second-vendor judge; auto-ship only when both agree.</div></div>
@@ -463,7 +463,7 @@ pre.code{background:var(--s900);color:#e4e7ec;border-radius:10px;padding:14px;fo
     <div class="g2">
       <div class="card"><div class="scroll"><table>
         <thead><tr><th>What they asked for</th><th>Where it shows up</th></tr></thead><tbody>
-        <tr><td><b>Hat 1:</b> every output as if 200 pairs of eyes checked it</td><td>Same checks on every asset, scored against a PMM key; 0 bad assets auto-shipped</td></tr>
+        <tr><td><b>Hat 1:</b> every output as if 200 pairs of eyes checked it</td><td>Same checks on every asset, scored against an answer key (pending PMM review); 0 bad assets auto-shipped</td></tr>
         <tr><td><b>Hat 2:</b> proactive systems that see what 20 hours of analysis wouldn't</td><td>The Insights tab: the judge's log as a messaging health report</td></tr>
         <tr><td><b>PMM at heart:</b> messaging, ICPs, positioning</td><td>Pillars, personas and a claims registry are the core of the tool</td></tr>
         <tr><td><b>Great taste:</b> knowing what good looks like</td><td>"Good" written down as an anchored rubric, then tested</td></tr>
@@ -548,7 +548,7 @@ function renderResult(asset, r, ctx) {
     return `<div><div class="small"><b>${esc(c.name)}</b></div><div class="bar"><i style="width:${lv * 25}%"></i></div><div class="small muted">${lv}/4 · weight ${c.weight}${cap ? ` · capped from ${cap.from}` : ''}</div></div>`; }).join('');
   let cmp = '';
   if (ctx && ctx.key) { const b = MJ.baseline(asset, SOT), st = ctx.st || {};
-    cmp = `<div class="cmp"><span>PMM key ${badge(ctx.key.verdict)}</span><span>Rules baseline ${badge(b.verdict)}</span>${st.llmOnly ? `<span>Claude only ${badge(st.llmOnly.verdict)}</span>` : ''}${st.retest ? `<span>Re-run ${badge(st.retest.verdict)} ${st.retest.score}</span>` : ''}<span style="flex-basis:100%">Key note: ${esc(ctx.key.note)}</span>${(() => { const a = ADJ.items.find(x => x.id === ctx.id); return a ? `<span style="flex-basis:100%"><b>Disagreement read: ${esc(a.read)}.</b> ${esc(a.why)}</span>` : ''; })()}</div>`; }
+    cmp = `<div class="cmp"><span>Key ${badge(ctx.key.verdict)}</span><span>Rules baseline ${badge(b.verdict)}</span>${st.llmOnly ? `<span>Claude only ${badge(st.llmOnly.verdict)}</span>` : ''}${st.retest ? `<span>Re-run ${badge(st.retest.verdict)} ${st.retest.score}</span>` : ''}<span style="flex-basis:100%">Key note: ${esc(ctx.key.note)}</span>${(() => { const a = ADJ.items.find(x => x.id === ctx.id); return a ? `<span style="flex-basis:100%"><b>Disagreement read: ${esc(a.read)}.</b> ${esc(a.why)}</span>` : ''; })()}</div>`; }
   $('#result').innerHTML = `<div class="rhead">${ring(r.score, r.verdict)}<div><div class="verdict">${badge(r.verdict)}<span class="vtitle">${VT[r.verdict]}</span></div><div class="muted">${esc(r.summary)}</div></div>
       <div class="rmeta small muted" style="text-align:right">${esc(ctx && ctx.src || '')}<br><span class="mono">${esc(r.judge)} · sot ${esc(r.sot)} · ${esc(r.confidence)} confidence</span></div></div>
     <div class="lane"><span class="pill" style="background:${ln[1]}">${ln[0]}</span><span>${esc(r.lane.why.join(' '))}</span></div>
@@ -607,10 +607,10 @@ async function runLive() {
 /* ---------- evals ---------- */
 function renderEvals() {
   const [h, l, b] = RES.systems;
-  $('#ev-title').textContent = `The judge matched the PMM key on ${Math.round(h.verdictAgreement * h.n)} of ${h.n} unseen assets and shipped no bad one`;
-  $('#ev-lede').textContent = `Held-out test set, frozen judge ${RES.judge}, source of truth v${RES.sot}, ${RES.model}. Raw numbers, before any second look at the key.`;
+  $('#ev-title').textContent = `The judge matched the answer key on ${Math.round(h.verdictAgreement * h.n)} of ${h.n} unseen assets and shipped no bad one`;
+  $('#ev-lede').textContent = `Held-out test set, frozen judge ${RES.judge}, source of truth v${RES.sot}, ${RES.model}. Raw numbers. The key is pending PMM review, and the 4 adjudications below don't count until aviv accepts them.`;
   const k = [
-    [pct(h.verdictAgreement), 'Agreement with the PMM key', `Rules baseline ${pct(b.verdictAgreement)} · κ ${h.kappa.toFixed(2)}`],
+    [pct(h.verdictAgreement), 'Agreement with the answer key (pending PMM review)', `Rules baseline ${pct(b.verdictAgreement)} · κ ${h.kappa.toFixed(2)}`],
     [`${h.falsePass.count}/${h.falsePass.of}`, 'Bad assets judged ready to ship', 'The failure that matters most'],
     [`${h.blockerRecall.count}/${h.blockerRecall.of}`, 'Must-not-ship assets blocked', `Rules baseline ${b.blockerRecall.count}/${b.blockerRecall.of}`],
     [`${h.overReview.count}/${h.overReview.of}`, 'Good assets sent back', `Rules baseline ${b.overReview.count}/${b.overReview.of}`],
@@ -631,7 +631,7 @@ function renderEvals() {
     return `<tr class="click ${r.key !== r.got ? 'dis' : ''}" data-id="${r.id}"><td data-l="Asset"><span class="mono muted">${r.id}</span> ${esc(r.title)}</td><td class="n" data-l="Reach/mo">${fmt(c.reach)}</td><td data-l="Key">${badge(r.key)}</td><td data-l="Judge">${badge(r.got)}</td><td class="n" data-l="Score">${r.score}</td><td data-l="Baseline">${badge(b.rows[i].got)}</td><td data-l="Claude only">${badge(l.rows[i].got)}</td><td data-l="Lane">${LANE[r.lane][0]}</td></tr>`; }).join('') + '</tbody>';
   $('#adj').innerHTML = ADJ.items.map(a => `<details><summary><span class="mono muted">${a.id}</span> key ${a.key} · judge ${a.judge} · <b>${esc(a.read)}</b></summary><p class="small" style="margin:8px 0 4px">${esc(a.why)}</p><p class="small muted" style="margin:0">${esc(a.action)}</p></details>`).join('') + `<p class="small muted" style="margin:10px 0 0">${esc(ADJ.note)}</p>`;
   const m = [
-    `The answer key (verdict and issue tags for all 30 assets) was written before the judge ever ran. The judge prompt never sees it.`,
+    `The answer key (verdict and issue tags for all 30 assets) was written before the judge ever ran, and the judge prompt never sees it. It was drafted by Claude and has not yet been reviewed by a PMM.`,
     `Only the 10 dev assets were used to tune the prompt: judge 1.0.0 scored ${RES.dev.before.agree}/${RES.dev.before.of}, judge 1.1.0 scored ${RES.dev.after.agree}/${RES.dev.after.of} after 4 calibration notes.`,
     `Judge 1.1.0, the source of truth and the key were then frozen (file hashes saved) and run once on the 20 held-out assets. The key and source of truth never changed after; their fixes are queued for the next version.`,
     `Full re-run of the test: ${RES.retest.verdictSame}/${RES.retest.of} same verdict, ${RES.retest.laneSame}/${RES.retest.of} same lane.`,
@@ -709,8 +709,8 @@ async function boot() {
   BA.forEach(x => x.result.flags.forEach(hyd));
   const h = RES.systems[0], b = RES.systems[2];
   $('#ver').textContent = `${RES.judge} · sot v${SOT.meta.version}`;
-  $('#iproof').innerHTML = [[pct(h.verdictAgreement), `agreement with a PMM answer key on ${h.n} unseen assets (rules alone: ${pct(b.verdictAgreement)})`], [`${h.falsePass.count}`, `bad assets judged ready to ship, out of ${h.falsePass.of}`], [`${h.blockerRecall.count}/${h.blockerRecall.of}`, `must-not-ship assets blocked (rules alone: ${b.blockerRecall.count}/${b.blockerRecall.of})`], [`${RES.retest.verdictSame}/${RES.retest.of}`, 'same verdicts when the test was run again']].map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
-  $('#star-r').textContent = `On ${h.n} held-out assets: ${pct(h.verdictAgreement)} agreement with a PMM key vs ${pct(b.verdictAgreement)} for rules alone; 0 bad assets shipped; ${h.blockerRecall.count}/${h.blockerRecall.of} blockers caught vs ${b.blockerRecall.count}/${b.blockerRecall.of}; identical verdicts on re-run; about $${RES.cost.hybrid.meanUsd.toFixed(2)} per asset. Sample set; real PMM labels next.`;
+  $('#iproof').innerHTML = [[pct(h.verdictAgreement), `agreement with an answer key (pending PMM review) on ${h.n} unseen assets (rules alone: ${pct(b.verdictAgreement)})`], [`${h.falsePass.count}`, `bad assets judged ready to ship, out of ${h.falsePass.of}`], [`${h.blockerRecall.count}/${h.blockerRecall.of}`, `must-not-ship assets blocked (rules alone: ${b.blockerRecall.count}/${b.blockerRecall.of})`], [`${RES.retest.verdictSame}/${RES.retest.of}`, 'same verdicts when the test was run again']].map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
+  $('#star-r').textContent = `On ${h.n} held-out assets: ${pct(h.verdictAgreement)} agreement with an answer key (pending PMM review) vs ${pct(b.verdictAgreement)} for rules alone; 0 bad assets shipped; ${h.blockerRecall.count}/${h.blockerRecall.of} blockers caught vs ${b.blockerRecall.count}/${b.blockerRecall.of}; identical verdicts on re-run; about $${RES.cost.hybrid.meanUsd.toFixed(2)} per asset. Sample set; key drafted with Claude and pending PMM review.`;
   $('#persona').innerHTML = SOT.personas.map(p => `<option value="${p.id}">${esc(PSHORT[p.id])}</option>`).join('');
   $('#type').innerHTML = TYPES.map(t => `<option value="${t}">${t.replace(/_/g, ' ')}</option>`).join('');
   $('#qlist').addEventListener('click', e => { const q = e.target.closest('.qi'); if (q) loadPreset(q.dataset.id); });
