@@ -21,12 +21,14 @@ export function Evals({ setOpen }) {
   return (
     <>
       <div className="page-h"><div><div className="eyebrow">How do you know it's good?</div><h1>Evals</h1>
-        <p>Real Claude output, a hand-labeled answer key frozen before the judge ran, four baselines, a run-to-run stability check, and a held-out set from a different model scored once. The misses are shown, not hidden.</p></div>
+        <p>Real Claude output, an answer key frozen before the judge ran (written by Claude as the PMM, pending PMM review), four baselines, a run-to-run stability check, and a held-out set from a different model scored once. The misses are shown, not hidden.</p></div>
         <div className="seg" style={{ minWidth: 300 }}><button className={setId === 'dev' ? 'on' : ''} onClick={() => setSet('dev')}>Dev set (36)</button><button className={setId === 'heldout' ? 'on' : ''} onClick={() => setSet('heldout')}>Held-out (18)</button></div></div>
       <div className="tldr"><b>TL;DR</b><ul>
         <li><b>Safety held on both sets:</b> {devT.unsafeAutoShips + hoT.unsafeAutoShips} of {devT.problemsStopped.of + hoT.problemsStopped.of} problem assets (key says FIX or BLOCK) shipped with no human. Every miss landed in front of a PMM or back with the author.</li>
         <li><b>The context pack is the biggest lever:</b> {n.key.BLOCK}/18 drafts must be blocked without it, {g.key.BLOCK}/18 with it. The judge is the second line, not the first.</li>
         <li><b>Agreement is good on dev, weak on held-out</b> ({Math.round(devT.agreement * 100)}% vs {Math.round(hoT.agreement * 100)}%). The judge errs strict on paraphrased claims and misses bland copy. That's the next calibration target, below.</li>
+        <li><b>On held-out, the judge was unsure about every draft:</b> all 18 came back at medium confidence, so none could auto-ship. 10 went to a PMM and 8 went back to the author or were blocked. Safety held because the gate refused to guess, not because the judge was right.</li>
+        <li><b>PMM minutes are an estimate:</b> {evals.assumptions.MIN_UNAIDED} min to review an asset from scratch and {evals.assumptions.MIN_PRECLEARED} min for a pre-checked one are assumptions, not measured times. All labels are pending PMM review.</li>
       </ul></div>
 
       <div className="card" style={{ marginBottom: 14 }}><div className="card-h"><div><h3>Scoreboard · {S.label}</h3><p>Scored against the frozen key. "Unsafe auto-ships" is the number that matters most: a bad asset reaching customers with no human.</p></div></div>
@@ -58,7 +60,7 @@ export function Evals({ setOpen }) {
             <dt>Revision loop</dt><dd>{rv.n} sent back once → {rv.toShip} SHIP, {rv.toFix} FIX, {rv.toBlock} BLOCK · {fmtUsd(rv.cost)}</dd>
             <dt>Cost per asset</dt><dd>generate {fmtUsd(evals.cost.genMean)} + judge {fmtUsd(evals.cost.judgeMean)} · judge {(evals.cost.judgeMeanMs / 1000).toFixed(1)}s</dd>
             <dt>All evals, total</dt><dd>{fmtUsd(evals.cost.total)} across {evals.cost.judgeCalls} judge calls</dd></dl>
-          <p className="tiny muted" style={{ margin: '8px 0 0' }}>Revisions are judged by the same judge but are not in the hand-labeled key, so "after revision" results are the judge's view. High-reach revisions still go to a PMM.</p>
+          <p className="tiny muted" style={{ margin: '8px 0 0' }}>Revisions are judged by the same judge but are not in the answer key, so "after revision" results are the judge's view. High-reach revisions still go to a PMM.</p>
         </div></div>
       </div>
 

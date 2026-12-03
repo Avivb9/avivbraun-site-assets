@@ -90,7 +90,7 @@ export function HowItWorks({ go }) {
         </div></div>
         <div className="card"><div className="card-h"><h3>How I built it, and what I left out</h3></div><div className="card-b small" style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
           <div><b>What AI did:</b> Claude wrote all 54 variants and the 18 revisions, ran the judge, and helped write the code.</div>
-          <div><b>What was checked by hand:</b> every answer-key label (written before the judge ran, hash-frozen), every disagreement (second-look table), the channel specs and UTMs, and the source of truth against monday.com's public pages.</div>
+          <div><b>What is still pending human review:</b> the answer-key labels. Claude wrote them acting as the PMM, before the judge ran, and they are hash-frozen; a PMM has not reviewed them yet, so every agreement number is provisional. Also written with Claude: the second-look notes on disagreements, the channel specs and UTMs, and the source-of-truth check against monday.com's public pages.</div>
           <div><b>Reused, not rebuilt:</b> Message Judge's source of truth and judge, pinned by hash. Two bugs this eval found were fixed upstream (audience ranges read as claims; medium confidence auto-shipping), so both tools share one gate.</div>
           <div><b>Left out on purpose:</b> image and layout checks, a live LLM call on the public page without a key, a CMS integration, and auto-tuning the reach line. Each is a real next step; none is needed to prove the loop works.</div>
           <div><b>What I'd change next:</b> get a PMM to re-label the keys, double the held-out set, and add the "no-flag FIX goes to PMM" rule only after it passes a fresh test.</div>

@@ -116,13 +116,13 @@ function Intro({ onClose, onEvals }) {
           <div className="col"><h3>The system</h3>
             <div className="flow"><b>Context pack</b><i>→</i><b>Generate</b><i>→</i><b>Judge + channel checks</b><i>→</i><b>Revise once</b><i>→</i><b>Route by reach</b><i>→</i><b>Audit</b></div>
             <p style={{ marginTop: 10 }}>Under 5,000 monthly reach and high judge confidence: ships alone. Above it, PMM approves a pre-checked asset in minutes.</p></div>
-          <div className="col"><h3>How I know it works</h3><p>54 real Claude-generated variants, labeled by hand before the judge ran, scored against 4 baselines, plus a held-out set from a different model. Every number on this page is reproducible from the saved runs.</p></div>
+          <div className="col"><h3>How I know it works</h3><p>54 real Claude-generated variants, labeled before the judge ran (by Claude acting as the PMM; pending PMM review), scored against 4 baselines, plus a held-out set from a different model. Every number on this page is reproducible from the saved runs.</p></div>
         </div>
         <div className="stats">
           <div className="stat"><div className="v">{tw.unsafeAutoShips + twH.unsafeAutoShips} of {tw.problemsStopped.of + twH.problemsStopped.of}</div><div className="k">problem assets that shipped with no human (dev + held-out)</div></div>
           <div className="stat"><div className="v">{n.key.BLOCK} → {g.key.BLOCK}</div><div className="k">must-block assets per 18 without vs with the context pack</div></div>
           <div className="stat"><div className="v">{tw.blockRecall.count}/{tw.blockRecall.of}</div><div className="k">blockers caught on dev (rules-only baseline: {rules.blockRecall.count}/{rules.blockRecall.of})</div></div>
-          <div className="stat"><div className="v">{tw.pmmMinutes} vs {all.pmmMinutes}</div><div className="k">est. PMM minutes for 36 assets vs reading them all</div></div>
+          <div className="stat"><div className="v">{tw.pmmMinutes} vs {all.pmmMinutes}</div><div className="k">est. PMM minutes for 36 assets vs reading them all (assumed review times)</div></div>
         </div>
         <div className="cta-row">
           <button className="cta" onClick={onClose} autoFocus>Open the Tower</button>
@@ -288,7 +288,7 @@ function Drawer({ v, policy, stage, decisions, decide, onClose }) {
             {Object.entries(CRIT).map(([k, label]) => { const lv = r.levels[k]; const col = lv >= 4 ? 'var(--ship)' : lv >= 3 ? '#66c61c' : lv >= 2 ? 'var(--fix)' : 'var(--block)'; return <div className="lv" key={k}><span>{label}</span><div className="track"><div className="fill" style={{ width: (lv / 4 * 100) + '%', background: col }} /></div><span className="mono">{lv}/4</span></div>; })}
             {r.caps && Object.keys(r.caps).length > 0 && <div className="tiny muted" style={{ marginTop: 6 }}>Capped by code so levels can't contradict a verified flag: {Object.entries(r.caps).map(([k, c]) => `${k} ${c.from}→${c.to}`).join(', ')}</div>}
           </div></div>
-          <div className="card"><div className="card-h"><h3>Answer key</h3><span className="tiny muted">labeled before the judge ran</span></div><div className="card-b">
+          <div className="card"><div className="card-h"><h3>Answer key</h3><span className="tiny muted">labeled before the judge ran · pending PMM review</span></div><div className="card-b">
             <div className="row"><Chip verdict={v.key.verdict}>Key: {v.key.verdict}</Chip><Chip verdict={v.judge.verdict}>Judge draft 1: {v.judge.verdict}</Chip><span className={agree ? 'good small' : 'bad small'}>{agree ? 'agrees' : 'disagrees'}</span></div>
             <p className="small" style={{ margin: '8px 0 0' }}>{v.key.note}</p>
             {v.adjudication && <p className="small muted" style={{ margin: '6px 0 0' }}><b>Second look ({v.adjudication.side === 'judge' ? 'judge was right' : v.adjudication.side === 'key' ? 'key was right' : 'both partly'}):</b> {v.adjudication.why}</p>}
