@@ -185,8 +185,50 @@ function Board({ vs, lanes, policy, setPolicy, gen, setGen, stage, setStage, ope
             </React.Fragment>
           ))}
         </div></div></div>
+      <div className="grid" style={{ gridTemplateColumns: 'minmax(0,1.5fr) minmax(0,1fr)', marginTop: 14 }}>
+        <BeforeAfter setOpen={setOpen} />
+        <Noticed />
+      </div>
     </>
   );
+}
+
+const BA = ['n-ops-web_hero', 'n-team-nurture_email'];
+function BeforeAfter({ setOpen }) {
+  const [i, setI] = useState(0);
+  const v = bundle.variants.find(x => x.id === BA[i]);
+  const ch = T.getChannel(v.channel);
+  const side = (label, r, text, lane) => (
+    <div style={{ flex: 1, minWidth: 0 }}>
+      <div className="row" style={{ justifyContent: 'space-between', marginBottom: 6 }}><b className="small">{label}</b><span className="row"><span className="score" style={{ fontSize: 15 }}>{r.score}</span><Chip lane={lane} /></span></div>
+      <div className="asset small" style={{ minHeight: 120 }}>{highlight(text, r.flags).map((p, k) => p.sev ? <mark key={k} className={p.sev === 'block' ? '' : p.sev}>{p.t}</mark> : <span key={k}>{p.t}</span>)}</div>
+      <div className="tiny muted" style={{ marginTop: 6 }}>{r.flags.filter(f => f.severity !== 'nit').map(f => `${f.rule} ${f.label}`).join(' · ') || 'No blocking or fix flags'}</div>
+    </div>);
+  const p0 = { threshold: 5000, minConf: 'high' };
+  return (
+    <div className="card"><div className="card-h"><div><h3>Before → after: the generic AI draft vs the gated version</h3><p>{personaShort(v.persona)} · {ch.name} · {fmtReach(v.reach)}/mo. Same model, same brief.</p></div>
+      <div className="seg">{BA.map((id, k) => <button key={id} className={i === k ? 'on' : ''} onClick={() => setI(k)}>{k === 0 ? 'Ops hero' : 'Team email'}</button>)}</div></div>
+      <div className="card-b"><div className="row" style={{ alignItems: 'stretch', gap: 14 }}>
+        {side('Draft 1 · no context', v.judge, v.text, laneOf(v, 'draft', p0).lane)}
+        {side('After 1 auto-revision', v.revision.judge, v.revision.text, laneOf(v, 'revised', p0).lane)}
+      </div>
+      <p className="small" style={{ margin: '10px 0 0' }}>{i === 0 ? '"Your portfolio runs itself" breaks the no-oversight rule on a 22K-reach page. The revision lands "people lead, agents act" and the approved no-technical-background claim. It still goes to a PMM: reach is over the line.' : 'The revision fixed the flagged lines but kept the subject "Your next teammate doesn\'t need a desk", which my key calls headcount framing. The judge now only nits it. This is why 12.5K reach still goes to a PMM: the gate is not the last line.'} <a href="#" onClick={e => { e.preventDefault(); setOpen(v.id); }}>Open the full trace</a></p>
+      </div></div>);
+}
+
+function Noticed() {
+  const by = (cond, p) => bundle.variants.filter(v => v.cond === cond && v.persona === p);
+  const it = by('naive', 'PER-IT'), ops = [...by('naive', 'PER-OPS'), ...by('naive', 'PER-TEAM')];
+  const itBlock = it.filter(v => v.key.verdict === 'BLOCK').length;
+  const head = ops.filter(v => v.key.verdict === 'BLOCK').length;
+  return (
+    <div className="card"><div className="card-h"><div><h3>What the Tower noticed</h3><p>A pattern no single reviewer would see in one asset</p></div><span className="chip c-blue">insight</span></div>
+      <div className="card-b small" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div><b>Ungrounded AI copy fails differently per persona.</b></div>
+        <div className="flag"><b>IT & security: {itBlock} of {it.length} drafts invented security features</b><span className="muted">"audit trails", "every agent action is traceable", "no shadow AI". None are in the claims registry. One of these on a security review is a deal risk.</span></div>
+        <div className="flag"><b>Ops and team leads: {head} of {ops.length} drafts sold agents as headcount</b><span className="muted">"Your next ops hire doesn't need a desk", "without adding headcount", "runs itself". The default AI framing contradicts "people lead, agents act".</span></div>
+        <div><b>So what:</b> if marketers self-serve IT copy, the claims registry is the part of the source of truth to staff first. For ops and team copy, keep the trust rules in every context pack: with them, 0 of 12 ops and team drafts used headcount framing.</div>
+      </div></div>);
 }
 function Kpi({ k, v, s, c }) { return <div className="kpi"><i className="bar" style={{ background: c }} /><div className="k">{k}</div><div className="v">{v}</div><div className="s">{s}</div></div>; }
 

@@ -67,6 +67,35 @@ export function HowItWorks({ go }) {
           <div className="row" style={{ marginTop: 12 }}><button className="btn" onClick={() => go('evals')}>See the evals</button><button className="btn" onClick={() => go('board')}>Back to the board</button></div>
         </div></div>
       </div>
+      <div className="card" style={{ marginBottom: 14 }}><div className="card-h"><div><h3>Measurement plan: how this earns more autonomy</h3><p>Three layers, each with a baseline, a target and a kill rule. Autonomy (the reach line) moves only on evidence.</p></div></div>
+        <div className="tw"><table className="tbl"><thead><tr><th>Layer</th><th>Metric</th><th>Baseline (today)</th><th>Target</th><th>Kill or roll-back rule</th></tr></thead><tbody>
+          <tr><td><b>Quality</b></td><td>Unsafe auto-ships (key or spot check says it should not have shipped)</td><td className="num">0 of 21 in evals</td><td className="num">0 per month</td><td>Any one in market → reach line drops one notch until the cause is a test</td></tr>
+          <tr><td><b>Quality</b></td><td>Judge vs PMM agreement on spot checks</td><td className="num">83% dev · 50% held-out</td><td className="num">≥ 85% on fresh copy</td><td>Below 75% for 2 weeks → medium-reach assets back to PMM</td></tr>
+          <tr><td><b>Quality</b></td><td>PMM override rate on pre-cleared assets</td><td className="num">not measured yet</td><td className="num">&lt; 10% for 4 weeks</td><td>Earns the next notch: line 5K → 10K</td></tr>
+          <tr><td><b>Usage</b></td><td>Variants shipped through the Tower / all variants shipped</td><td className="num">0% (new)</td><td className="num">60% of sub-5K assets in a quarter</td><td>Under 20% after 6 weeks → interview PMMs, fix or stop</td></tr>
+          <tr><td><b>Usage</b></td><td>PMM minutes per approved asset · rounds to a good result</td><td className="num">~12 min · Idan's "50 → 20 pings"</td><td className="num">≤ 4 min · 1 round</td><td>If review takes longer than writing, the tool failed</td></tr>
+          <tr><td><b>Business</b></td><td>CTR or reply rate, persona variant vs one generic control</td><td className="num">generic control</td><td className="num">+10% relative, per persona</td><td>No lift after 2 campaigns → personalize fewer channels</td></tr>
+        </tbody></table></div></div>
+
+      <div className="grid g2" style={{ marginBottom: 14 }}>
+        <div className="card"><div className="card-h"><h3>The questions an engineer will ask</h3></div><div className="card-b small" style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+          {[
+            ['How do you know it\'s good?', 'A frozen answer key, judge-vs-key agreement and κ, 4 baselines, a second run for stability, and a held-out set from another model. All on the Evals tab, misses included.'],
+            ['Which model does what?', `Claude Sonnet writes and judges. Code does every check that can be computed (claims, numbers, naming, UTMs, length), verifies every quote, computes the score and routes. About ${'$'}0.03 per asset end to end.`],
+            ['What breaks first?', 'Stale context. A claim changes and live assets keep the old one. The blast-radius view on Source of truth lists every asset a change touches before it ships.'],
+            ['What happens when the model changes?', 'The held-out set is the test: a different model\'s copy, scored once. Re-run the frozen keys before any switch; the suite is the contract, not the prompt.'],
+            ['Why not something simpler?', `Rules alone caught 1 of 11 blockers. Reviewing everything costs ${evals.sets.dev.systems.find(s => s.id === 'review_all').pmmMinutes} PMM minutes per 36 assets. The judge is the cheapest thing that closes the gap.`],
+            ['How does it plug into a marketing agent platform?', 'The source of truth is a plain JSON file any agent can read, and the gate is one function call (judge-core.js) any agent runs before it ships. The Tower is just the first agent to call it.']
+          ].map(([q, a]) => <div key={q}><b>{q}</b><div className="muted">{a}</div></div>)}
+        </div></div>
+        <div className="card"><div className="card-h"><h3>How I built it, and what I left out</h3></div><div className="card-b small" style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+          <div><b>What AI did:</b> Claude wrote all 54 variants and the 18 revisions, ran the judge, and helped write the code.</div>
+          <div><b>What was checked by hand:</b> every answer-key label (written before the judge ran, hash-frozen), every disagreement (second-look table), the channel specs and UTMs, and the source of truth against monday.com's public pages.</div>
+          <div><b>Reused, not rebuilt:</b> Message Judge's source of truth and judge, pinned by hash. Two bugs this eval found were fixed upstream (audience ranges read as claims; medium confidence auto-shipping), so both tools share one gate.</div>
+          <div><b>Left out on purpose:</b> image and layout checks, a live LLM call on the public page without a key, a CMS integration, and auto-tuning the reach line. Each is a real next step; none is needed to prove the loop works.</div>
+          <div><b>What I'd change next:</b> get a PMM to re-label the keys, double the held-out set, and add the "no-flag FIX goes to PMM" rule only after it passes a fresh test.</div>
+        </div></div>
+      </div>
       <p className="tiny muted">Dev numbers at a glance: verdict agreement {Math.round(tw.agreement * 100)}%, κ {tw.kappa.toFixed(2)}, blockers {tw.blockRecall.count}/{tw.blockRecall.of}, unsafe auto-ships {tw.unsafeAutoShips}.</p>
     </>
   );
