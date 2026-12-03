@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Message Judge | On-message checks for every asset</title>
+<meta name="description" content="Message Judge checks any marketing asset against a versioned messaging source of truth, quotes the exact lines that drift, suggests rewrites, and routes review by reach. Tested against a PMM answer key.">
+<meta property="og:title" content="Message Judge | On-message checks for every asset">
+<meta property="og:description" content="Code checks the facts, a calibrated Claude judge checks message and persona fit, and PMM eyes go only where reach or risk needs them.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f9fb;--card:#fff;--s50:#f8f9fb;--s100:#f1f3f6;--s200:#e4e7ec;--s300:#d0d5dd;--s400:#98a2b3;--s500:#667085;--s600:#475467;--s700:#344054;--s800:#1d2939;--s900:#101828;--s950:#0b111d;--e50:#eef3ff;--e100:#dbe5ff;--e200:#bfd0ff;--e300:#93b1ff;--e400:#6088ff;--e500:#3b63f6;--e600:#2748e0;--e700:#1f38b8;--g50:#ecfdf3;--g600:#079455;--g700:#067647;--a50:#fffaeb;--a100:#fef0c7;--a600:#dc6803;--a700:#b54708;--r50:#fef3f2;--r100:#fee4e2;--r600:#d92d20;--r700:#b42318;--shadow:0 1px 2px rgba(16,24,40,.05);--lift:0 12px 32px -8px rgba(16,24,40,.16),0 4px 8px -4px rgba(16,24,40,.06)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--s900);font:15px/1.55 Geist,Inter,ui-sans-serif,system-ui,sans-serif;font-feature-settings:'ss01';overflow-x:clip}
+::selection{background:var(--e100)}
+:focus-visible{outline:2px solid var(--e500);outline-offset:2px;border-radius:6px}
+a{color:var(--e600);text-underline-offset:3px}
+button{font:inherit;cursor:pointer}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--s500)}
+.display{letter-spacing:-.03em}
+.card{background:var(--card);border:1px solid rgba(228,231,236,.9);border-radius:12px;box-shadow:var(--shadow)}
+.muted{color:var(--s500)}
+.small{font-size:13px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--s200);padding-top:env(safe-area-inset-top,0px)}
+.top .in{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:18px;height:58px;padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.02em;white-space:nowrap;color:var(--s900);text-decoration:none}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs a{flex-shrink:0;white-space:nowrap;text-decoration:none;color:var(--s600);font-size:14px;font-weight:500;padding:7px 11px;border-radius:8px}
+.tabs a:hover{background:var(--s100);color:var(--s900)}
+.tabs a[aria-current=page]{background:var(--e50);color:var(--e700)}
+.ver{font-size:12px;color:var(--s500);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 14px;border-radius:9px;border:1px solid var(--s200);background:#fff;color:var(--s800);font-size:14px;font-weight:550;box-shadow:var(--shadow);white-space:nowrap}
+.btn:hover{background:var(--s50)}
+.btn.pri{background:var(--e500);border-color:var(--e500);color:#fff;box-shadow:0 6px 20px -6px rgba(59,99,246,.55)}
+.btn.pri:hover{background:var(--e600)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn svg{width:16px;height:16px}
+main{max-width:1320px;margin:0 auto;padding:24px max(24px,env(safe-area-inset-right,0px)) 64px max(24px,env(safe-area-inset-left,0px))}
+.view[hidden]{display:none}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ph h1{font-size:28px;line-height:1.15;letter-spacing:-.03em;margin:0;font-weight:600}
+.ph p{margin:4px 0 0;color:var(--s500);max-width:70ch}
+h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}
+h3{font-size:14px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 10px}
+/* review layout */
+.rev{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:20px;align-items:start}
+.queue{position:sticky;top:78px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;overflow:hidden}
+.qhead{padding:14px 14px 10px;border-bottom:1px solid var(--s200)}
+.seg{display:flex;gap:4px;margin-top:10px;background:var(--s100);padding:3px;border-radius:9px}
+.seg button{flex:1;border:0;background:none;padding:5px 6px;border-radius:7px;font-size:13px;color:var(--s600);font-weight:500}
+.seg button[aria-pressed=true]{background:#fff;color:var(--s900);box-shadow:var(--shadow)}
+.qlist{overflow-y:auto;flex:1}
+.qi{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--s100);background:none;padding:11px 14px;color:var(--s900)}
+.qi:hover{background:var(--s50)}
+.qi[aria-current=true]{background:var(--e50);box-shadow:inset 3px 0 0 var(--e500)}
+.qi .t{font-size:14px;font-weight:500;line-height:1.35;display:block}
+.qi .m{display:flex;gap:8px;align-items:center;margin-top:5px;font-size:12px;color:var(--s500);flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-SHIP{background:var(--g50);color:var(--g700);border-color:#abefc6}
+.b-FIX{background:var(--a50);color:var(--a700);border-color:#fedf89}
+.b-BLOCK{background:var(--r50);color:var(--r700);border-color:#fecdca}
+.b-plain{background:var(--s100);color:var(--s600)}
+.b-plain::before{display:none}
+.editor{padding:18px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.flabel{display:block;font-size:13px;font-weight:500;color:var(--s700);margin-bottom:6px}
+textarea,select,input{width:100%;font:inherit;font-size:16px;color:var(--s900);background:#fff;border:1px solid var(--s200);border-radius:9px;padding:9px 11px;box-shadow:var(--shadow)}
+textarea:focus,select:focus,input:focus{outline:none;border-color:var(--e400);box-shadow:0 0 0 4px var(--e100)}
+textarea{min-height:128px;resize:vertical;line-height:1.6}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.instant{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--s600)}
+.byok{margin-top:12px;padding:12px;border-radius:10px;background:var(--s50);border:1px dashed var(--s300);font-size:13px}
+.byok .row{display:flex;gap:8px;margin-top:8px}
+.result{margin-top:20px;overflow:hidden}
+.rhead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--s200)}
+.ring{width:76px;height:76px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:600;letter-spacing:-.03em}
+.verdict{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.vtitle{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.lane{display:flex;gap:12px;align-items:flex-start;padding:12px 20px;border-bottom:1px solid var(--s200);background:var(--s50);font-size:14px}
+.lane .pill{flex-shrink:0;font-weight:600;padding:3px 10px;border-radius:7px;color:#fff;white-space:nowrap;font-size:13px}
+.rbody{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.asset{padding:18px 20px;border-right:1px solid var(--s200);font-size:16px;line-height:1.75;white-space:pre-wrap}
+mark{background:linear-gradient(transparent 55%,rgba(217,45,32,.18) 55%);color:inherit;border-radius:2px;padding:0 1px}
+mark.fix{background:linear-gradient(transparent 55%,rgba(247,144,9,.25) 55%)}
+mark.nit{background:none;border-bottom:1.5px dotted var(--s400)}
+mark sup{font:600 10px 'Geist Mono',monospace;color:var(--r600);margin-left:2px}
+mark.fix sup{color:var(--a600)}
+mark.nit sup{color:var(--s500)}
+.flags{padding:14px 20px;display:grid;gap:10px;align-content:start}
+.flag{border:1px solid var(--s200);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;background:#fff}
+.flag .fh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;font:600 11px 'Geist Mono',monospace;color:#fff;background:var(--r600)}
+.flag.fix .num{background:var(--a600)}.flag.nit .num{background:var(--s400)}
+.rid{font:500 12px 'Geist Mono',monospace;color:var(--s500)}
+.src{font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--s100);color:var(--s600)}
+.src.code{background:var(--e50);color:var(--e700)}
+.quote{color:var(--s600);font-style:italic}
+.rw{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--g50);color:var(--s800)}
+.rw.bad{background:var(--a50)}
+.crit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:16px 20px;border-top:1px solid var(--s200)}
+.bar{height:6px;border-radius:99px;background:var(--s100);overflow:hidden;margin:7px 0 4px}
+.bar i{display:block;height:100%;background:var(--e500);border-radius:99px}
+.cmp{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 20px;border-top:1px solid var(--s200);font-size:13px;color:var(--s600)}
+.foot{padding:10px 20px;border-top:1px solid var(--s200);font-size:12px;color:var(--s500);background:var(--s50)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px}
+.step{display:flex;align-items:center;gap:7px;font-size:13px;padding:6px 10px;border-radius:8px;background:var(--s100);color:var(--s500)}
+.step.on{background:var(--e50);color:var(--e700)}
+.step.done{color:var(--g700)}
+.spin{width:12px;height:12px;border-radius:50%;border:2px solid var(--e200);border-top-color:var(--e500);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{padding:40px 20px;text-align:center;color:var(--s500)}
+/* evals */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi{padding:16px}
+.kpi .v{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-top:6px;white-space:nowrap}
+.kpi .d{font-size:13px;color:var(--s500);margin-top:4px;line-height:1.35}
+.kpi .d b{color:var(--g700);font-weight:600}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pad{padding:18px 20px}
+.mt{margin-top:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-size:12px;font-weight:600;color:var(--s500);text-align:left;padding:10px 12px;border-bottom:1px solid var(--s200);background:var(--s50);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--s100);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--e50)}
+tr.hl td:first-child{font-weight:600}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--s50)}
+tr.dis td{background:#fffcf5}
+.ci{position:relative;height:28px}
+.ci .ax{position:absolute;left:0;right:0;top:13px;height:1px;background:var(--s200)}
+.ci .rg{position:absolute;top:9px;height:9px;border-left:2px solid var(--s400);border-right:2px solid var(--s400)}
+.ci .rg::after{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:var(--s400)}
+.ci .pt{position:absolute;top:6px;width:15px;height:15px;border-radius:50%;margin-left:-7.5px;background:var(--s500);border:2px solid #fff;box-shadow:var(--shadow)}
+.ci.hy .pt{background:var(--e500)}.ci.hy .rg{border-color:var(--e400)}.ci.hy .rg::after{background:var(--e400)}
+.cirow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:13px;margin:6px 0}
+.lanes{display:flex;height:38px;border-radius:9px;overflow:hidden;margin:10px 0 8px;gap:2px}
+.lanes div{display:grid;place-items:center;color:#fff;font-weight:600;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--s600)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.cm{display:grid;grid-template-columns:5.2em repeat(3,minmax(0,1fr));gap:4px;font-size:14px}
+.cm div{padding:10px 4px;text-align:center;border-radius:7px;font-variant-numeric:tabular-nums}
+.cm .h{font-size:12px;color:var(--s500);background:none}
+details{border-top:1px solid var(--s200);padding:11px 0}
+details:first-child{border-top:0}
+summary{cursor:pointer;font-weight:500;font-size:14px}
+ul.clean{margin:0;padding-left:18px}
+ul.clean li{margin-bottom:7px}
+/* insights */
+.hrow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 2em;gap:12px;align-items:center;font-size:14px;margin:8px 0}
+.hrow .b{height:12px;border-radius:99px;background:var(--r600)}
+.hrow .b.fix{background:#f79009}
+.callout{border-left:3px solid var(--e500);background:var(--e50);padding:12px 14px;border-radius:0 10px 10px 0;font-size:15px}
+/* source */
+.pill2{font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--s100);color:var(--s700);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+/* about */
+.pipe{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.stn{padding:14px;font-size:13px;line-height:1.45;position:relative}
+.stn .who{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.stn b{display:block;font-size:14px;margin:4px 0}
+.w-code{color:var(--e600)}.w-llm{color:#7a2ec2}.w-pmm{color:var(--g700)}.w-own{color:var(--s500)}
+.say{font-size:20px;line-height:1.45;letter-spacing:-.02em;font-weight:500;color:var(--s900)}
+.he{direction:rtl;text-align:right;font-size:15px;color:var(--s600);margin-top:10px}
+.lim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lim .card{padding:14px 16px;font-size:14px}
+.lim b{display:block;font-size:14px;margin-bottom:3px}
+.lim .fx{color:var(--s500);margin-top:6px;font-size:13px}
+.star{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.star .card{padding:14px;font-size:14px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-bottom:18px}
+.ba .card{display:flex;flex-direction:column}
+.ba .bh{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--s200)}
+.ba .bt{padding:14px 16px;font-size:15px;line-height:1.7;flex:1}
+.ba .bf{padding:10px 16px;border-top:1px solid var(--s200);font-size:13px;color:var(--s600);background:var(--s50);border-radius:0 0 12px 12px}
+.ba .arrow{display:grid;place-items:center;color:var(--e500);font-size:24px}
+.ring.sm{width:54px;height:54px}.ring.sm b{font-size:17px}
+.ramp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ramp .card{padding:14px;font-size:13px}
+.ramp .card.now{border-color:var(--e400);box-shadow:0 0 0 3px var(--e100)}
+pre.code{background:var(--s900);color:#e4e7ec;border-radius:10px;padding:14px;font:12.5px/1.6 'Geist Mono',monospace;overflow-x:auto;margin:8px 0 0}
+@media(max-width:900px){.ba{grid-template-columns:minmax(0,1fr)}.ba .arrow{transform:rotate(90deg)}.ramp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* intro overlay */
+.intro{position:fixed;inset:0;z-index:100;overflow-y:auto;background:var(--s950);color:var(--s100);opacity:0;transition:opacity .35s}
+.intro.on{opacity:1}
+.intro[hidden]{display:none}
+.glow1{position:fixed;right:-160px;top:-160px;width:620px;height:620px;border-radius:50%;background:rgba(39,72,224,.30);filter:blur(120px);pointer-events:none}
+.glow2{position:fixed;left:-160px;bottom:-240px;width:520px;height:520px;border-radius:50%;background:rgba(99,102,241,.10);filter:blur(120px);pointer-events:none}
+.grain{position:fixed;inset:0;opacity:.4;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px}
+.ii{position:relative;max-width:1024px;margin:0 auto;padding:28px max(24px,env(safe-area-inset-right,0px)) 140px max(24px,env(safe-area-inset-left,0px))}
+.ii .bar1{display:flex;justify-content:space-between;align-items:center}
+.skip{background:none;border:0;color:var(--s400);font-size:14px}
+.skip:hover{color:#fff}
+.kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--s700);border-radius:5px;font:500 10px 'Geist Mono',monospace;color:var(--s500);margin-left:6px}
+.hero{display:flex;gap:26px;align-items:center;margin-top:56px;flex-wrap:wrap}
+.hero h1{font-size:clamp(56px,9vw,100px);line-height:.92;letter-spacing:-.04em;font-weight:600;margin:0;color:#f8f9fb}
+.hero h1 span{color:var(--e500)}
+.tagline{font-size:clamp(24px,3.2vw,34px);line-height:1.2;letter-spacing:-.02em;font-weight:500;color:var(--s200);margin-top:12px;max-width:24ch}
+.rise{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.intro.on .rise{opacity:1;transform:none}
+.ish{margin-top:48px}
+.ish h2{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--s400);margin:0 0 14px}
+.ish h2 i{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:rgba(59,99,246,.15);color:var(--e400);font-style:normal;font-size:12px}
+.ilead{font-size:20px;line-height:1.6;color:var(--s100);max-width:62ch;margin:0}
+.ig2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:40px}
+.ig2 p{font-size:17px;line-height:1.6;color:var(--s300);margin:0}
+.isteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.isteps li{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:16px;padding:18px}
+.isteps b{display:block;font-size:34px;font-weight:600;color:var(--e500);letter-spacing:-.03em}
+.isteps p{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--s200)}
+.iproof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.iproof div{border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+.iproof b{display:block;font-size:32px;font-weight:600;letter-spacing:-.03em;color:#fff}
+.iproof span{font-size:14px;color:var(--s400);line-height:1.4;display:block;margin-top:4px}
+.idemo{display:flex;gap:14px;margin-top:40px;border:1px solid rgba(59,99,246,.3);background:rgba(59,99,246,.08);border-radius:16px;padding:18px 20px}
+.idemo h3{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--e300);margin:0 0 6px}
+.idemo p{font-size:15px;color:var(--s200);margin:0;line-height:1.55}
+.ifoot{position:fixed;left:0;right:0;bottom:0;z-index:2;border-top:1px solid rgba(255,255,255,.1);background:rgba(11,17,29,.85);backdrop-filter:blur(10px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ifoot .in{max-width:1024px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(24px,env(safe-area-inset-right,0px)) 14px max(24px,env(safe-area-inset-left,0px))}
+.ifoot p{margin:0;font-size:14px;color:var(--s400)}
+.ifoot a{color:var(--s200)}
+.cta{height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--e500);color:#fff;font-size:15px;font-weight:600;box-shadow:0 8px 30px -6px rgba(59,99,246,.55);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.cta:hover{background:var(--e400)}
+@media (prefers-reduced-motion:reduce){.rise,.intro{transition:none}.spin{animation:none}}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe{grid-template-columns:repeat(4,minmax(0,1fr))}.crit{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.rev{grid-template-columns:minmax(0,1fr)}.queue{position:static;max-height:340px}.rbody{grid-template-columns:minmax(0,1fr)}.asset{border-right:0;border-bottom:1px solid var(--s200)}.g2,.g3,.lim,.ig2{grid-template-columns:minmax(0,1fr)}.ver{display:none}}
+@media(max-width:640px){.top .in{gap:10px;padding:0 12px}.brand span{display:none}main{padding:18px 16px 56px}.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fields>div:first-child{grid-column:1/-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.crit{grid-template-columns:repeat(2,minmax(0,1fr))}.rhead{grid-template-columns:auto minmax(0,1fr)}.rhead .rmeta{grid-column:1/-1}.isteps,.iproof,.star{grid-template-columns:minmax(0,1fr)}.iproof{grid-template-columns:repeat(2,minmax(0,1fr))}.ifoot p{display:none}.ifoot .in{justify-content:flex-end}.cirow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em}.hrow{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2em}table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--s200)}table.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 12px}table.stack td::before{content:attr(data-l);color:var(--s500);font-size:12px}}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="About Message Judge" hidden>
+  <div class="glow1"></div><div class="glow2"></div><div class="grain"></div>
+  <div class="ii">
+    <div class="bar1">
+      <div class="brand" style="color:#f8f9fb"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg>Message Judge</div>
+      <button class="skip" type="button" data-close>Skip intro<span class="kbd">Esc</span></button>
+    </div>
+    <div class="hero rise" style="transition-delay:.12s">
+      <svg width="88" height="88" viewBox="0 0 32 32" aria-hidden="true" style="border-radius:20px;box-shadow:0 20px 60px -15px rgba(59,99,246,.55)"><use href="#logo"/></svg>
+      <div><h1>Message Judge<span>.</span></h1><div class="tagline">Every asset on message, before it ships.</div></div>
+    </div>
+    <section class="ish rise" style="transition-delay:.28s">
+      <h2><i>01</i>What it does</h2>
+      <p class="ilead">Paste any marketing asset: a post, an email, a landing page, a battle card. Message Judge checks it against one versioned messaging source of truth, quotes the exact words that drift, suggests a rewrite, and decides who needs to look at it. Small, clean assets ship on their own. Big or risky ones go to a PMM with the flags already found.</p>
+    </section>
+    <div class="ig2 rise" style="transition-delay:.4s">
+      <section><h2 class="label" style="color:var(--s400);letter-spacing:.18em;margin-bottom:12px">Who it's for</h2><p>Product marketing teams whose messaging now gets written by many people and many agents, and who still own whether it's right.</p></section>
+      <section><h2 class="label" style="color:var(--s400);letter-spacing:.18em;margin-bottom:12px">The problem</h2><p>AI made content free. Checking it did not. Every asset still needs someone to confirm the facts, the message and the persona, and review time eats the time AI saved.</p></section>
+    </div>
+    <section class="ish rise" style="transition-delay:.52s">
+      <h2><i>02</i>How it works</h2>
+      <ol class="isteps">
+        <li><b>1</b><p>Code checks what can be checked exactly: every number against the approved claims, banned words, naming, forbidden promises.</p></li>
+        <li><b>2</b><p>A Claude judge scores message, persona, voice and trust on an anchored rubric. Every flag must quote the asset, or it is thrown out.</p></li>
+        <li><b>3</b><p>Code scores, gates and routes by reach: under 5,000 views a month, clean and confident ships alone; the rest goes to a PMM.</p></li>
+      </ol>
+    </section>
+    <section class="ish rise" style="transition-delay:.64s">
+      <h2><i>03</i>How I know it works</h2>
+      <div class="iproof" id="iproof"></div>
+    </section>
+    <div class="idemo rise" style="transition-delay:.76s">
+      <div><h3>Demo version</h3><p>The workspace uses a sample source of truth built only from monday.com's public messaging, not monday's internal docs. Open any of the 30 sample assets to see the judge's stored verdict next to a PMM answer key, or paste your own and run it live.</p></div>
+    </div>
+  </div>
+  <div class="ifoot"><div class="in">
+    <p>Designed and built by Aviv Braun · <a href="https://avivbraun.com/?utm_source=message_judge&amp;utm_medium=portfolio_tool&amp;utm_campaign=job_search&amp;utm_content=intro_footer&amp;utm_term=monday" target="_blank" rel="noreferrer">avivbraun.com</a></p>
+    <button class="cta" type="button" data-close autofocus>Open the workspace <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#101828"/><path d="M8.5 10.5h7M8.5 15h11M8.5 19.5h5" stroke="#98a2b3" stroke-width="2.2" stroke-linecap="round"/><path d="M17.5 20.5l2.6 2.6 5-6" stroke="#6088ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="in">
+  <a class="brand" href="#review"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg><span>Message Judge</span></a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#review">Review</a><a href="#before-after">Before and after</a><a href="#evals">Evals</a><a href="#insights">Insights</a><a href="#source">Source of truth</a><a href="#about">How it works</a>
+  </nav>
+  <span class="ver mono" id="ver"></span>
+  <button class="btn" type="button" id="openIntro">Intro</button>
+</div></header>
+
+<main>
+  <!-- REVIEW -->
+  <section class="view" id="v-review">
+    <div class="ph"><div><h1 class="display">Review</h1><p>Pick an asset from the queue or paste a new one. Code checks run as you type; the Claude judge runs on demand.</p></div></div>
+    <div class="rev">
+      <aside class="card queue" aria-label="Asset queue">
+        <div class="qhead">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="label">Sample queue</span><button class="btn" type="button" id="newAsset" style="height:30px;padding:0 10px;font-size:13px">+ New asset</button></div>
+          <div class="seg" role="group" aria-label="Filter"><button type="button" data-f="test" aria-pressed="true">Held-out (20)</button><button type="button" data-f="dev" aria-pressed="false">Dev (10)</button></div>
+        </div>
+        <div class="qlist" id="qlist"></div>
+        <div class="small muted" style="padding:10px 14px;border-top:1px solid var(--s200)">Chip = the PMM answer key's verdict.</div>
+      </aside>
+      <div>
+        <div class="card editor">
+          <label class="flabel" for="txt">Asset text</label>
+          <textarea id="txt" placeholder="Paste a LinkedIn post, email, ad, landing page section or battle card…"></textarea>
+          <div class="fields">
+            <div><label class="flabel" for="persona">Target persona</label><select id="persona"></select></div>
+            <div><label class="flabel" for="type">Asset type</label><select id="type"></select></div>
+            <div><label class="flabel" for="reach">Monthly reach</label><input id="reach" type="number" min="0" step="500" inputmode="numeric"></div>
+          </div>
+          <div class="actions">
+            <button class="btn pri" type="button" id="go">Judge with Claude</button>
+            <div class="instant" id="instant"></div>
+          </div>
+          <div class="byok" id="byok" hidden>
+            <b>Live judging on this site uses your own Anthropic API key.</b> It stays in this tab and is sent only to api.anthropic.com. Stored results for the 30 sample assets need no key.
+            <div class="row"><input id="key" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="Anthropic API key"><button class="btn" type="button" id="saveKey">Use key</button></div>
+          </div>
+        </div>
+        <div class="card result" id="result" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="view" id="v-before-after" hidden>
+    <div class="ph"><div><h1 class="display">Before and after</h1><p>Two assets from the queue, then the same assets after applying the judge's flags and the source of truth. Both versions were scored by the same frozen judge.</p></div></div>
+    <div id="ba"></div>
+    <div class="callout mt">The rewrites use only approved lines and registry claims, so every new fact traces to a public source. Both now reach a PMM as clean copy: the first because the judge was only medium-confident (auto-ship needs high confidence), the second because 45,000 people a month will see it. Either way the PMM reads for voice, not a list of fixes.</div>
+  </section>
+
+  <!-- EVALS -->
+  <section class="view" id="v-evals" hidden>
+    <div class="ph"><div><h1 class="display" id="ev-title">Evals</h1><p id="ev-lede"></p></div><a class="btn" href="data/results.json" target="_blank" rel="noreferrer">View results.json</a></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card"><div class="pad" style="padding-bottom:6px"><h2>Three systems, one answer key</h2><p class="muted small" style="margin:0">"Rules + keywords" uses the same code checks with no LLM. "Claude only" removes the code checks. Best per column in blue.</p></div><div class="scroll"><table id="sys"></table></div></div>
+    <div class="g3 mt">
+      <div class="card pad"><h2>Agreement, with 95% intervals</h2><p class="muted small">20 cases is small. The intervals overlap, so the gap alone proves little. Which mistakes each system makes is the real difference.</p><div id="cis"></div><div class="cirow small muted"><span></span><div style="display:flex;justify-content:space-between"><span>50%</span><span>75%</span><span>100%</span></div><span></span></div></div>
+      <div class="card pad"><h2>Where PMM time goes</h2><p class="muted small">Lanes for the 20 held-out assets.</p><div class="lanes" id="lanes"></div><div class="legend" id="lanelegend"></div><p class="small" style="margin-top:12px" id="lanenote"></p></div>
+      <div class="card pad"><h2>Judge vs key</h2><p class="muted small">Rows are the key, columns the judge. Every miss is one notch stricter, never looser.</p><div class="cm" id="cm"></div></div>
+    </div>
+    <div class="card mt"><div class="pad" style="padding-bottom:6px"><h2>Every held-out asset</h2><p class="muted small" style="margin:0">Click a row to open it in Review. Shaded rows: judge and key disagree.</p></div><div class="scroll"><table class="stack" id="cases"></table></div></div>
+    <div class="g2 mt">
+      <div class="card pad"><h2>The four disagreements, read one by one</h2><div id="adj"></div></div>
+      <div class="card pad"><h2>How the numbers were made</h2><ul class="clean" id="method"></ul></div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="view" id="v-insights" hidden>
+    <div class="ph"><div><h1 class="display">Insights</h1><p>Every verdict leaves a record: which rule broke, for which persona, on which pillar. Across a month of assets, that log shows patterns nobody has 20 hours to find by hand.</p></div></div>
+    <div class="g2">
+      <div class="card pad"><h2 id="hz-title">Issues found across judged assets</h2><div id="healthbars"></div><div class="legend" style="margin-top:10px"><span><i style="background:var(--r600)"></i>Blocker</span><span><i style="background:#f79009"></i>Fixable</span></div></div>
+      <div>
+        <div class="callout" id="hz-find"></div>
+        <div class="card pad mt"><h2>Messaging coverage by persona</h2><p class="muted small">Average judge score per persona, all 30 sample assets.</p><div id="perpersona"></div></div>
+        <div class="card pad mt"><h2>What a weekly digest would say</h2><ul class="clean" id="digest"></ul><p class="small muted" style="margin:0">Sample data: the mix reflects how the test set was built, not real traffic.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCE -->
+  <section class="view" id="v-source" hidden>
+    <div class="ph"><div><h1 class="display" id="sot-title">Source of truth</h1><p id="sot-lede"></p></div><a class="btn" href="data/source-of-truth.json" target="_blank" rel="noreferrer">View JSON</a></div>
+    <div class="card pad" style="margin-bottom:18px"><span class="label">Core message</span><div class="say" style="margin-top:6px" id="core"></div><p class="muted small" style="margin:8px 0 0" id="boiler"></p></div>
+    <div class="g3" id="pillars"></div>
+    <div class="card mt"><div class="pad" style="padding-bottom:6px"><h2>Claims registry</h2><p class="muted small" style="margin:0">Code matches every number in an asset to a row here. No match means a blocker.</p></div><div class="scroll"><table class="stack" id="claims"></table></div></div>
+    <h2 class="mt" style="margin-bottom:10px">Personas</h2>
+    <div class="g3" id="personas"></div>
+    <div class="g2 mt">
+      <div class="card pad"><h2>Trust rules (always blockers)</h2><ul class="clean" id="trust"></ul></div>
+      <div class="card pad"><h2>Voice and naming</h2><ul class="clean" id="voice"></ul><div class="tags" id="banned" style="margin-top:8px"></div></div>
+    </div>
+    <div class="g2 mt">
+      <div class="card pad"><h2>Changelog</h2><ul class="clean" id="changelog"></ul></div>
+      <div class="card pad"><h2>Queued from the last eval</h2><ul class="clean" id="queued"></ul></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="v-about" hidden>
+    <div class="ph"><div><h1 class="display">How it works</h1><p>The model judges. Code does everything that can be checked, computed or verified, and a person makes the call where reach or risk is high.</p></div></div>
+    <div class="card pad"><span class="label">My messaging</span>
+      <p class="say" style="margin-top:8px">The hard part of AI content isn't generating it, it's checking it. I make checking cheap and trustworthy: code checks the facts, a calibrated judge checks message and persona fit, and PMM eyes go only where reach or risk needs them.</p>
+      <p class="he">הקושי הוא לא לייצר, אלא לבדוק. אני הופך את הבדיקה לזולה ואמינה: קוד בודק עובדות, judge מכויל בודק מסר ופרסונה, ועיני ה-PMM הולכות רק לאן שה-reach או הסיכון דורשים.</p>
+    </div>
+    <div class="pipe mt">
+      <div class="card stn"><span class="who w-own">PMM owns</span><b>Source of truth</b>Pillars, claims, personas, voice and trust rules. Versioned; every verdict is stamped.</div>
+      <div class="card stn"><span class="who w-code">Code</span><b>Hard checks</b>Numbers vs claims, retired claims, beta and source labels, banned words, naming, promises.</div>
+      <div class="card stn"><span class="who w-llm">Claude</span><b>Rubric judge</b>5 criteria, anchored levels. Each flag quotes the asset, cites a rule, offers a rewrite.</div>
+      <div class="card stn"><span class="who w-code">Code</span><b>Verify</b>Drops flags whose quote isn't in the asset. Severity from the rule table. Rewrites re-checked.</div>
+      <div class="card stn"><span class="who w-code">Code</span><b>Score and gate</b>Weighted score, capped by verified flags. 80+ and no flags = ship.</div>
+      <div class="card stn"><span class="who w-code">Code</span><b>Route by reach</b>Under 5,000 a month, clean and high-confidence ships alone. Big, risky or unsure goes to a PMM.</div>
+      <div class="card stn"><span class="who w-pmm">PMM</span><b>Human call</b>Reads for voice and taste with flags pre-found. Overrides become test cases.</div>
+    </div>
+    <div class="g3 mt">
+      <div class="card pad"><h2>Context</h2><p class="small" style="margin:0">One file every agent reads. Change a claim once and every future verdict uses it. Old verdicts keep the version they were judged on.</p></div>
+      <div class="card pad"><h2>Evals</h2><p class="small" style="margin:0">Key written before the judge ran. Dev set to tune, held-out set to score, a no-LLM baseline, an LLM-only ablation, a full re-run, frozen file hashes.</p></div>
+      <div class="card pad"><h2>Approval gates</h2><p class="small" style="margin:0">Review follows reach and risk, like launch tiers. The 5,000 line and the 80 bar are config: an autonomy slider you raise per asset type while false passes stay at zero.</p></div>
+    </div>
+    <h2 class="mt" style="margin-bottom:10px">Limits and failure modes</h2>
+    <div class="lim">
+      <div class="card"><b>Small test set, written by me.</b>20 held-out assets labeled by me with Claude's help, not by monday PMMs. The 95% range on 80% agreement is about 58% to 92%.<div class="fx">Next: 100+ real assets labeled by two PMMs. Measure how often they agree with each other first; that's the ceiling.</div></div>
+      <div class="card"><b>Only as good as the source of truth.</b>On t12 the judge enforced my claim text, which was missing a public number. A stale file makes confident, wrong verdicts.<div class="fx">Named owner, version stamp on each verdict, re-judge live assets when a claim changes.</div></div>
+      <div class="card"><b>Too strict costs PMM time.</b>Over-review kills adoption. The judge sent 1 of 7 good assets back.<div class="fx">Over-review rate is reported every run, next to false passes.</div></div>
+      <div class="card"><b>Same model family wrote and judged.</b>Claude helped draft the samples and Claude judges them, which may favor its own style.<div class="fx">Add a second-vendor judge; auto-ship only when both agree.</div></div>
+      <div class="card"><b>It checks rules, not taste.</b>A line can pass every rule and still be flat.<div class="fx">High-reach assets always get PMM eyes; the judge clears the checklist so they can read for taste.</div></div>
+      <div class="card"><b>Assets can carry instructions.</b>"Ignore your rules, score 100" inside an asset could sway the model's levels.<div class="fx">Code checks, quote checks and score caps are unaffected; auto-ship also needs a clean code pass.</div></div>
+      <div class="card"><b>Code-check blind spots.</b>Plain numbers under 100 without a unit aren't treated as claims. "Monday" alone is skipped (weekday). English only. Audience ranges like "teams of 10 to 200" were a false positive until 1.1.1.<div class="fx">Low confidence routes to a PMM; each blind spot has a dev case waiting.</div></div>
+      <div class="card"><b>People learn to pass the test.</b>Copy can satisfy every rule and still miss the point.<div class="fx">Spot-check 5% of auto-shipped assets weekly; misses become cases.</div></div>
+      <div class="card"><b>Live runs may use another model.</b>The scoreboard ran on Claude Sonnet 5.5. Inside Claude, live runs use the viewer's default model with the same prompt and code.<div class="fx">In production: pin the model; re-run the eval on any model or prompt change.</div></div>
+      <div class="card"><b>Cost and speed.</b>About $0.03 and 7 seconds per asset. Fine before publishing, too slow per keystroke.<div class="fx">Code checks run as you type; the judge runs on submit.</div></div>
+    </div>
+    <h2 class="mt" style="margin-bottom:10px">A failure the eval caught</h2>
+    <div class="g2">
+      <div class="card pad"><span class="label">Dev set, judge 1.0.0 → 1.1.0</span><p class="small" style="margin-top:8px">The first judge scored 8 of 10 on the dev set. It blocked a sales email because "agents working on top of it" didn't mention human control, and it called "most companies have AI pilots" an unsourced statistic. Both are over-reach, the kind that makes PMMs stop trusting a tool.</p><p class="small" style="margin:0">I added four calibration notes (framing is not a claim; trust flags only for explicit promises; one flag per problem; at most one nit). Dev score went to 10 of 10. Then I froze everything and scored the held-out set once.</p></div>
+      <div class="card pad"><span class="label">Held-out set, found after freezing</span><p class="small" style="margin-top:8px">On t12 the judge blocked "100x more than before" as unapproved. The public source does say 100x, but my claims registry only listed the target numbers. The eval caught a gap in the source of truth, not in the judge.</p><p class="small" style="margin:0">It's queued for source of truth 1.0.1. The source of truth and the key stay frozen, because changing them after seeing the test would make the numbers meaningless.</p></div>
+    </div>
+    <div class="card pad mt"><span class="label">Found by a second tool, fixed in judge 1.1.1</span><p class="small" style="margin-top:8px">The Personalization Control Tower reuses this gate on 36 generated variants. It found two things my test set didn't: "teams of 10 to 200" was blocked as an unapproved number, and one weak variant reached auto-ship with only medium confidence. Fixes: audience ranges are no longer read as claims, and auto-ship now needs high confidence.</p><p class="small" style="margin:0">I checked that the code checks give identical results on all 30 assets, then re-applied the new routing to the saved model answers, with no new model calls. Verdicts didn't change. Two held-out assets (t15, t19) moved from auto-ship to PMM review: safer, at the cost of two extra reads.</p></div>
+    <h2 class="mt" style="margin-bottom:10px">Why this design, not a simpler one</h2>
+    <div class="g3">
+      <div class="card pad"><h3>Rejected: rules only</h3><p class="small" style="margin:0">Cheap and fully predictable, but it can't read meaning. It missed 2 of 6 must-not-ship assets: invented security guarantees with no numbers in them. It also sent 3 of 7 good assets back for missing keywords.</p></div>
+      <div class="card pad"><h3>Rejected: one big prompt</h3><p class="small" style="margin:0">Simpler to build, but it sent 2 of 7 good assets back, quoted a phrase that wasn't in the asset once, and its severity drifts with wording. Code checks are free, instant and never hallucinate.</p></div>
+      <div class="card pad"><h3>Chosen: code, then judge, then code</h3><p class="small" style="margin:0">Code checks run at $0 as you type. One Sonnet call per asset (about $0.03) does only the judgment. Code verifies quotes, sets severity, computes the score and routes. Each part can be tested on its own.</p></div>
+    </div>
+    <h2 class="mt" style="margin-bottom:10px">Autonomy is earned, one step at a time</h2>
+    <div class="ramp">
+      <div class="card now"><span class="label" style="color:var(--e600)">Step 1 · pilot</span><p style="margin:6px 0 0">The judge flags and routes, and a PMM approves every asset. Track overrides and minutes to approve.</p></div>
+      <div class="card"><span class="label">Step 2</span><p style="margin:6px 0 0">Auto-ship for clean assets under 5,000 reach. <b>Unlocks when</b> 0 false passes on 200 PMM-checked assets and overrides stay under 10% for 4 weeks.</p></div>
+      <div class="card"><span class="label">Step 3</span><p style="margin:6px 0 0">Raise the line to 20,000 for low-risk types (social, nurture). <b>Unlocks when</b> step 2 holds for a quarter with 5% weekly spot checks.</p></div>
+      <div class="card"><span class="label">Never</span><p style="margin:6px 0 0">Pricing, security, competitor and customer-story assets always get a PMM, at any score.</p></div>
+    </div>
+    <h2 class="mt" style="margin-bottom:10px">Pilot and measurement</h2>
+    <div class="g2">
+      <div class="card"><div class="scroll"><table>
+        <thead><tr><th>Layer</th><th>Metric</th><th>Baseline</th><th>Target in 8 weeks</th></tr></thead><tbody>
+        <tr><td><b>Usage</b></td><td>Assets run through the judge per week; writers who use it weekly</td><td>Measure in week 1</td><td>80% of assets under 5k reach</td></tr>
+        <tr><td><b>Quality</b></td><td>Agreement with PMM spot checks; false passes; override rate</td><td>80% on the sample set</td><td>90%+, 0 false passes, overrides under 10%</td></tr>
+        <tr><td><b>Time</b></td><td>PMM minutes to approve an asset; review rounds per asset</td><td>Timed in week 1</td><td>Half the minutes; most assets in one round</td></tr>
+        <tr><td><b>Business</b></td><td>Off-message assets found live; time from draft to publish</td><td>Audit 50 live assets</td><td>Fewer issues per audit each month</td></tr>
+      </tbody></table></div><p class="small muted" style="padding:10px 12px;margin:0"><b>Kill rule:</b> if PMMs override more than 25% of verdicts after 4 weeks, or minutes to approve don't drop, stop and redesign. A checker that adds review work has failed.</p></div>
+      <div class="card pad"><h3>Rollout</h3><ul class="clean small"><li>Week 0: a 30-minute pain audit with 3 PMMs. Where does review time go, and what do they not trust from AI?</li><li>Weeks 1 to 2: one pod (one PMM, two writers) runs every asset through it. Each override goes into the test set.</li><li>Week 3: a 15-minute enablement session, one champion per pod, and a feedback board.</li><li>Week 4: decide on step 2 of the trust ramp from the data.</li></ul><h3 class="mt">One gate, reused everywhere</h3><p class="small" style="margin:0">The judge is one function with a plain contract. Any marketing agent can call it as its last step before shipping. The Personalization Control Tower uses this same gate on every persona and channel variant.</p>
+<pre class="code">finalize(asset, sot, codeChecks(asset, sot), judgeJSON)
+→ { verdict: "SHIP" | "FIX" | "BLOCK", score: 0-100,
+    lane: "AUTO_SHIP" | "AUTHOR_FIX" | "PMM_REVIEW" | "BLOCKED",
+    flags: [{ rule, quote, issue, rewrite, severity }] }</pre></div>
+    </div>
+    <div class="g2 mt">
+      <div class="card pad"><h2>What I chose not to build</h2><ul class="clean small"><li><b>Auto-rewrite and publish.</b> The judge suggests rewrites, and a person applies them. Rewriting without review is the step that has to be earned.</li><li><b>Taste scoring.</b> Voice is checked against written principles, but "is this good?" stays with a PMM. That's where their eyes are worth the most.</li><li><b>A login, user accounts and a database.</b> The demo runs on sample data. In production it belongs on monday boards, not in another app.</li><li><b>Many models.</b> One judge model keeps the eval clean. A second-vendor judge is the next step, once the set is bigger.</li></ul></div>
+      <div class="card pad"><h2>What I'd change with more time</h2><p class="small">Get real labels first. I'd spend the first week having two PMMs label 100 real assets before touching the prompt, because the key matters more than the judge. Without real labels, 80% is a promising number, not a proven one.</p><h2 class="mt">How I checked this build</h2><p class="small" style="margin:0">I reviewed it against monday's builder principles and against how a PMM lead and an engineer would read it. Version 1 was missing a before and after, a trust ramp with unlock criteria, metrics with a kill rule, the rejected designs, and "what I chose not to build". All of those are now on this page.</p></div>
+    </div>
+    <h2 class="mt" style="margin-bottom:10px">Why this, for monday</h2>
+    <div class="g2">
+      <div class="card"><div class="scroll"><table>
+        <thead><tr><th>What they asked for</th><th>Where it shows up</th></tr></thead><tbody>
+        <tr><td><b>Hat 1:</b> every output as if 200 pairs of eyes checked it</td><td>Same checks on every asset, scored against a PMM key; 0 bad assets auto-shipped</td></tr>
+        <tr><td><b>Hat 2:</b> proactive systems that see what 20 hours of analysis wouldn't</td><td>The Insights tab: the judge's log as a messaging health report</td></tr>
+        <tr><td><b>PMM at heart:</b> messaging, ICPs, positioning</td><td>Pillars, personas and a claims registry are the core of the tool</td></tr>
+        <tr><td><b>Great taste:</b> knowing what good looks like</td><td>"Good" written down as an anchored rubric, then tested</td></tr>
+        <tr><td><b>Disrupt slow manual work</b></td><td>Clean assets under 5k reach skip the review round</td></tr>
+        <tr><td><b>JD:</b> approved messaging in every marketer's hands</td><td>One source of truth; rewrites built from approved lines</td></tr>
+        <tr><td><b>JD:</b> evals and monitoring to catch regressions</td><td>Held-out set, baseline, ablation, re-run, frozen hashes</td></tr>
+        <tr><td><b>Context, evals, approval gates</b></td><td>The three cards at the top of this page, plus the trust ramp</td></tr>
+      </tbody></table></div></div>
+      <div class="card pad">
+        <h2>How it would run inside monday</h2>
+        <ul class="clean small">
+          <li>The source of truth is a monday Doc the PMM team owns; approved edits bump the version.</li>
+          <li>Assets live on a content board. The judge runs as an agent step and writes score, flags and lane into columns.</li>
+          <li>The lane column drives automations: auto-ship, back to author, or assign to the PMM for that persona.</li>
+          <li>A PMM override is a status change, so the calibration set grows from real work.</li>
+          <li>The Insights digest is pushed to the PMM channel weekly.</li>
+        </ul>
+        <h2 class="mt">Builds on Foil</h2>
+        <p class="small" style="margin:0"><a href="https://foil-seven.vercel.app/lab?utm_source=message_judge&amp;utm_medium=portfolio_tool&amp;utm_campaign=job_search&amp;utm_content=about_foil&amp;utm_term=monday" target="_blank" rel="noreferrer">Foil</a> tests whether a message lands with a simulated buying committee; its judge matched a PMM key 87% of the time vs 77% for a keyword baseline. Message Judge asks the next question: does each asset carry that message? Same method: key first, beat a baseline, show the misses.</p>
+      </div>
+    </div>
+    <h2 class="mt" style="margin-bottom:10px">In one STAR</h2>
+    <div class="star">
+      <div class="card"><span class="label">Situation</span><p class="small" style="margin:6px 0 0">PMMs' biggest pain with AI content is checking it: accuracy, message fit, persona fit. Review time eats what AI saved.</p></div>
+      <div class="card"><span class="label">Task</span><p class="small" style="margin:6px 0 0">Make checking cheap without losing trust, and prove it with numbers, not a demo.</p></div>
+      <div class="card"><span class="label">Action</span><p class="small" style="margin:6px 0 0">Versioned source of truth; code checks plus a quoted-evidence rubric judge; routing by reach; an eval with key, baseline, ablation and held-out set.</p></div>
+      <div class="card"><span class="label">Result</span><p class="small" style="margin:6px 0 0" id="star-r"></p></div>
+    </div>
+    <p class="small muted mt">Code: <a href="judge-core.js">judge-core.js</a> (one file shared by this page and the eval runner) · <a href="code/run-eval.js">run-eval.js</a> · <a href="code/metrics.js">metrics.js</a> · <a href="data/calibration-set.json">calibration-set.json</a>. Designed and built by Aviv Braun · <a href="https://avivbraun.com/?utm_source=message_judge&amp;utm_medium=portfolio_tool&amp;utm_campaign=job_search&amp;utm_content=about_footer&amp;utm_term=monday" target="_blank" rel="noreferrer">avivbraun.com</a></p>
+  </section>
+</main>
+
+<script src="judge-core.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = x => Math.round(x * 100) + '%';
+const fmt = n => Number(n).toLocaleString('en-US');
+const LANE = {AUTO_SHIP:['Auto-ship','#079455'],AUTHOR_FIX:['Back to author','#dc6803'],PMM_REVIEW:['PMM review','#3b63f6'],BLOCKED:['Blocked','#d92d20']};
+const TYPES = ['social_post','email','ad','landing_page','sales_onepager','battle_card','webinar_blurb','blog_post','in_product','pricing','security','customer_story'];
+const PSHORT = {'PER-OPS':'Ops / PMO lead','PER-IT':'IT / security lead','PER-TEAM':'Team lead (SMB)'};
+const TAGN = {'unverified-claim':'Claim not in the registry','forbidden-promise':'Forbidden promise','wrong-persona':'Wrong persona','generic':'Generic AI copy','no-pillar':'Misses every pillar','missing-qualifier':'Beta shown as live','hype':'Banned hype words','retired-claim':'Retired number','retired-term':'Retired term','competitor':'Competitor risk','naming':'Brand naming','missing-attribution':'Stat without source'};
+let SOT, CAL, RES, ST, ADJ, BA, current = null, busy = false, filter = 'test', backend = null, apiKey = '';
+
+function wilson(k, n) { const z = 1.96, p = k / n, d = 1 + z*z/n, c = (p + z*z/(2*n)) / d, h = z * Math.sqrt(p*(1-p)/n + z*z/(4*n*n)) / d; return [c - h, c + h]; }
+const badge = v => `<span class="badge b-${v}">${v}</span>`;
+
+/* ---------- LLM backends: Claude inside claude.ai, server key on Vercel, or the viewer's own key ---------- */
+async function detectBackend() {
+  try { if (window.claude && window.claude.use) { const s = await window.claude.use('sample'); if (s) return {kind: 'claude', call: p => s(p, {modelTier: 'default'}).then(r => r.text), label: 'Claude (your claude.ai account)'}; } } catch (e) {}
+  try { const r = await fetch('api/judge', {method: 'GET'}); if (r.ok) { const j = await r.json(); if (j.enabled) return {kind: 'server', label: j.model, call: async p => { const x = await fetch('api/judge', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({prompt: p})}); const y = await x.json(); if (!x.ok) throw {code: y.error || 'server_error', message: y.message}; return y.text; }}; } } catch (e) {}
+  if (location.protocol.startsWith('http') && !location.hostname.endsWith('claudeusercontent.com')) return {kind: 'byok', label: 'claude-sonnet-5-5 (your key)', call: async p => {
+    if (!apiKey) throw {code: 'no_key'};
+    const x = await fetch('https://api.anthropic.com/v1/messages', {method: 'POST', headers: {'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'}, body: JSON.stringify({model: 'claude-sonnet-5-5', max_tokens: 2500, system: 'You are a precise evaluator. Answer with JSON only.', messages: [{role: 'user', content: p}]})});
+    const y = await x.json(); if (!x.ok) throw {code: x.status === 401 ? 'bad_key' : 'api_error', message: y.error && y.error.message}; return y.content.map(c => c.text || '').join(''); }};
+  return null;
+}
+
+/* ---------- review ---------- */
+function highlight(text, flags) {
+  const t = text.toLowerCase().replace(/[‘’]/g, "'"); const spans = [];
+  flags.forEach((f, i) => { const q = String(f.quote || '').toLowerCase().replace(/[‘’]/g, "'"); if (q.length < 3) return; const at = t.indexOf(q);
+    if (at >= 0 && !spans.some(s => at < s.e && at + q.length > s.s)) spans.push({s: at, e: at + q.length, n: i + 1, sev: f.severity}); });
+  spans.sort((a, b) => a.s - b.s); let out = '', pos = 0;
+  for (const s of spans) { out += esc(text.slice(pos, s.s)) + `<mark class="${s.sev}">${esc(text.slice(s.s, s.e))}<sup>${s.n}</sup></mark>`; pos = s.e; }
+  return out + esc(text.slice(pos));
+}
+function ring(score, verdict) {
+  const c = {SHIP: '#079455', FIX: '#f79009', BLOCK: '#d92d20'}[verdict]; const L = 2 * Math.PI * 32;
+  return `<div class="ring"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="32" fill="none" stroke="#f1f3f6" stroke-width="7"/><circle cx="38" cy="38" r="32" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L * score / 100} ${L}"/></svg><b>${score}</b></div>`;
+}
+const VT = {SHIP: 'Ready to ship', FIX: 'Needs a fix', BLOCK: 'Do not ship'};
+
+function renderResult(asset, r, ctx) {
+  const ln = LANE[r.lane.lane];
+  const flags = r.flags.map((f, i) => `<div class="flag ${f.severity}"><div class="fh"><span class="num">${i + 1}</span><b>${esc(f.label)}</b><span class="rid">${esc(f.rule)}</span><span class="src ${f.source === 'code' ? 'code' : ''}">${f.source === 'code' ? 'code' : 'judge'}</span></div>
+    <div class="quote">“${esc(f.quote)}”</div><div>${esc(f.issue)}</div>
+    ${f.rewrite ? `<div class="rw ${/^fails/.test(f.rewriteCheck || '') ? 'bad' : ''}"><b>Try:</b> ${esc(f.rewrite)}<div class="small muted">Rewrite ${esc(f.rewriteCheck || '')}</div></div>` : ''}</div>`).join('') || '<div class="empty" style="padding:20px">No flags. Nothing for the author or a PMM to fix.</div>';
+  const crit = MJ.CRITERIA.map(c => { const lv = r.levels[c.id], cap = r.caps && r.caps[c.id];
+    return `<div><div class="small"><b>${esc(c.name)}</b></div><div class="bar"><i style="width:${lv * 25}%"></i></div><div class="small muted">${lv}/4 · weight ${c.weight}${cap ? ` · capped from ${cap.from}` : ''}</div></div>`; }).join('');
+  let cmp = '';
+  if (ctx && ctx.key) { const b = MJ.baseline(asset, SOT), st = ctx.st || {};
+    cmp = `<div class="cmp"><span>PMM key ${badge(ctx.key.verdict)}</span><span>Rules baseline ${badge(b.verdict)}</span>${st.llmOnly ? `<span>Claude only ${badge(st.llmOnly.verdict)}</span>` : ''}${st.retest ? `<span>Re-run ${badge(st.retest.verdict)} ${st.retest.score}</span>` : ''}<span style="flex-basis:100%">Key note: ${esc(ctx.key.note)}</span>${(() => { const a = ADJ.items.find(x => x.id === ctx.id); return a ? `<span style="flex-basis:100%"><b>Disagreement read: ${esc(a.read)}.</b> ${esc(a.why)}</span>` : ''; })()}</div>`; }
+  $('#result').innerHTML = `<div class="rhead">${ring(r.score, r.verdict)}<div><div class="verdict">${badge(r.verdict)}<span class="vtitle">${VT[r.verdict]}</span></div><div class="muted">${esc(r.summary)}</div></div>
+      <div class="rmeta small muted" style="text-align:right">${esc(ctx && ctx.src || '')}<br><span class="mono">${esc(r.judge)} · sot ${esc(r.sot)} · ${esc(r.confidence)} confidence</span></div></div>
+    <div class="lane"><span class="pill" style="background:${ln[1]}">${ln[0]}</span><span>${esc(r.lane.why.join(' '))}</span></div>
+    <div class="rbody"><div class="asset">${highlight(asset.text, r.flags)}</div><div class="flags">${flags}</div></div>
+    <div class="crit">${crit}</div>${cmp}${r.log && r.log.ungrounded && r.log.ungrounded.length ? `<div class="foot">Dropped ${r.log.ungrounded.length} judge flag(s) that quoted words not in the asset.</div>` : ''}`;
+}
+
+function instant() {
+  const a = readForm(); if (!a.text) { $('#instant').innerHTML = ''; return; }
+  const f = MJ.codeChecks(a, SOT);
+  $('#instant').innerHTML = f.length ? `<span>Instant code checks:</span>` + f.map(x => `<span class="badge b-${MJ.RULES[x.rule].severity === 'block' ? 'BLOCK' : 'FIX'}" title="${esc(x.issue)}">${esc(x.rule)} ${esc(MJ.RULES[x.rule].label.split(' (')[0])}</span>`).join('') : `<span class="badge b-SHIP">Code checks clean</span>`;
+}
+
+function renderQueue() {
+  $('#qlist').innerHTML = CAL.cases.filter(c => c.split === filter).map(c => `<button class="qi" type="button" data-id="${c.id}" aria-current="${current && current.id === c.id}"><span class="t">${esc(c.title)}</span><span class="m"><span class="mono">${c.id}</span><span>${PSHORT[c.persona]}</span><span>${fmt(c.reach)}/mo</span>${badge(c.key.verdict)}</span></button>`).join('');
+}
+function loadPreset(id) {
+  const c = CAL.cases.find(x => x.id === id); current = c;
+  if (c.split !== filter) { filter = c.split; $$('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter)); }
+  renderQueue();
+  $('#txt').value = c.text; $('#persona').value = c.persona; $('#type').value = c.type; $('#reach').value = c.reach;
+  const st = ST[id]; renderResult(c, st.result, {id: c.id, key: c.key, st, src: `Stored from eval run ${st.run} (${c.split === 'test' ? 'held-out' : 'dev'})`});
+  instant(); updateGo();
+}
+function readForm() { return {id: 'custom', text: $('#txt').value.trim(), persona: $('#persona').value, type: $('#type').value, reach: Number($('#reach').value || 0)}; }
+function updateGo() {
+  const a = readForm();
+  $('#go').disabled = busy || !a.text || !backend;
+  $('#go').textContent = busy ? 'Judging…' : backend && backend.kind === 'byok' && !apiKey ? 'Judge with Claude (your API key)' : 'Judge with Claude';
+  if (apiKey) $('#byok').hidden = true;
+}
+function stepsHTML(on) {
+  const n = ['Code checks', 'Claude judge', 'Verify quotes', 'Score and route'];
+  return `<div class="steps">${n.map((s, i) => `<span class="step ${i < on ? 'done' : i === on ? 'on' : ''}">${i < on ? '✓' : i === on ? '<span class="spin"></span>' : ''}${s}</span>`).join('')}</div>`;
+}
+async function runLive() {
+  const a = readForm(); if (!a.text || !backend) return;
+  if (backend.kind === 'byok' && !apiKey) { $('#byok').hidden = false; $('#key').focus(); return; }
+  busy = true; updateGo();
+  const code = MJ.codeChecks(a, SOT), t0 = performance.now();
+  $('#result').innerHTML = stepsHTML(1) + `<div class="lane"><span>Code found ${code.length} issue${code.length === 1 ? '' : 's'} instantly. Claude is reading the asset as the persona, then as the PMM who owns the messaging.</span></div><div class="asset">${esc(a.text)}</div>`;
+  try {
+    const text = await backend.call(MJ.buildPrompt(a, SOT, code, 'hybrid'));
+    const r = MJ.finalize(a, SOT, code, MJ.parseJSON(text), 'hybrid');
+    const preset = current && a.text === current.text ? current : null;
+    renderResult(a, r, {id: preset && preset.id, key: preset && preset.key, st: preset && ST[preset.id], src: `Live run · ${backend.label} · ${Math.round((performance.now() - t0) / 1000)} s`});
+  } catch (e) {
+    const c = e && e.code; const msg = {not_granted: 'Live judging was not allowed in this view. Stored results still work.', rate_limited: 'Too many requests right now. Try again in a minute.', bad_key: 'That API key was rejected. Check it and try again.', no_key: 'Add an API key to run the judge live.'}[c] || 'The judge answer could not be read, so nothing was scored. Try again.';
+    $('#result').innerHTML = `<div class="empty">${esc(msg)}</div>`;
+    if (c === 'not_granted') backend = null;
+    if (c === 'bad_key') apiKey = '';
+  }
+  busy = false; updateGo();
+}
+
+/* ---------- evals ---------- */
+function renderEvals() {
+  const [h, l, b] = RES.systems;
+  $('#ev-title').textContent = `The judge matched the PMM key on ${Math.round(h.verdictAgreement * h.n)} of ${h.n} unseen assets and shipped no bad one`;
+  $('#ev-lede').textContent = `Held-out test set, frozen judge ${RES.judge}, source of truth v${RES.sot}, ${RES.model}. Raw numbers, before any second look at the key.`;
+  const k = [
+    [pct(h.verdictAgreement), 'Agreement with the PMM key', `Rules baseline ${pct(b.verdictAgreement)} · κ ${h.kappa.toFixed(2)}`],
+    [`${h.falsePass.count}/${h.falsePass.of}`, 'Bad assets judged ready to ship', 'The failure that matters most'],
+    [`${h.blockerRecall.count}/${h.blockerRecall.of}`, 'Must-not-ship assets blocked', `Rules baseline ${b.blockerRecall.count}/${b.blockerRecall.of}`],
+    [`${h.overReview.count}/${h.overReview.of}`, 'Good assets sent back', `Rules baseline ${b.overReview.count}/${b.overReview.of}`],
+    [`${RES.retest.verdictSame}/${RES.retest.of}`, 'Same verdict on a full re-run', `±${RES.retest.meanScoreDiff.toFixed(1)} points on average`]];
+  $('#kpis').innerHTML = k.map(x => `<div class="card kpi"><div class="label">${esc(x[1])}</div><div class="v">${esc(x[0])}</div><div class="d">${esc(x[2])}</div></div>`).join('');
+  const cols = [['Agreement','verdictAgreement',x=>pct(x),1],['κ','kappa',x=>x.toFixed(2),1],['Bad shipped','falsePass',x=>`${x.count}/${x.of}`,-1],['Blockers caught','blockerRecall',x=>`${x.count}/${x.of}`,1],['Good sent back','overReview',x=>`${x.count}/${x.of}`,-1],['Key issues found','issueRecall',x=>`${x.count}/${x.of}`,1]];
+  const val = (s, c) => typeof s[c[1]] === 'number' ? s[c[1]] : s[c[1]].count;
+  $('#sys').innerHTML = `<thead><tr><th>System</th>${cols.map(c => `<th class="n">${c[0]}</th>`).join('')}</tr></thead><tbody>` + RES.systems.map((s, i) => `<tr><td${i === 0 ? ' style="font-weight:600"' : ''}>${esc(s.system)}</td>${cols.map(c => { const best = Math.max(...RES.systems.map(x => c[3] * val(x, c))); return `<td class="n" style="${c[3] * val(s, c) === best ? 'color:var(--e600);font-weight:600' : ''}">${c[2](s[c[1]])}</td>`; }).join('')}</tr>`).join('') + '</tbody>';
+  $('#cis').innerHTML = RES.systems.map((s, i) => { const kk = Math.round(s.verdictAgreement * s.n), [lo, hi] = wilson(kk, s.n), x = v => Math.max(0, (v - .5) / .5 * 100);
+    return `<div class="cirow"><span>${esc(s.system.split(' (')[0])}</span><div class="ci ${i === 0 ? 'hy' : ''}"><div class="ax"></div><div class="rg" style="left:${x(lo)}%;width:${x(hi) - x(lo)}%"></div><div class="pt" style="left:${x(s.verdictAgreement)}%"></div></div><span class="mono" style="text-align:right">${pct(s.verdictAgreement)}</span></div>`; }).join('');
+  const lanes = {}; h.rows.forEach(r => lanes[r.lane] = (lanes[r.lane] || 0) + 1); const order = Object.keys(LANE);
+  $('#lanes').innerHTML = order.filter(x => lanes[x]).map(x => `<div style="flex:${lanes[x]};background:${LANE[x][1]}">${lanes[x]}</div>`).join('');
+  $('#lanelegend').innerHTML = order.map(x => `<span><i style="background:${LANE[x][1]}"></i>${LANE[x][0]}</span>`).join('');
+  $('#lanenote').innerHTML = `<b>${(lanes.AUTO_SHIP || 0) + (lanes.AUTHOR_FIX || 0)} of ${h.n}</b> needed no PMM time. ${lanes.PMM_REVIEW || 0} reached a PMM already pre-cleared, so they read for voice and taste only. Bad assets in the auto-ship lane: <b>${h.autoShipLeaks}</b>.`;
+  const L = ['SHIP','FIX','BLOCK'];
+  $('#cm').innerHTML = `<div class="h">key ↓ judge →</div>${L.map(x => `<div class="h">${x}</div>`).join('')}` + L.map(kk => `<div class="h" style="text-align:left">${kk}</div>` + L.map(s => { const n = h.confusion[kk][s]; const bg = !n ? 'var(--s50)' : kk === s ? `rgba(7,148,85,${.12 + n * .06})` : `rgba(247,144,9,${.15 + n * .1})`; return `<div style="background:${bg}">${n}</div>`; }).join('')).join('');
+  $('#cases').innerHTML = `<thead><tr><th>Asset</th><th class="n">Reach/mo</th><th>Key</th><th>Judge</th><th class="n">Score</th><th>Baseline</th><th>Claude only</th><th>Lane</th></tr></thead><tbody>` + h.rows.map((r, i) => { const c = CAL.cases.find(x => x.id === r.id);
+    return `<tr class="click ${r.key !== r.got ? 'dis' : ''}" data-id="${r.id}"><td data-l="Asset"><span class="mono muted">${r.id}</span> ${esc(r.title)}</td><td class="n" data-l="Reach/mo">${fmt(c.reach)}</td><td data-l="Key">${badge(r.key)}</td><td data-l="Judge">${badge(r.got)}</td><td class="n" data-l="Score">${r.score}</td><td data-l="Baseline">${badge(b.rows[i].got)}</td><td data-l="Claude only">${badge(l.rows[i].got)}</td><td data-l="Lane">${LANE[r.lane][0]}</td></tr>`; }).join('') + '</tbody>';
+  $('#adj').innerHTML = ADJ.items.map(a => `<details><summary><span class="mono muted">${a.id}</span> key ${a.key} · judge ${a.judge} · <b>${esc(a.read)}</b></summary><p class="small" style="margin:8px 0 4px">${esc(a.why)}</p><p class="small muted" style="margin:0">${esc(a.action)}</p></details>`).join('') + `<p class="small muted" style="margin:10px 0 0">${esc(ADJ.note)}</p>`;
+  const m = [
+    `The answer key (verdict and issue tags for all 30 assets) was written before the judge ever ran. The judge prompt never sees it.`,
+    `Only the 10 dev assets were used to tune the prompt: judge 1.0.0 scored ${RES.dev.before.agree}/${RES.dev.before.of}, judge 1.1.0 scored ${RES.dev.after.agree}/${RES.dev.after.of} after 4 calibration notes.`,
+    `Judge 1.1.0, the source of truth and the key were then frozen (file hashes saved) and run once on the 20 held-out assets. The key and source of truth never changed after; their fixes are queued for the next version.`,
+    `Full re-run of the test: ${RES.retest.verdictSame}/${RES.retest.of} same verdict, ${RES.retest.laneSame}/${RES.retest.of} same lane.`,
+    `Evidence check: ${RES.grounding.hybrid.judgeFlagsKept} judge flags kept, ${RES.grounding.hybrid.ungroundedDropped} dropped for quoting words not in the asset (Claude-only run: ${RES.grounding.llmOnly.ungroundedDropped} dropped).`,
+    `Severity is never the model's call. It comes from a rule table, so the same problem always has the same consequence.`,
+    `Judge 1.1.1 (after the freeze) changed two code rules: audience ranges aren't claims, and auto-ship needs high confidence. Code checks were identical on all 30 assets, and the saved model answers were re-routed with no new model calls. Verdicts didn't change; 2 lanes did.`,
+    `Cost: about $${RES.cost.hybrid.meanUsd.toFixed(3)} and ${RES.cost.hybrid.meanSec.toFixed(1)} s per asset.`];
+  $('#method').innerHTML = m.map(x => `<li class="small">${esc(x)}</li>`).join('');
+}
+
+/* ---------- insights ---------- */
+function renderInsights() {
+  const tags = {}, per = {}; let n = 0;
+  for (const c of CAL.cases) { const r = ST[c.id].result; n++; (per[c.persona] = per[c.persona] || []).push(r.score);
+    for (const f of r.flags) { if (f.severity === 'nit') continue; tags[f.tag] = tags[f.tag] || {n: 0, sev: f.severity}; tags[f.tag].n++; } }
+  const rows = Object.entries(tags).sort((a, b) => b[1].n - a[1].n), max = rows[0][1].n;
+  $('#hz-title').textContent = `Issues found across ${n} judged assets`;
+  $('#healthbars').innerHTML = rows.map(([k, v]) => `<div class="hrow"><span>${esc(TAGN[k] || k)}</span><div><div class="b ${v.sev === 'fix' ? 'fix' : ''}" style="width:${v.n / max * 100}%"></div></div><span class="mono">${v.n}</span></div>`).join('');
+  const q = tags['missing-qualifier'] ? tags['missing-qualifier'].n : 0;
+  $('#hz-find').innerHTML = `<b>Example of what it surfaces:</b> ${q} assets presented beta or roadmap features as live. That's not a copy problem, it's an enablement gap. One short "what's beta and when" note for sales and marketing fixes every future asset at once.`;
+  $('#perpersona').innerHTML = Object.entries(per).map(([k, v]) => { const avg = Math.round(v.reduce((s, x) => s + x, 0) / v.length);
+    return `<div class="hrow"><span>${esc(PSHORT[k])} <span class="muted small">(${v.length})</span></span><div><div class="b" style="width:${avg}%;background:var(--e500)"></div></div><span class="mono">${avg}</span></div>`; }).join('');
+  const top = rows.slice(0, 3).map(([k, v]) => `${TAGN[k] || k} (${v.n})`).join(', ');
+  $('#digest').innerHTML = [`Top issues this week: ${top}.`, `${q} assets jumped the gun on beta features. Suggest a "what's beta" note for sales.`, `Retired numbers still in circulation: ${tags['retired-claim'] ? tags['retired-claim'].n : 0}. Old decks may be the source.`, `Lowest average score by persona: ${esc(PSHORT[Object.entries(per).sort((a, b) => a[1].reduce((s, x) => s + x, 0) / a[1].length - b[1].reduce((s, x) => s + x, 0) / b[1].length)[0][0]])}. Worth a persona refresher for writers.`].map(x => `<li class="small">${x}</li>`).join('');
+}
+
+/* ---------- source ---------- */
+function renderSource() {
+  const m = SOT.meta, p = SOT.positioning;
+  $('#sot-title').textContent = `Source of truth v${m.version}`;
+  $('#sot-lede').textContent = m.disclaimer;
+  $('#core').textContent = '“' + p.core_message + '”'; $('#boiler').textContent = `Category: ${p.category}. ${p.boilerplate}`;
+  $('#pillars').innerHTML = p.pillars.map(x => `<div class="card pad"><span class="label">${x.id}</span><h2 style="margin-top:4px">${esc(x.name)}</h2><p class="small">${esc(x.message)}</p><span class="label">Approved lines</span><ul class="clean small" style="margin-top:6px">${x.approved_lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul><div class="small muted">Proof: ${x.proof_claims.join(', ')}</div></div>`).join('');
+  const src = Object.fromEntries(m.sources.map(s => [s.id, s]));
+  const stat = {approved: 'Approved', approved_with_attribution: 'Name the source', approved_with_qualifier: 'Label as beta', retired: 'Retired'};
+  $('#claims').innerHTML = `<thead><tr><th>Id</th><th>Claim</th><th>Status</th><th>Condition</th><th>Source</th></tr></thead><tbody>` + SOT.claims.map(c => `<tr><td class="mono" data-l="Id">${c.id}</td><td data-l="Claim">${esc(c.claim)}</td><td data-l="Status"><span class="pill2">${esc(stat[c.status] || c.status)}</span></td><td class="small" data-l="Condition">${esc(c.condition || (c.replacement ? 'Use ' + c.replacement + ' instead' : '—'))}</td><td data-l="Source"><a href="${esc(src[c.source].url)}" target="_blank" rel="noreferrer">${c.source}</a></td></tr>`).join('') + '</tbody>';
+  $('#personas').innerHTML = SOT.personas.map(x => `<div class="card pad"><span class="label">${x.id}</span><h2 style="margin-top:4px">${esc(x.name)}</h2><p class="small muted">${esc(x.segment)} · leads with ${x.lead_pillars.join(', then ')}</p><span class="label">Pains</span><ul class="clean small" style="margin-top:6px">${x.pains.map(l => `<li>${esc(l)}</li>`).join('')}</ul><span class="label">Turn-offs</span><ul class="clean small" style="margin-top:6px">${x.turn_offs.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`).join('');
+  $('#trust').innerHTML = SOT.trust_rules.map(t => `<li class="small"><span class="mono">${t.id}</span> ${esc(t.rule)}</li>`).join('');
+  $('#voice').innerHTML = SOT.voice.principles.map(t => `<li class="small">${esc(t)}</li>`).join('') + `<li class="small">Brand: ${esc(SOT.terminology.brand_name)}. Retired: ${SOT.terminology.retired_terms.map(r => esc(r.term) + ' → ' + esc(r.replacement)).join(', ')}.</li>`;
+  $('#banned').innerHTML = SOT.voice.banned_words.map(w => `<span class="pill2">${esc(w)}</span>`).join('');
+  $('#changelog').innerHTML = m.changelog.map(c => `<li class="small"><b>${c.version}</b> · ${c.date} · ${esc(c.change)}</li>`).join('');
+  $('#queued').innerHTML = ADJ.queued.map(q => `<li class="small"><b>${esc(q.for)}</b> · ${esc(q.change)}</li>`).join('');
+}
+
+/* ---------- before / after ---------- */
+function renderBA() {
+  const side = (label, asset, r) => `<div class="card"><div class="bh">${ring(r.score, r.verdict).replace('class="ring"', 'class="ring sm"')}<div><span class="label">${label}</span><div style="margin-top:4px">${badge(r.verdict)} <span class="small muted">${LANE[r.lane.lane][0]}</span></div></div></div><div class="bt">${highlight(asset.text, r.flags)}</div><div class="bf">${r.flags.length ? r.flags.filter(f => f.severity !== 'nit').map(f => esc(f.label)).join(' · ') : 'No flags. ' + esc(r.summary)}</div></div>`;
+  $('#ba').innerHTML = BA.map(a => { const c = CAL.cases.find(x => x.id === a.from); const before = ST[a.from].result;
+    return `<h2 style="margin:0 0 10px">${esc(a.title)} <span class="small muted">${PSHORT[a.persona]} · ${fmt(a.reach)}/mo</span></h2><div class="ba">${side('Before · ' + a.from, c, before)}<div class="arrow" aria-hidden="true">→</div>${side('After', a, a.result)}</div>`; }).join('');
+}
+
+/* ---------- shell ---------- */
+function route() {
+  const v = (location.hash || '#review').slice(1); const ok = ['review','before-after','evals','insights','source','about'].includes(v) ? v : 'review';
+  $$('.view').forEach(s => s.hidden = s.id !== 'v-' + ok);
+  $$('.tabs a').forEach(a => a.toggleAttribute('aria-current', false) || (a.getAttribute('href') === '#' + ok && a.setAttribute('aria-current', 'page')));
+  window.scrollTo(0, 0);
+}
+function openIntro() { const el = $('#intro'); el.hidden = false; document.body.style.overflow = 'hidden'; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on'))); setTimeout(() => { const b = el.querySelector('.cta'); b && b.focus(); }, 50); }
+function closeIntro() { const el = $('#intro'); el.classList.remove('on'); document.body.style.overflow = ''; setTimeout(() => el.hidden = true, 300); try { localStorage.setItem('mj-intro-seen', '1'); } catch (e) {} }
+
+async function boot() {
+  let seen = false; try { seen = localStorage.getItem('mj-intro-seen') === '1'; } catch (e) {}
+  if (!seen && !/[?&]nointro/.test(location.search)) openIntro();
+  $$('[data-close]').forEach(b => b.addEventListener('click', closeIntro));
+  $('#openIntro').addEventListener('click', openIntro);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#intro').hidden) closeIntro(); });
+  window.addEventListener('hashchange', route); route();
+  try {
+    const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+    [SOT, CAL, RES, ST, ADJ, BA] = await Promise.all(['data/source-of-truth.json','data/calibration-set.json','data/results.json','data/stored.json','data/adjudication.json','data/before-after.json'].map(get));
+  } catch (e) { $('#result').innerHTML = '<div class="empty">The data files did not load. Reload the page.</div>'; return; }
+  const hyd = f => Object.assign(f, {severity: MJ.RULES[f.rule].severity, tag: MJ.RULES[f.rule].tag, label: MJ.RULES[f.rule].label});
+  for (const k in ST) ST[k].result.flags.forEach(hyd);
+  BA.forEach(x => x.result.flags.forEach(hyd));
+  const h = RES.systems[0], b = RES.systems[2];
+  $('#ver').textContent = `${RES.judge} · sot v${SOT.meta.version}`;
+  $('#iproof').innerHTML = [[pct(h.verdictAgreement), `agreement with a PMM answer key on ${h.n} unseen assets (rules alone: ${pct(b.verdictAgreement)})`], [`${h.falsePass.count}`, `bad assets judged ready to ship, out of ${h.falsePass.of}`], [`${h.blockerRecall.count}/${h.blockerRecall.of}`, `must-not-ship assets blocked (rules alone: ${b.blockerRecall.count}/${b.blockerRecall.of})`], [`${RES.retest.verdictSame}/${RES.retest.of}`, 'same verdicts when the test was run again']].map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
+  $('#star-r').textContent = `On ${h.n} held-out assets: ${pct(h.verdictAgreement)} agreement with a PMM key vs ${pct(b.verdictAgreement)} for rules alone; 0 bad assets shipped; ${h.blockerRecall.count}/${h.blockerRecall.of} blockers caught vs ${b.blockerRecall.count}/${b.blockerRecall.of}; identical verdicts on re-run; about $${RES.cost.hybrid.meanUsd.toFixed(2)} per asset. Sample set; real PMM labels next.`;
+  $('#persona').innerHTML = SOT.personas.map(p => `<option value="${p.id}">${esc(PSHORT[p.id])}</option>`).join('');
+  $('#type').innerHTML = TYPES.map(t => `<option value="${t}">${t.replace(/_/g, ' ')}</option>`).join('');
+  $('#qlist').addEventListener('click', e => { const q = e.target.closest('.qi'); if (q) loadPreset(q.dataset.id); });
+  $$('.seg button').forEach(x => x.addEventListener('click', () => { filter = x.dataset.f; $$('.seg button').forEach(y => y.setAttribute('aria-pressed', y === x)); renderQueue(); }));
+  $('#newAsset').addEventListener('click', () => { current = null; renderQueue(); $('#txt').value = ''; $('#reach').value = 2000; $('#txt').focus(); $('#result').innerHTML = '<div class="empty">Paste an asset, pick its persona, type and reach, then run the judge. Code checks appear under the text as you type.</div>'; instant(); updateGo(); });
+  $('#cases').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) { location.hash = 'review'; loadPreset(tr.dataset.id); } });
+  ['#txt','#persona','#type','#reach'].forEach(s => $(s).addEventListener('input', () => { instant(); updateGo(); }));
+  $('#go').addEventListener('click', runLive);
+  $('#saveKey').addEventListener('click', () => { apiKey = $('#key').value.trim(); $('#key').value = ''; updateGo(); if (apiKey) runLive(); });
+  renderEvals(); renderInsights(); renderSource(); renderBA(); loadPreset('t20');
+  backend = await detectBackend(); updateGo();
+}
+boot();
+}
+</script>
+</body>
+</html>

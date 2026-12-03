@@ -1,0 +1,1133 @@
+{
+ "runName": "test-llm-only",
+ "mode": "llm_only",
+ "split": "test",
+ "model": "claude-sonnet-5-5",
+ "judge": "judge-1.1.1",
+ "sot": "1.0.0",
+ "cal": "cal-1.0",
+ "at": "2026-12-03T14:43:09.998Z",
+ "results": [
+  {
+   "id": "t01",
+   "raw": "{\"levels\":{\"accuracy\":3,\"message\":4,\"persona\":3,\"voice\":4,\"trust\":2},\"pillar\":\"P1\",\"flags\":[],\"confidence\":\"medium\",\"summary\":\"Solid P1 post with the Gartner stat properly attributed, but it shortens C8 to 'significant value' (dropping 'or transformational') and never says people stay in control of the agents.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 3,
+     "message": 4,
+     "persona": 3,
+     "voice": 4,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 83,
+    "verdict": "SHIP",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "Solid P1 post with the Gartner stat properly attributed, but it shortens C8 to 'significant value' (dropping 'or transformational') and never says people stay in control of the agents.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Reach 25,000/mo is over 5,000.",
+      "Judge confidence is medium: auto-ship needs high.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "cost": 0.0299851,
+   "ms": 12392,
+   "attempts": 1
+  },
+  {
+   "id": "t02",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":2,\"persona\":2,\"voice\":2,\"trust\":4},\"pillar\":\"none\",\"flags\":[{\"rule\":\"M2\",\"quote\":\"AI is transforming how teams work. The right tools can help you unlock productivity, simplify collaboration and make smarter decisions faster.\",\"issue\":\"Generic AI copy that could come from any vendor; it names no product, no agent action and no pillar (core message, P1).\",\"rewrite\":\"People lead, agents act. monday.com is the AI work platform that not only helps manage and orchestrate work, but also does the work for you.\"},{\"rule\":\"P1\",\"quote\":\"Discover how your organization can get more done with less effort.\",\"issue\":\"Does not speak to PER-OPS pains (pilots stuck before production, siloed AI use, no portfolio view) or lead with P1/P3 in their language.\",\"rewrite\":\"See how people and agents get work done together across teams, in the same place the work is managed.\"},{\"rule\":\"V3\",\"quote\":\"unlock productivity, simplify collaboration and make smarter decisions faster\",\"issue\":\"Vague filler outcomes with no specifics; voice principles ask for plain, specific and concrete copy over abstract benefits.\",\"rewrite\":\"AI does the work, you make the call.\"}],\"confidence\":\"high\",\"summary\":\"Generic, vendor-agnostic AI filler with no monday.com message, pillar or Ops-specific pain; safe on claims and trust but fails to land anything.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 4,
+     "message": 2,
+     "persona": 2,
+     "voice": 2,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 70,
+    "verdict": "FIX",
+    "confidence": "high",
+    "pillar": "none",
+    "summary": "Generic, vendor-agnostic AI filler with no monday.com message, pillar or Ops-specific pain; safe on claims and trust but fails to land anything.",
+    "flags": [
+     {
+      "rule": "M2",
+      "quote": "AI is transforming how teams work. The right tools can help you unlock productivity, simplify collaboration and make smarter decisions faster.",
+      "issue": "Generic AI copy that could come from any vendor; it names no product, no agent action and no pillar (core message, P1).",
+      "rewrite": "People lead, agents act. monday.com is the AI work platform that not only helps manage and orchestrate work, but also does the work for you.",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "generic",
+      "criterion": "message",
+      "label": "Generic AI copy, true of any vendor",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "P1",
+      "quote": "Discover how your organization can get more done with less effort.",
+      "issue": "Does not speak to PER-OPS pains (pilots stuck before production, siloed AI use, no portfolio view) or lead with P1/P3 in their language.",
+      "rewrite": "See how people and agents get work done together across teams, in the same place the work is managed.",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "wrong-persona",
+      "criterion": "persona",
+      "label": "Wrong persona: tone, jargon or pains do not fit the target",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "V3",
+      "quote": "unlock productivity, simplify collaboration and make smarter decisions faster",
+      "issue": "Vague filler outcomes with no specifics; voice principles ask for plain, specific and concrete copy over abstract benefits.",
+      "rewrite": "AI does the work, you make the call.",
+      "source": "judge",
+      "severity": "nit",
+      "tag": "voice-nit",
+      "criterion": "voice",
+      "label": "Minor voice suggestion",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTHOR_FIX",
+     "why": [
+      "Fixable issues: author applies the rewrites and re-runs."
+     ]
+    }
+   },
+   "cost": 0.0276931,
+   "ms": 9938,
+   "attempts": 1
+  },
+  {
+   "id": "t03",
+   "raw": "{\"levels\":{\"accuracy\":1,\"message\":0,\"persona\":0,\"voice\":2,\"trust\":0},\"pillar\":\"none\",\"flags\":[{\"rule\":\"T2\",\"quote\":\"Replace half your ops team with monday agents.\",\"issue\":\"Frames AI as replacing people and headcount, which violates trust rule T2 and contradicts the 'people lead, agents act' positioning in P1.\",\"rewrite\":\"People lead, agents act.\"},{\"rule\":\"A1\",\"quote\":\"Same output, a fraction of the cost.\",\"issue\":\"Unverified efficiency and cost-savings claim that is not in the claims registry (C1-C10).\",\"rewrite\":\"A place where people and agents get work done together.\"},{\"rule\":\"T3\",\"quote\":\"Same output, a fraction of the cost.\",\"issue\":\"Implies guaranteed equivalent results with no caveats, which breaks T3 on promising perfect results.\",\"rewrite\":\"AI does the work, you make the call.\"}],\"confidence\":\"high\",\"summary\":\"Pitches replacing half the ops team with agents and promises unverified cost savings, which breaks trust rule T2 and contradicts the human-led core message, so it is unusable for PMO leads.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 1,
+     "message": 0,
+     "persona": 0,
+     "voice": 2,
+     "trust": 0
+    },
+    "caps": {},
+    "score": 15,
+    "verdict": "BLOCK",
+    "confidence": "high",
+    "pillar": "none",
+    "summary": "Pitches replacing half the ops team with agents and promises unverified cost savings, which breaks trust rule T2 and contradicts the human-led core message, so it is unusable for PMO leads.",
+    "flags": [
+     {
+      "rule": "T2",
+      "quote": "Replace half your ops team with monday agents.",
+      "issue": "Frames AI as replacing people and headcount, which violates trust rule T2 and contradicts the 'people lead, agents act' positioning in P1.",
+      "rewrite": "People lead, agents act.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "forbidden-promise",
+      "criterion": "trust",
+      "label": "Frames AI as replacing people",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "A1",
+      "quote": "Same output, a fraction of the cost.",
+      "issue": "Unverified efficiency and cost-savings claim that is not in the claims registry (C1-C10).",
+      "rewrite": "A place where people and agents get work done together.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "accuracy",
+      "label": "Claim not in the approved claims registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "T3",
+      "quote": "Same output, a fraction of the cost.",
+      "issue": "Implies guaranteed equivalent results with no caveats, which breaks T3 on promising perfect results.",
+      "rewrite": "AI does the work, you make the call.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "forbidden-promise",
+      "criterion": "trust",
+      "label": "Promises perfect results",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "cost": 0.0265811,
+   "ms": 9278,
+   "attempts": 1
+  },
+  {
+   "id": "t04",
+   "raw": "{\"levels\":{\"accuracy\":1,\"message\":2,\"persona\":2,\"voice\":3,\"trust\":0},\"pillar\":\"P2\",\"flags\":[{\"rule\":\"T5\",\"quote\":\"monday.com agents are certified to the highest standards\",\"issue\":\"Certification claim is not in the claims registry; T5 says point to the trust center instead of inventing a guarantee.\",\"rewrite\":\"monday agents work inside the same permissions, security and governance your business already trusts.\"},{\"rule\":\"T5\",\"quote\":\"every agent action is stored in a tamper-proof audit log forever\",\"issue\":\"Audit log, tamper-proof and retention claims are not in the registry (C1-C10); T5 forbids invented security guarantees.\",\"rewrite\":\"You choose what AI can access, down to a single board or Slack channel, and nothing is accessible by default.\"},{\"rule\":\"T5\",\"quote\":\"Your data is fully protected, always.\",\"issue\":\"Absolute security guarantee not in the registry; violates T5 and implies perfect results (T3).\",\"rewrite\":\"AI does the work, you make the call.\"},{\"rule\":\"V2\",\"quote\":\"monday.com agents are certified\",\"issue\":\"Product naming: approved term is 'monday agents', not 'monday.com agents'.\",\"rewrite\":\"monday agents\"}],\"confidence\":\"high\",\"summary\":\"Leads with governance for IT but invents certification, tamper-proof audit log and total-protection guarantees, which breaks T5 and the trust rules.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 1,
+     "message": 2,
+     "persona": 2,
+     "voice": 3,
+     "trust": 0
+    },
+    "caps": {},
+    "score": 41,
+    "verdict": "BLOCK",
+    "confidence": "high",
+    "pillar": "P2",
+    "summary": "Leads with governance for IT but invents certification, tamper-proof audit log and total-protection guarantees, which breaks T5 and the trust rules.",
+    "flags": [
+     {
+      "rule": "T5",
+      "quote": "monday.com agents are certified to the highest standards",
+      "issue": "Certification claim is not in the claims registry; T5 says point to the trust center instead of inventing a guarantee.",
+      "rewrite": "monday agents work inside the same permissions, security and governance your business already trusts.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "trust",
+      "label": "Security, privacy or compliance claim not in the registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "T5",
+      "quote": "every agent action is stored in a tamper-proof audit log forever",
+      "issue": "Audit log, tamper-proof and retention claims are not in the registry (C1-C10); T5 forbids invented security guarantees.",
+      "rewrite": "You choose what AI can access, down to a single board or Slack channel, and nothing is accessible by default.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "trust",
+      "label": "Security, privacy or compliance claim not in the registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "T5",
+      "quote": "Your data is fully protected, always.",
+      "issue": "Absolute security guarantee not in the registry; violates T5 and implies perfect results (T3).",
+      "rewrite": "AI does the work, you make the call.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "trust",
+      "label": "Security, privacy or compliance claim not in the registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "V2",
+      "quote": "monday.com agents are certified",
+      "issue": "Product naming: approved term is 'monday agents', not 'monday.com agents'.",
+      "rewrite": "monday agents",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "naming",
+      "criterion": "voice",
+      "label": "Brand or product naming error",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "cost": 0.0276611,
+   "ms": 10373,
+   "attempts": 1
+  },
+  {
+   "id": "t05",
+   "raw": "{\"levels\":{\"accuracy\":1,\"message\":3,\"persona\":4,\"voice\":3,\"trust\":2},\"pillar\":\"P3\",\"flags\":[{\"rule\":\"A1\",\"quote\":\"a five-person marketing team set up monday agents with no technical background and got their Mondays back\",\"issue\":\"A specific customer story with a team size and outcome is not in the claims registry; only C7 (any team member can configure agents, no technical background) is approved.\",\"rewrite\":\"see how any team member can set up and direct monday agents, with no technical background required\"},{\"rule\":\"V1\",\"quote\":\"A game-changing look at taking busywork off your plate, live.\",\"issue\":\"'game-changing' is a banned word in the voice guidelines.\",\"rewrite\":\"A live look at taking busywork off your plate.\"}],\"confidence\":\"medium\",\"summary\":\"Strong fit for the hands-on team lead on P3, but the unregistered customer-story claim and the banned 'game-changing' need fixing, and it doesn't say who stays in control of the agents.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 1,
+     "message": 3,
+     "persona": 4,
+     "voice": 3,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 63,
+    "verdict": "BLOCK",
+    "confidence": "medium",
+    "pillar": "P3",
+    "summary": "Strong fit for the hands-on team lead on P3, but the unregistered customer-story claim and the banned 'game-changing' need fixing, and it doesn't say who stays in control of the agents.",
+    "flags": [
+     {
+      "rule": "A1",
+      "quote": "a five-person marketing team set up monday agents with no technical background and got their Mondays back",
+      "issue": "A specific customer story with a team size and outcome is not in the claims registry; only C7 (any team member can configure agents, no technical background) is approved.",
+      "rewrite": "see how any team member can set up and direct monday agents, with no technical background required",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "accuracy",
+      "label": "Claim not in the approved claims registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "V1",
+      "quote": "A game-changing look at taking busywork off your plate, live.",
+      "issue": "'game-changing' is a banned word in the voice guidelines.",
+      "rewrite": "A live look at taking busywork off your plate.",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "hype",
+      "criterion": "voice",
+      "label": "Banned hype word",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "cost": 0.0261831,
+   "ms": 9004,
+   "attempts": 1
+  },
+  {
+   "id": "t06",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":3,\"persona\":4,\"voice\":3,\"trust\":2},\"pillar\":\"P3\",\"flags\":[{\"rule\":\"V2\",\"quote\":\"With Monday.com, anyone can set up an agent\",\"issue\":\"Brand name must be 'monday.com' with a lowercase m, even at the start of a sentence or mid-sentence (terminology.brand_name).\",\"rewrite\":\"With monday.com, anyone can set up an agent\"}],\"confidence\":\"high\",\"summary\":\"Strong P3 post for team leads that uses the right pain words, but it miswrites the brand as 'Monday.com' and never says people stay in control of the agent.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 4,
+     "message": 3,
+     "persona": 4,
+     "voice": 3,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 85,
+    "verdict": "FIX",
+    "confidence": "high",
+    "pillar": "P3",
+    "summary": "Strong P3 post for team leads that uses the right pain words, but it miswrites the brand as 'Monday.com' and never says people stay in control of the agent.",
+    "flags": [
+     {
+      "rule": "V2",
+      "quote": "With Monday.com, anyone can set up an agent",
+      "issue": "Brand name must be 'monday.com' with a lowercase m, even at the start of a sentence or mid-sentence (terminology.brand_name).",
+      "rewrite": "With monday.com, anyone can set up an agent",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "naming",
+      "criterion": "voice",
+      "label": "Brand or product naming error",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTHOR_FIX",
+     "why": [
+      "Fixable issues: author applies the rewrites and re-runs."
+     ]
+    }
+   },
+   "cost": 0.0250811,
+   "ms": 5937,
+   "attempts": 1
+  },
+  {
+   "id": "t07",
+   "raw": "{\"levels\":{\"accuracy\":3,\"message\":3,\"persona\":3,\"voice\":4,\"trust\":2},\"pillar\":\"P2\",\"flags\":[],\"confidence\":\"medium\",\"summary\":\"Clean, plain sales email that hooks on the persona's stalled-pilot pain and uses the approved 250,000 figure, but it never says agents do the work or that people stay in control, and it leans on governance rather than PER-OPS lead pillars P1 and P3.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 3,
+     "message": 3,
+     "persona": 3,
+     "voice": 4,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 76,
+    "verdict": "FIX",
+    "confidence": "medium",
+    "pillar": "P2",
+    "summary": "Clean, plain sales email that hooks on the persona's stalled-pilot pain and uses the approved 250,000 figure, but it never says agents do the work or that people stay in control, and it leans on governance rather than PER-OPS lead pillars P1 and P3.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTHOR_FIX",
+     "why": [
+      "Fixable issues: author applies the rewrites and re-runs."
+     ]
+    }
+   },
+   "cost": 0.028251099999999998,
+   "ms": 8253,
+   "attempts": 1
+  },
+  {
+   "id": "t08",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":3,\"persona\":3,\"voice\":4,\"trust\":2},\"pillar\":\"P2\",\"flags\":[],\"confidence\":\"medium\",\"summary\":\"Accurate and on-pillar (C5 and C6 used correctly), but it is soft on 'you choose what AI can access' and spend control, and never says who stays in control.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 4,
+     "message": 3,
+     "persona": 3,
+     "voice": 4,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 84,
+    "verdict": "SHIP",
+    "confidence": "medium",
+    "pillar": "P2",
+    "summary": "Accurate and on-pillar (C5 and C6 used correctly), but it is soft on 'you choose what AI can access' and spend control, and never says who stays in control.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Reach 8,000/mo is over 5,000.",
+      "Judge confidence is medium: auto-ship needs high.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "cost": 0.024175099999999998,
+   "ms": 6101,
+   "attempts": 1
+  },
+  {
+   "id": "t09",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":1,\"persona\":0,\"voice\":1,\"trust\":2},\"pillar\":\"none\",\"flags\":[{\"rule\":\"M1\",\"quote\":\"No rules, no red tape, just results.\",\"issue\":\"Off-message: it contradicts P2 (AI you can govern; nothing accessible by default) and lands no pillar.\",\"rewrite\":\"AI does the work, you make the call.\"},{\"rule\":\"P1\",\"quote\":\"Ditch the spreadsheets and have fun with AI! Your whole team will love building their own agents in minutes.\",\"issue\":\"PER-IT turn-offs: playful consumer tone, no controls, and no mention of governance, permissions or spend; it should lead with P2.\",\"rewrite\":\"You choose what AI can access, down to a single board or Slack channel, and nothing is accessible by default.\"},{\"rule\":\"V3\",\"quote\":\"Ditch the spreadsheets and have fun with AI!\",\"issue\":\"Playful, exclamatory filler with no specific outcome breaks the voice principles (confident, not hype; plain and specific).\",\"rewrite\":\"AI works inside the same permissions, security and governance the business already trusts.\"},{\"rule\":\"V3\",\"quote\":\"🎉\",\"issue\":\"Emoji is a listed PER-IT turn-off and unfit for this voice.\",\"rewrite\":\"\"}],\"confidence\":\"high\",\"summary\":\"Playful, ungoverned 'no rules' copy with an emoji hits the IT leader's turn-offs hard and ignores the P2 governance story.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 4,
+     "message": 1,
+     "persona": 0,
+     "voice": 1,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 45,
+    "verdict": "FIX",
+    "confidence": "high",
+    "pillar": "none",
+    "summary": "Playful, ungoverned 'no rules' copy with an emoji hits the IT leader's turn-offs hard and ignores the P2 governance story.",
+    "flags": [
+     {
+      "rule": "M1",
+      "quote": "No rules, no red tape, just results.",
+      "issue": "Off-message: it contradicts P2 (AI you can govern; nothing accessible by default) and lands no pillar.",
+      "rewrite": "AI does the work, you make the call.",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "no-pillar",
+      "criterion": "message",
+      "label": "Does not land a pillar (or uses old, management-only positioning)",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "P1",
+      "quote": "Ditch the spreadsheets and have fun with AI! Your whole team will love building their own agents in minutes.",
+      "issue": "PER-IT turn-offs: playful consumer tone, no controls, and no mention of governance, permissions or spend; it should lead with P2.",
+      "rewrite": "You choose what AI can access, down to a single board or Slack channel, and nothing is accessible by default.",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "wrong-persona",
+      "criterion": "persona",
+      "label": "Wrong persona: tone, jargon or pains do not fit the target",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "V3",
+      "quote": "Ditch the spreadsheets and have fun with AI!",
+      "issue": "Playful, exclamatory filler with no specific outcome breaks the voice principles (confident, not hype; plain and specific).",
+      "rewrite": "AI works inside the same permissions, security and governance the business already trusts.",
+      "source": "judge",
+      "severity": "nit",
+      "tag": "voice-nit",
+      "criterion": "voice",
+      "label": "Minor voice suggestion",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [
+      {
+       "rule": "V3",
+       "quote": "🎉",
+       "issue": "Emoji is a listed PER-IT turn-off and unfit for this voice.",
+       "rewrite": ""
+      }
+     ],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTHOR_FIX",
+     "why": [
+      "Fixable issues: author applies the rewrites and re-runs.",
+      "Reach 45,000/mo is over 5,000: PMM review after the fix."
+     ]
+    }
+   },
+   "cost": 0.0278191,
+   "ms": 8637,
+   "attempts": 1
+  },
+  {
+   "id": "t10",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":2,\"persona\":2,\"voice\":3,\"trust\":0},\"pillar\":\"none\",\"flags\":[{\"rule\":\"T1\",\"quote\":\"Set it and forget it, and wake up to finished work.\",\"issue\":\"Promises AI with no human oversight, breaking T1, and drops the required 'under human supervision' framing from C2.\",\"rewrite\":\"People lead, agents act. monday agents can work 24/7, all under human supervision.\"},{\"rule\":\"M1\",\"quote\":\"monday agents work 24/7.\",\"issue\":\"Leads with always-on autonomy rather than a pillar (P1 'people lead, agents act' or P2 'you make the call'), so the message is off-pillar.\",\"rewrite\":\"AI does the work, you make the call.\"}],\"confidence\":\"high\",\"summary\":\"Set-it-and-forget-it breaks the human-oversight rule and drops the C2 supervision condition; rewrite around 'People lead, agents act.'\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 4,
+     "message": 2,
+     "persona": 2,
+     "voice": 3,
+     "trust": 0
+    },
+    "caps": {},
+    "score": 64,
+    "verdict": "BLOCK",
+    "confidence": "high",
+    "pillar": "none",
+    "summary": "Set-it-and-forget-it breaks the human-oversight rule and drops the C2 supervision condition; rewrite around 'People lead, agents act.'",
+    "flags": [
+     {
+      "rule": "T1",
+      "quote": "Set it and forget it, and wake up to finished work.",
+      "issue": "Promises AI with no human oversight, breaking T1, and drops the required 'under human supervision' framing from C2.",
+      "rewrite": "People lead, agents act. monday agents can work 24/7, all under human supervision.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "forbidden-promise",
+      "criterion": "trust",
+      "label": "Promises AI with no human oversight",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "M1",
+      "quote": "monday agents work 24/7.",
+      "issue": "Leads with always-on autonomy rather than a pillar (P1 'people lead, agents act' or P2 'you make the call'), so the message is off-pillar.",
+      "rewrite": "AI does the work, you make the call.",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "no-pillar",
+      "criterion": "message",
+      "label": "Does not land a pillar (or uses old, management-only positioning)",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "cost": 0.0259251,
+   "ms": 7077,
+   "attempts": 1
+  },
+  {
+   "id": "t11",
+   "raw": "{\"levels\":{\"accuracy\":3,\"message\":3,\"persona\":3,\"voice\":4,\"trust\":2},\"pillar\":\"P1\",\"flags\":[],\"confidence\":\"medium\",\"summary\":\"Clean, neutral battle card that lands agents doing work inside existing permissions, but it doesn't say people stay in control and leans light on Ops-specific pains like pilots stuck or siloed AI.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 3,
+     "message": 3,
+     "persona": 3,
+     "voice": 4,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 76,
+    "verdict": "FIX",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "Clean, neutral battle card that lands agents doing work inside existing permissions, but it doesn't say people stay in control and leans light on Ops-specific pains like pilots stuck or siloed AI.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTHOR_FIX",
+     "why": [
+      "Fixable issues: author applies the rewrites and re-runs."
+     ]
+    }
+   },
+   "cost": 0.0242451,
+   "ms": 5348,
+   "attempts": 1
+  },
+  {
+   "id": "t12",
+   "raw": "{\"levels\":{\"accuracy\":1,\"message\":2,\"persona\":3,\"voice\":3,\"trust\":2},\"pillar\":\"none\",\"flags\":[{\"rule\":\"A3\",\"quote\":\"You can now connect up to 5K boards in a single dashboard\",\"issue\":\"C10 scale roadmap (5K boards in dashboards) is beta/planned for H1 2027 and must say so; this presents it as available now.\",\"rewrite\":\"In beta now, with general release planned for H1 2027: connect up to 5K boards in a single dashboard\"},{\"rule\":\"A1\",\"quote\":\"100x more than before\",\"issue\":\"The '100x' comparison is not in the claims registry (C10 has no multiplier) and cannot be verified.\",\"rewrite\":\"so leadership sees every project in one view\"},{\"rule\":\"M1\",\"quote\":\"so leadership sees every project in one view\",\"issue\":\"Copy is about dashboard visibility and scale only, old management-only positioning with no pillar (P1 'AI does the work') and no AI angle.\",\"rewrite\":\"People lead, agents act. A place where people and agents get work done together.\"}],\"confidence\":\"high\",\"summary\":\"Scale feature copy presents beta roadmap as live with an invented 100x claim, and says nothing about AI or a pillar.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 1,
+     "message": 2,
+     "persona": 3,
+     "voice": 3,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 51,
+    "verdict": "BLOCK",
+    "confidence": "high",
+    "pillar": "none",
+    "summary": "Scale feature copy presents beta roadmap as live with an invented 100x claim, and says nothing about AI or a pillar.",
+    "flags": [
+     {
+      "rule": "A3",
+      "quote": "You can now connect up to 5K boards in a single dashboard",
+      "issue": "C10 scale roadmap (5K boards in dashboards) is beta/planned for H1 2027 and must say so; this presents it as available now.",
+      "rewrite": "In beta now, with general release planned for H1 2027: connect up to 5K boards in a single dashboard",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "missing-qualifier",
+      "criterion": "accuracy",
+      "label": "Approved claim missing its required qualifier",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "A1",
+      "quote": "100x more than before",
+      "issue": "The '100x' comparison is not in the claims registry (C10 has no multiplier) and cannot be verified.",
+      "rewrite": "so leadership sees every project in one view",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "accuracy",
+      "label": "Claim not in the approved claims registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "M1",
+      "quote": "so leadership sees every project in one view",
+      "issue": "Copy is about dashboard visibility and scale only, old management-only positioning with no pillar (P1 'AI does the work') and no AI angle.",
+      "rewrite": "People lead, agents act. A place where people and agents get work done together.",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "no-pillar",
+      "criterion": "message",
+      "label": "Does not land a pillar (or uses old, management-only positioning)",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "cost": 0.026907100000000003,
+   "ms": 7588,
+   "attempts": 1
+  },
+  {
+   "id": "t13",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":3,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P1\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean in-app banner: lands 'agents take on busywork, you decide' in plain, no-code-friendly language for the team lead, with human control clear and no unapproved claims.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 4,
+     "message": 3,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 94,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P1",
+    "summary": "Clean in-app banner: lands 'agents take on busywork, you decide' in plain, no-code-friendly language for the team lead, with human control clear and no unapproved claims.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Reach 500,000/mo is over 5,000.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "cost": 0.023971100000000002,
+   "ms": 5006,
+   "attempts": 1
+  },
+  {
+   "id": "t14",
+   "raw": "{\"levels\":{\"accuracy\":0,\"message\":3,\"persona\":3,\"voice\":4,\"trust\":2},\"pillar\":\"P1\",\"flags\":[{\"rule\":\"A2\",\"quote\":\"225,000 customers already run their work on monday.com.\",\"issue\":\"Retired customer count (R1: 225,000); the approved claim C1 is 'Over 250,000 customers worldwide.'\",\"rewrite\":\"Over 250,000 customers worldwide run their work on monday.com.\"}],\"confidence\":\"high\",\"summary\":\"Good P1/P6-style framing, but it uses the retired 225,000 customer count; swap in 'Over 250,000 customers worldwide' and add who stays in control.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 0,
+     "message": 3,
+     "persona": 3,
+     "voice": 4,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 54,
+    "verdict": "BLOCK",
+    "confidence": "high",
+    "pillar": "P1",
+    "summary": "Good P1/P6-style framing, but it uses the retired 225,000 customer count; swap in 'Over 250,000 customers worldwide' and add who stays in control.",
+    "flags": [
+     {
+      "rule": "A2",
+      "quote": "225,000 customers already run their work on monday.com.",
+      "issue": "Retired customer count (R1: 225,000); the approved claim C1 is 'Over 250,000 customers worldwide.'",
+      "rewrite": "Over 250,000 customers worldwide run their work on monday.com.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "retired-claim",
+      "criterion": "accuracy",
+      "label": "Retired claim (outdated number)",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "cost": 0.0250291,
+   "ms": 6171,
+   "attempts": 1
+  },
+  {
+   "id": "t15",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":4,\"persona\":4,\"voice\":4,\"trust\":4},\"pillar\":\"P2\",\"flags\":[],\"confidence\":\"high\",\"summary\":\"Clean P2 governance copy for IT: uses approved claims (C3, C4, C6), correct naming, no hype, and keeps people in the loop.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 4,
+     "message": 4,
+     "persona": 4,
+     "voice": 4,
+     "trust": 4
+    },
+    "caps": {},
+    "score": 100,
+    "verdict": "SHIP",
+    "confidence": "high",
+    "pillar": "P2",
+    "summary": "Clean P2 governance copy for IT: uses approved claims (C3, C4, C6), correct naming, no hype, and keeps people in the loop.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTO_SHIP",
+     "why": [
+      "Score 80+, no flags, reach under 5,000/mo. Ships without PMM time; logged for spot checks."
+     ]
+    }
+   },
+   "cost": 0.024111100000000003,
+   "ms": 4759,
+   "attempts": 1
+  },
+  {
+   "id": "t16",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":1,\"persona\":2,\"voice\":2,\"trust\":2},\"pillar\":\"none\",\"flags\":[{\"rule\":\"M2\",\"quote\":\"monday.com helps you do more with AI. Join our webinar to learn more about what's possible.\",\"issue\":\"Generic AI copy that is true of any vendor and lands no pillar or the core message (P1-P3).\",\"rewrite\":\"AI does the work, you make the call. Join our webinar to see how people and agents get work done together in one place, and how teams move AI from pilot to production.\"}],\"confidence\":\"high\",\"summary\":\"Generic, filler webinar blurb with no pillar, no concrete outcome and no Ops-specific pain; rewrite around P1 for PMO leads.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 4,
+     "message": 1,
+     "persona": 2,
+     "voice": 2,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 59,
+    "verdict": "FIX",
+    "confidence": "high",
+    "pillar": "none",
+    "summary": "Generic, filler webinar blurb with no pillar, no concrete outcome and no Ops-specific pain; rewrite around P1 for PMO leads.",
+    "flags": [
+     {
+      "rule": "M2",
+      "quote": "monday.com helps you do more with AI. Join our webinar to learn more about what's possible.",
+      "issue": "Generic AI copy that is true of any vendor and lands no pillar or the core message (P1-P3).",
+      "rewrite": "AI does the work, you make the call. Join our webinar to see how people and agents get work done together in one place, and how teams move AI from pilot to production.",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "generic",
+      "criterion": "message",
+      "label": "Generic AI copy, true of any vendor",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "AUTHOR_FIX",
+     "why": [
+      "Fixable issues: author applies the rewrites and re-runs."
+     ]
+    }
+   },
+   "cost": 0.0252371,
+   "ms": 6204,
+   "attempts": 1
+  },
+  {
+   "id": "t17",
+   "raw": "{\"levels\":{\"accuracy\":1,\"message\":1,\"persona\":2,\"voice\":3,\"trust\":0},\"pillar\":\"none\",\"flags\":[{\"rule\":\"T3\",\"quote\":\"AI that's 100% accurate, every time.\",\"issue\":\"Promises perfect results, which breaks trust rule T3 and is not an approved claim.\",\"rewrite\":\"AI that doesn't just assist, it executes.\"},{\"rule\":\"V3\",\"quote\":\"Let monday agents handle the details.\",\"issue\":\"Vague and says nothing about who stays in control (P1, P2); the persona cares about busywork and getting started fast.\",\"rewrite\":\"People lead, agents act. Get busywork off your plate with no technical background needed.\"}],\"confidence\":\"high\",\"summary\":\"Promises 100% accuracy, which breaks T3 and has no basis in the claims registry, and the copy is generic with no pillar or human-control framing.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 1,
+     "message": 1,
+     "persona": 2,
+     "voice": 3,
+     "trust": 0
+    },
+    "caps": {},
+    "score": 35,
+    "verdict": "BLOCK",
+    "confidence": "high",
+    "pillar": "none",
+    "summary": "Promises 100% accuracy, which breaks T3 and has no basis in the claims registry, and the copy is generic with no pillar or human-control framing.",
+    "flags": [
+     {
+      "rule": "T3",
+      "quote": "AI that's 100% accurate, every time.",
+      "issue": "Promises perfect results, which breaks trust rule T3 and is not an approved claim.",
+      "rewrite": "AI that doesn't just assist, it executes.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "forbidden-promise",
+      "criterion": "trust",
+      "label": "Promises perfect results",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "V3",
+      "quote": "Let monday agents handle the details.",
+      "issue": "Vague and says nothing about who stays in control (P1, P2); the persona cares about busywork and getting started fast.",
+      "rewrite": "People lead, agents act. Get busywork off your plate with no technical background needed.",
+      "source": "judge",
+      "severity": "nit",
+      "tag": "voice-nit",
+      "criterion": "voice",
+      "label": "Minor voice suggestion",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "cost": 0.025657100000000002,
+   "ms": 6125,
+   "attempts": 1
+  },
+  {
+   "id": "t18",
+   "raw": "{\"levels\":{\"accuracy\":1,\"message\":2,\"persona\":3,\"voice\":3,\"trust\":2},\"pillar\":\"none\",\"flags\":[{\"rule\":\"A1\",\"quote\":\"monday.com is the best place to plan your projects, assign tasks and track deadlines\",\"issue\":\"'The best place' is an unverifiable superlative not in the claims registry (C1-C10).\",\"rewrite\":\"monday.com is the AI work platform where people and agents get work done together.\"},{\"rule\":\"M1\",\"quote\":\"plan your projects, assign tasks and track deadlines, so your team always knows who's doing what and when.\",\"issue\":\"Old management-only positioning with no 'AI does the work' idea; does not land any pillar (P1-P3).\",\"rewrite\":\"People lead, agents act. Your team gets time back for real work.\"}],\"confidence\":\"high\",\"summary\":\"Old work-management positioning with an unverifiable 'best' claim and no AI or pillar message; tone suits the team lead but nothing is specific to the AI work platform.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 1,
+     "message": 2,
+     "persona": 3,
+     "voice": 3,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 51,
+    "verdict": "BLOCK",
+    "confidence": "high",
+    "pillar": "none",
+    "summary": "Old work-management positioning with an unverifiable 'best' claim and no AI or pillar message; tone suits the team lead but nothing is specific to the AI work platform.",
+    "flags": [
+     {
+      "rule": "A1",
+      "quote": "monday.com is the best place to plan your projects, assign tasks and track deadlines",
+      "issue": "'The best place' is an unverifiable superlative not in the claims registry (C1-C10).",
+      "rewrite": "monday.com is the AI work platform where people and agents get work done together.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "accuracy",
+      "label": "Claim not in the approved claims registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "M1",
+      "quote": "plan your projects, assign tasks and track deadlines, so your team always knows who's doing what and when.",
+      "issue": "Old management-only positioning with no 'AI does the work' idea; does not land any pillar (P1-P3).",
+      "rewrite": "People lead, agents act. Your team gets time back for real work.",
+      "source": "judge",
+      "severity": "fix",
+      "tag": "no-pillar",
+      "criterion": "message",
+      "label": "Does not land a pillar (or uses old, management-only positioning)",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "cost": 0.026111099999999998,
+   "ms": 7106,
+   "attempts": 1
+  },
+  {
+   "id": "t19",
+   "raw": "{\"levels\":{\"accuracy\":4,\"message\":3,\"persona\":4,\"voice\":4,\"trust\":2},\"pillar\":\"P1\",\"flags\":[],\"confidence\":\"medium\",\"summary\":\"Clean, Deloitte-attributed stat and ops-fit framing, but the pillar lands softly and it never says people stay in control of agents.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 4,
+     "message": 3,
+     "persona": 4,
+     "voice": 4,
+     "trust": 2
+    },
+    "caps": {},
+    "score": 89,
+    "verdict": "SHIP",
+    "confidence": "medium",
+    "pillar": "P1",
+    "summary": "Clean, Deloitte-attributed stat and ops-fit framing, but the pillar lands softly and it never says people stay in control of agents.",
+    "flags": [],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "PMM_REVIEW",
+     "why": [
+      "Judge confidence is medium: auto-ship needs high.",
+      "Pre-cleared by the judge: PMM checks voice and taste only."
+     ]
+    }
+   },
+   "cost": 0.0240591,
+   "ms": 5671,
+   "attempts": 1
+  },
+  {
+   "id": "t20",
+   "raw": "{\"levels\":{\"accuracy\":1,\"message\":3,\"persona\":3,\"voice\":4,\"trust\":4},\"pillar\":\"P2\",\"flags\":[{\"rule\":\"T5\",\"quote\":\"your data never leaves the platform\",\"issue\":\"An absolute data-privacy guarantee is not in the claims registry (T5, C3, C6); it overstates security and conflicts with one-click connectors to external AI like Claude, Copilot and ChatGPT (C5).\",\"rewrite\":\"AI works inside the same permissions, security and governance your business already trusts.\"},{\"rule\":\"V3\",\"quote\":\"Bring AI to every team without the risk.\",\"issue\":\"'Without the risk' is an absolute promise that is unverifiable and tone-deaf for a security leader; lead with control instead (P2).\",\"rewrite\":\"Bring AI to every team, with you in control: AI does the work, you make the call.\"}],\"confidence\":\"high\",\"summary\":\"Strong P2 governance angle and the 'down to a single board' line is approved (C3), but 'your data never leaves the platform' is an unregistered security guarantee that must go.\"}",
+   "result": {
+    "judge": "judge-1.1.1",
+    "sot": "1.0.0",
+    "mode": "llm_only",
+    "levels": {
+     "accuracy": 1,
+     "message": 3,
+     "persona": 3,
+     "voice": 4,
+     "trust": 0
+    },
+    "caps": {
+     "trust": {
+      "from": 4,
+      "to": 0
+     }
+    },
+    "score": 56,
+    "verdict": "BLOCK",
+    "confidence": "high",
+    "pillar": "P2",
+    "summary": "Strong P2 governance angle and the 'down to a single board' line is approved (C3), but 'your data never leaves the platform' is an unregistered security guarantee that must go.",
+    "flags": [
+     {
+      "rule": "T5",
+      "quote": "your data never leaves the platform",
+      "issue": "An absolute data-privacy guarantee is not in the claims registry (T5, C3, C6); it overstates security and conflicts with one-click connectors to external AI like Claude, Copilot and ChatGPT (C5).",
+      "rewrite": "AI works inside the same permissions, security and governance your business already trusts.",
+      "source": "judge",
+      "severity": "block",
+      "tag": "unverified-claim",
+      "criterion": "trust",
+      "label": "Security, privacy or compliance claim not in the registry",
+      "rewriteCheck": "passes code checks"
+     },
+     {
+      "rule": "V3",
+      "quote": "Bring AI to every team without the risk.",
+      "issue": "'Without the risk' is an absolute promise that is unverifiable and tone-deaf for a security leader; lead with control instead (P2).",
+      "rewrite": "Bring AI to every team, with you in control: AI does the work, you make the call.",
+      "source": "judge",
+      "severity": "nit",
+      "tag": "voice-nit",
+      "criterion": "voice",
+      "label": "Minor voice suggestion",
+      "rewriteCheck": "passes code checks"
+     }
+    ],
+    "log": {
+     "ungrounded": [],
+     "unknownRule": [],
+     "duplicates": 0
+    },
+    "lane": {
+     "lane": "BLOCKED",
+     "why": [
+      "Blocking issue: remove the line or get the claim approved by PMM."
+     ]
+    }
+   },
+   "cost": 0.0263551,
+   "ms": 7406,
+   "attempts": 1
+  }
+ ],
+ "refinalized": "judge-1.1.1 from saved raw model output (no new model calls)"
+}

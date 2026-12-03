@@ -1,0 +1,6 @@
+[
+ {"id":"ba1","from":"t02","title":"Generic AI nurture email, rewritten for the Ops persona","type":"email","channel":"Nurture email","persona":"PER-OPS","reach":4000,
+  "text":"Your AI pilots work. Getting them into production is the hard part. Deloitte found that only 25% of enterprises have moved 40% or more of their AI experiments into production. On monday.com, agents do the work inside the same boards and permissions your teams already run on, so a rollout doesn't start from zero. People lead, agents act."},
+ {"id":"ba2","from":"t09","title":"Playful CIO landing page, rewritten for IT","type":"landing_page","channel":"Website","persona":"PER-IT","reach":45000,
+  "text":"Give every team AI without giving up control. monday.com runs AI inside the permissions, security and governance your business already trusts. You choose what AI can access, down to a single board, and nothing is accessible by default. Set spend limits for every user and get alerted before a budget runs out. AI does the work, you make the call."}
+]
